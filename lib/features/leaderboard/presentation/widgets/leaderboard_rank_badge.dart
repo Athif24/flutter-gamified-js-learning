@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
-import '../../../../../core/utils/responsive_utils.dart';
 import '../../../../../shared/themes/theme_provider.dart';
 import 'leaderboard_helpers.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class RankBadgeSmall extends StatelessWidget {
   final int rank;
@@ -33,27 +33,27 @@ class RankBadgeSmall extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       padding: EdgeInsets.symmetric(
-        horizontal: S.scale(context, 10),
-        vertical: S.scale(context, 4),
+        horizontal: (10).w,
+        vertical: (4).w,
       ),
       decoration: BoxDecoration(
         color: _bg,
-        borderRadius: BorderRadius.circular(S.scale(context, 6)),
+        borderRadius: BorderRadius.circular((6).w),
         border: _isTop3
             ? Border.all(
                 color: _fg.withValues(alpha: 0.3),
-                width: S.scale(context, 1),
+                width: (1).w,
               )
             : Border.all(
                 color: t.border,
-                width: S.scale(context, 1),
+                width: (1).w,
               ),
         boxShadow: _isTop3
             ? [BoxShadow(
                 color: _bg,
                 offset: Offset(
-                  S.scale(context, 2),
-                  S.scale(context, 2),
+                  (2).w,
+                  (2).w,
                 ),
                 blurRadius: 0,
               )]
@@ -64,7 +64,7 @@ class RankBadgeSmall extends StatelessWidget {
         style: GoogleFonts.nunito(
           color: _fg,
           fontWeight: FontWeight.w900,
-          fontSize: S.font(context, 12),
+          fontSize: (12).sp,
         ),
       ),
     );

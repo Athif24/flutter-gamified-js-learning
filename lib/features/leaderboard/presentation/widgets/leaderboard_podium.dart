@@ -2,10 +2,10 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:google_fonts/google_fonts.dart';
-import '../../../../../core/utils/responsive_utils.dart';
 import '../../../../../shared/themes/theme_provider.dart';
 import '../../data/models/leaderboard_model.dart';
 import 'leaderboard_helpers.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class Podium extends StatelessWidget {
   final BloomTheme t;
@@ -26,20 +26,20 @@ class Podium extends StatelessWidget {
           Row(
             children: [
               ExcludeSemantics(
-                child: Icon(Icons.emoji_events_rounded, size: S.scale(context, 22), color: t.warning),
+                child: Icon(Icons.emoji_events_rounded, size: (22).w, color: t.warning),
               ),
-              SizedBox(width: S.scale(context, 8)),
+              SizedBox(width: (8).w),
               Text(
                 'Top 3 Pemain Terbaik',
                 style: GoogleFonts.nunito(
                   color: t.textPrimary,
-                  fontSize: S.font(context, 16),
+                  fontSize: (16).sp,
                   fontWeight: FontWeight.w900,
                 ),
               ),
             ],
           ),
-          SizedBox(height: S.scale(context, 16)),
+          SizedBox(height: (16).w),
           Row(
             crossAxisAlignment: CrossAxisAlignment.end,
             children: [
@@ -48,25 +48,25 @@ class Podium extends StatelessWidget {
                   entry: entries[1],
                   rank: 2,
                   t: t,
-                  baseH: S.scale(context, 48),
+                  baseH: (48).w,
                 ),
               ),
-              SizedBox(width: S.scale(context, 8)),
+              SizedBox(width: (8).w),
               Expanded(
                 child: PodiumUser(
                   entry: entries[0],
                   rank: 1,
                   t: t,
-                  baseH: S.scale(context, 80),
+                  baseH: (80).w,
                 ),
               ),
-              SizedBox(width: S.scale(context, 8)),
+              SizedBox(width: (8).w),
               Expanded(
                 child: PodiumUser(
                   entry: entries[2],
                   rank: 3,
                   t: t,
-                  baseH: S.scale(context, 40),
+                  baseH: (40).w,
                 ),
               ),
             ],
@@ -105,25 +105,25 @@ class PodiumUser extends StatelessWidget {
     children: [
       if (rank == 1)
         ExcludeSemantics(
-          child: Icon(Icons.emoji_events_rounded, size: S.scale(context, 28), color: t.warning),
+          child: Icon(Icons.emoji_events_rounded, size: (28).w, color: t.warning),
         ),
       if (rank == 2)
         ExcludeSemantics(
-          child: Icon(Icons.emoji_events_rounded, size: S.scale(context, 24), color: t.info),
+          child: Icon(Icons.emoji_events_rounded, size: (24).w, color: t.info),
         ),
       if (rank == 3)
         ExcludeSemantics(
-          child: Icon(Icons.emoji_events_rounded, size: S.scale(context, 24), color: t.accent),
+          child: Icon(Icons.emoji_events_rounded, size: (24).w, color: t.accent),
         ),
-      SizedBox(height: S.scale(context, 8)),
+      SizedBox(height: (8).w),
       Container(
-            width: rank == 1 ? S.scale(context, 56) : S.scale(context, 44),
-            height: rank == 1 ? S.scale(context, 56) : S.scale(context, 44),
+            width: rank == 1 ? (56).w : (44).w,
+            height: rank == 1 ? (56).w : (44).w,
             decoration: BoxDecoration(
               shape: BoxShape.circle,
               border: Border.all(
                 color: _color,
-                width: S.scale(context, rank == 1 ? 3 : 2),
+                width: (rank == 1 ? 3 : 2).w,
               ),
               color: _color.withValues(alpha: 0.2),
             ),
@@ -131,19 +131,19 @@ class PodiumUser extends StatelessWidget {
               child: entry.avatar != null && entry.avatar!.isNotEmpty
                   ? ClipRRect(
                       borderRadius: BorderRadius.circular(
-                        S.scale(context, 50),
+                        (50).w,
                       ),
                       child: CachedNetworkImage(
                         imageUrl: entry.avatar!,
-                        width: rank == 1 ? S.scale(context, 50) : S.scale(context, 38),
-                        height: rank == 1 ? S.scale(context, 50) : S.scale(context, 38),
+                        width: rank == 1 ? (50).w : (38).w,
+                        height: rank == 1 ? (50).w : (38).w,
                         fit: BoxFit.cover,
                         placeholder: (_, __) => Text(
                           _initial(),
                           style: GoogleFonts.nunito(
                             color: _color,
                             fontWeight: FontWeight.w900,
-                            fontSize: rank == 1 ? S.font(context, 20) : S.font(context, 16),
+                            fontSize: rank == 1 ? (20).sp : (16).sp,
                           ),
                         ),
                         errorWidget: (_, __, ___) => Text(
@@ -151,7 +151,7 @@ class PodiumUser extends StatelessWidget {
                           style: GoogleFonts.nunito(
                             color: _color,
                             fontWeight: FontWeight.w900,
-                            fontSize: rank == 1 ? S.font(context, 20) : S.font(context, 16),
+                            fontSize: rank == 1 ? (20).sp : (16).sp,
                           ),
                         ),
                       ),
@@ -161,14 +161,14 @@ class PodiumUser extends StatelessWidget {
                       style: GoogleFonts.nunito(
                         color: _color,
                         fontWeight: FontWeight.w900,
-                        fontSize: rank == 1 ? S.font(context, 20) : S.font(context, 16),
+                        fontSize: rank == 1 ? (20).sp : (16).sp,
                       ),
                     ),
             ),
           )
           .animate(onPlay: (c) => c.repeat(reverse: true))
           .moveY(begin: 0, end: -4, duration: 1200.ms),
-      SizedBox(height: S.scale(context, 8)),
+      SizedBox(height: (8).w),
       FittedBox(
         fit: BoxFit.scaleDown,
         child: Text(
@@ -176,21 +176,21 @@ class PodiumUser extends StatelessWidget {
           style: GoogleFonts.nunito(
             color: t.textPrimary,
             fontWeight: FontWeight.w800,
-            fontSize: rank == 1 ? S.font(context, 12) : S.font(context, 11),
+            fontSize: rank == 1 ? (12).sp : (11).sp,
           ),
           textAlign: TextAlign.center,
         ),
       ),
-      SizedBox(height: S.scale(context, 2)),
+      SizedBox(height: (2).w),
       Text(
         '#${entry.rank}',
         style: GoogleFonts.nunito(
           color: _color,
           fontWeight: FontWeight.w800,
-          fontSize: S.font(context, 11),
+          fontSize: (11).sp,
         ),
       ),
-      SizedBox(height: S.scale(context, 4)),
+      SizedBox(height: (4).w),
       FittedBox(
         fit: BoxFit.scaleDown,
         child: Text(
@@ -198,7 +198,7 @@ class PodiumUser extends StatelessWidget {
           style: GoogleFonts.nunito(
             color: t.mutedText,
             fontWeight: FontWeight.w700,
-            fontSize: S.font(context, 10),
+            fontSize: (10).sp,
           ),
         ),
       ),
@@ -209,11 +209,11 @@ class PodiumUser extends StatelessWidget {
             entry.levelName!,
             style: GoogleFonts.nunito(
               color: t.mutedText.withValues(alpha: 0.7),
-              fontSize: S.font(context, 9),
+              fontSize: (9).sp,
             ),
           ),
         ),
-      SizedBox(height: S.scale(context, 4)),
+      SizedBox(height: (4).w),
       Container(
         height: baseH,
         decoration: BoxDecoration(
@@ -223,11 +223,11 @@ class PodiumUser extends StatelessWidget {
             end: Alignment.bottomCenter,
           ),
           borderRadius: BorderRadius.vertical(
-            bottom: Radius.circular(S.scale(context, 12)),
+            bottom: Radius.circular((12).w),
           ),
           border: Border.all(
             color: _color,
-            width: S.scale(context, 3),
+            width: (3).w,
           ),
         ),
         child: Center(
@@ -240,7 +240,7 @@ class PodiumUser extends StatelessWidget {
                   ? const Color(0xFF475569)
                   : const Color(0xFF7C2D12),
               fontWeight: FontWeight.w900,
-              fontSize: rank == 1 ? S.font(context, 28) : S.font(context, 22),
+              fontSize: rank == 1 ? (28).sp : (22).sp,
             ),
           ),
         ),

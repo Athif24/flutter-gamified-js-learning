@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
-import '../../../../../core/utils/responsive_utils.dart';
 import '../../../../../shared/themes/theme_provider.dart';
 import '../../../../../core/utils/number_formatter.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class FooterStats extends StatelessWidget {
   final BloomTheme t;
@@ -23,18 +23,18 @@ class FooterStats extends StatelessWidget {
       label:
           'Statistik: $total pemain, Top XP $topXp${myRank != null ? ', ranking anda $myRank' : ''}',
       child: Container(
-        padding: EdgeInsets.all(S.scale(context, 16)),
+        padding: EdgeInsets.all((16).w),
         decoration: BoxDecoration(
           color: t.bgSurface,
-          borderRadius: BorderRadius.circular(S.scale(context, 18)),
+          borderRadius: BorderRadius.circular((18).w),
           border: Border.all(
             color: t.textPrimary,
-            width: S.scale(context, 2),
+            width: (2).w,
           ),
           boxShadow: [
             BoxShadow(
               color: t.textPrimary,
-              offset: Offset(S.scale(context, 3), S.scale(context, 3)),
+              offset: Offset((3).w, (3).w),
               blurRadius: 0,
             ),
           ],
@@ -90,11 +90,11 @@ class StatItem extends StatelessWidget {
           style: GoogleFonts.nunito(
             color: t.mutedText,
             fontWeight: FontWeight.w800,
-            fontSize: S.font(context, 10),
-            letterSpacing: S.scale(context, 1.5),
+            fontSize: (10).sp,
+            letterSpacing: (1.5).w,
           ),
         ),
-        SizedBox(height: S.scale(context, 4)),
+        SizedBox(height: (4).w),
         FittedBox(
           fit: BoxFit.scaleDown,
           child: Text(
@@ -102,7 +102,7 @@ class StatItem extends StatelessWidget {
             style: GoogleFonts.nunito(
               color: color,
               fontWeight: FontWeight.w900,
-              fontSize: S.font(context, 20),
+              fontSize: (20).sp,
             ),
           ),
         ),

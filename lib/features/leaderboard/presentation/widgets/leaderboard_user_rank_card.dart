@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:google_fonts/google_fonts.dart';
-import '../../../../../core/utils/responsive_utils.dart';
 import '../../../../../shared/themes/theme_provider.dart';
 import '../../../../../core/utils/number_formatter.dart';
 import 'leaderboard_rank_badge.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class UserRankCard extends StatelessWidget {
   final BloomTheme t;
@@ -22,18 +22,18 @@ class UserRankCard extends StatelessWidget {
     return Semantics(
       label: 'Posisi Anda: ranking $rank, total XP $xp',
       child: Container(
-        padding: EdgeInsets.all(S.scale(context, 24)),
+        padding: EdgeInsets.all((24).w),
         decoration: BoxDecoration(
           color: t.bgSurface,
-          borderRadius: BorderRadius.circular(S.scale(context, 24)),
+          borderRadius: BorderRadius.circular((24).w),
           border: Border.all(
             color: t.textPrimary,
-            width: S.scale(context, 2),
+            width: (2).w,
           ),
           boxShadow: [
             BoxShadow(
               color: t.textPrimary,
-              offset: Offset(S.scale(context, 3), S.scale(context, 3)),
+              offset: Offset((3).w, (3).w),
               blurRadius: 0,
             ),
           ],
@@ -47,14 +47,14 @@ class UserRankCard extends StatelessWidget {
                   'Posisi Anda',
                   style: GoogleFonts.nunito(
                     color: t.textPrimary,
-                    fontSize: S.font(context, 18),
+                    fontSize: (18).sp,
                     fontWeight: FontWeight.w900,
                   ),
                 ),
                 ExcludeSemantics(
                   child: Icon(
                         Icons.local_fire_department_rounded,
-                        size: S.scale(context, 24),
+                        size: (24).w,
                         color: t.warning,
                       )
                       .animate(onPlay: (c) => c.repeat(reverse: true))
@@ -66,7 +66,7 @@ class UserRankCard extends StatelessWidget {
                 ),
               ],
             ),
-            SizedBox(height: S.scale(context, 16)),
+            SizedBox(height: (16).w),
             Row(
               children: [
                 Expanded(
@@ -78,11 +78,11 @@ class UserRankCard extends StatelessWidget {
                         style: GoogleFonts.nunito(
                           color: t.mutedText,
                           fontWeight: FontWeight.w800,
-                          fontSize: S.font(context, 10),
-                          letterSpacing: S.scale(context, 1.5),
+                          fontSize: (10).sp,
+                          letterSpacing: (1.5).w,
                         ),
                       ),
-                      SizedBox(height: S.scale(context, 4)),
+                      SizedBox(height: (4).w),
                       Row(
                         children: [
                           Text(
@@ -90,10 +90,10 @@ class UserRankCard extends StatelessWidget {
                             style: GoogleFonts.nunito(
                               color: t.textPrimary,
                               fontWeight: FontWeight.w900,
-                              fontSize: S.font(context, 36),
+                              fontSize: (36).sp,
                             ),
                           ),
-                          SizedBox(width: S.scale(context, 8)),
+                          SizedBox(width: (8).w),
                           RankBadgeSmall(rank: rank, t: t),
                         ],
                       ),
@@ -109,11 +109,11 @@ class UserRankCard extends StatelessWidget {
                         style: GoogleFonts.nunito(
                           color: t.mutedText,
                           fontWeight: FontWeight.w800,
-                          fontSize: S.font(context, 10),
-                          letterSpacing: S.scale(context, 1.5),
+                          fontSize: (10).sp,
+                          letterSpacing: (1.5).w,
                         ),
                       ),
-                      SizedBox(height: S.scale(context, 4)),
+                      SizedBox(height: (4).w),
                       Row(
                         mainAxisAlignment: MainAxisAlignment.end,
                         children: [
@@ -124,17 +124,17 @@ class UserRankCard extends StatelessWidget {
                               style: GoogleFonts.nunito(
                                 color: t.textPrimary,
                                 fontWeight: FontWeight.w900,
-                                fontSize: S.font(context, 36),
+                                fontSize: (36).sp,
                               ),
                             ),
                           ),
-                          SizedBox(width: S.scale(context, 4)),
+                          SizedBox(width: (4).w),
                           Text(
                             'XP',
                             style: GoogleFonts.nunito(
                               color: t.mutedText,
                               fontWeight: FontWeight.w700,
-                              fontSize: S.font(context, 12),
+                              fontSize: (12).sp,
                             ),
                           ),
                         ],

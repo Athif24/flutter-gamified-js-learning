@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import '../../../../../core/utils/responsive_utils.dart';
 import '../../../../../shared/themes/theme_provider.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class Separator extends StatelessWidget {
   final BloomTheme t;
@@ -12,31 +12,31 @@ class Separator extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: EdgeInsets.symmetric(vertical: S.scale(context, 4)),
+      padding: EdgeInsets.symmetric(vertical: (4).w),
       child: Row(
         children: [
           Expanded(
             child: CustomPaint(
               painter: DashedLinePainter(
                 color: t.mutedText,
-                strokeWidth: S.scale(context, 1.5),
-                dash: S.scale(context, 6),
-                gap: S.scale(context, 4),
+                strokeWidth: (1.5).w,
+                dash: (6).w,
+                gap: (4).w,
               ),
-              child: SizedBox(height: S.scale(context, 2)),
+              child: SizedBox(height: (2).w),
             ),
           ),
           Padding(
-            padding: EdgeInsets.symmetric(horizontal: S.scale(context, 8)),
+            padding: EdgeInsets.symmetric(horizontal: (8).w),
             child: Row(
               mainAxisSize: MainAxisSize.min,
               children: List.generate(3, (i) => Padding(
-                padding: EdgeInsets.symmetric(horizontal: S.scale(context, 2)),
+                padding: EdgeInsets.symmetric(horizontal: (2).w),
                 child: Transform.rotate(
                   angle: 0.785,
                   child: Container(
-                    width: S.scale(context, 6),
-                    height: S.scale(context, 6),
+                    width: (6).w,
+                    height: (6).w,
                     color: t.mutedText,
                   ),
                 ),
@@ -47,11 +47,11 @@ class Separator extends StatelessWidget {
             child: CustomPaint(
               painter: DashedLinePainter(
                 color: t.mutedText,
-                strokeWidth: S.scale(context, 1.5),
-                dash: S.scale(context, 6),
-                gap: S.scale(context, 4),
+                strokeWidth: (1.5).w,
+                dash: (6).w,
+                gap: (4).w,
               ),
-              child: SizedBox(height: S.scale(context, 2)),
+              child: SizedBox(height: (2).w),
             ),
           ),
         ],

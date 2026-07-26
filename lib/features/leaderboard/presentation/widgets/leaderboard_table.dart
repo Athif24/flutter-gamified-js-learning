@@ -1,12 +1,12 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
-import '../../../../../core/utils/responsive_utils.dart';
 import '../../../../../shared/themes/theme_provider.dart';
 import '../../data/models/leaderboard_model.dart';
 import 'leaderboard_helpers.dart';
 import 'leaderboard_rank_badge.dart';
 import 'leaderboard_separator.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class LeaderboardTable extends StatelessWidget {
   final BloomTheme t;
@@ -32,18 +32,18 @@ class LeaderboardTable extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: EdgeInsets.all(S.scale(context, 16)),
+      padding: EdgeInsets.all((16).w),
       decoration: BoxDecoration(
         color: t.bgSurface,
-        borderRadius: BorderRadius.circular(S.scale(context, 24)),
+        borderRadius: BorderRadius.circular((24).w),
         border: Border.all(
           color: t.textPrimary,
-          width: S.scale(context, 2),
+          width: (2).w,
         ),
         boxShadow: [
           BoxShadow(
             color: t.textPrimary,
-            offset: Offset(S.scale(context, 3), S.scale(context, 3)),
+            offset: Offset((3).w, (3).w),
             blurRadius: 0,
           ),
         ],
@@ -54,9 +54,9 @@ class LeaderboardTable extends StatelessWidget {
           Row(
             children: [
               ExcludeSemantics(
-                child: Icon(Icons.emoji_events_rounded, size: S.scale(context, 28), color: t.warning),
+                child: Icon(Icons.emoji_events_rounded, size: (28).w, color: t.warning),
               ),
-              SizedBox(width: S.scale(context, 8)),
+              SizedBox(width: (8).w),
               Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -65,40 +65,40 @@ class LeaderboardTable extends StatelessWidget {
                     style: GoogleFonts.nunito(
                       color: t.textPrimary,
                       fontWeight: FontWeight.w900,
-                      fontSize: S.font(context, 20),
+                      fontSize: (20).sp,
                     ),
                   ),
                   Text(
                     'Ranking pemain berdasarkan total XP',
                     style: GoogleFonts.nunito(
                       color: t.mutedText,
-                      fontSize: S.font(context, 12),
+                      fontSize: (12).sp,
                     ),
                   ),
                 ],
               ),
             ],
           ),
-          SizedBox(height: S.scale(context, 16)),
+          SizedBox(height: (16).w),
           if (entries.isEmpty && !isSearchActive)
             Padding(
-              padding: EdgeInsets.symmetric(vertical: S.scale(context, 32)),
+              padding: EdgeInsets.symmetric(vertical: (32).w),
               child: Text(
                 'Belum ada data',
                 style: GoogleFonts.nunito(
                   color: t.mutedText,
-                  fontSize: S.font(context, 15),
+                  fontSize: (15).sp,
                 ),
               ),
             )
           else if (entries.isEmpty && isSearchActive)
             Padding(
-              padding: EdgeInsets.symmetric(vertical: S.scale(context, 32)),
+              padding: EdgeInsets.symmetric(vertical: (32).w),
               child: Text(
                 'Tidak ada pemain dengan nama tersebut',
                 style: GoogleFonts.nunito(
                   color: t.mutedText,
-                  fontSize: S.font(context, 15),
+                  fontSize: (15).sp,
                 ),
               ),
             )
@@ -106,7 +106,7 @@ class LeaderboardTable extends StatelessWidget {
             Column(
               children: [
                 ...entries.take(5).map((e) => Padding(
-                  padding: EdgeInsets.only(bottom: S.scale(context, 8)),
+                  padding: EdgeInsets.only(bottom: (8).w),
                   child: LeaderboardRow(
                     entry: e,
                     isCurrentUser: e.rank == currentUserRank,
@@ -114,10 +114,10 @@ class LeaderboardTable extends StatelessWidget {
                   ),
                 )),
                 if (!isSearchActive && currentUserRank != null) ...[
-                  SizedBox(height: S.scale(context, 8)),
+                  SizedBox(height: (8).w),
                   Separator(t: t),
                 if (currentUserRank! > 5) ...[
-                  SizedBox(height: S.scale(context, 8)),
+                  SizedBox(height: (8).w),
                   _buildCurrentUserRow(context),
                 ],
                 ],
@@ -165,43 +165,43 @@ class LeaderboardRow extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       padding: EdgeInsets.symmetric(
-        horizontal: S.scale(context, 12),
-        vertical: S.scale(context, 8),
+        horizontal: (12).w,
+        vertical: (8).w,
       ),
       decoration: BoxDecoration(
         color: isCurrentUser ? t.accent.withValues(alpha: 25 / 255) : Colors.transparent,
-        borderRadius: BorderRadius.circular(S.scale(context, 10)),
+        borderRadius: BorderRadius.circular((10).w),
       ),
       child: Row(
         children: [
           RankBadgeSmall(rank: entry.rank, t: t),
-          SizedBox(width: S.scale(context, 12)),
+          SizedBox(width: (12).w),
           Container(
-            width: S.scale(context, 36),
-            height: S.scale(context, 36),
+            width: (36).w,
+            height: (36).w,
             decoration: BoxDecoration(
               color: t.bgSurface2,
-              borderRadius: BorderRadius.circular(S.scale(context, 8)),
+              borderRadius: BorderRadius.circular((8).w),
               border: Border.all(
                 color: t.textPrimary,
-                width: S.scale(context, 1.5),
+                width: (1.5).w,
               ),
             ),
             child: Center(
               child: entry.avatar != null && entry.avatar!.isNotEmpty
                   ? ClipRRect(
-                      borderRadius: BorderRadius.circular(S.scale(context, 7)),
+                      borderRadius: BorderRadius.circular((7).w),
                       child: CachedNetworkImage(
                         imageUrl: entry.avatar!,
-                        width: S.scale(context, 32),
-                        height: S.scale(context, 32),
+                        width: (32).w,
+                        height: (32).w,
                         fit: BoxFit.cover,
                         placeholder: (_, __) => Text(
                           entry.name.isNotEmpty ? entry.name[0].toUpperCase() : '?',
                           style: GoogleFonts.nunito(
                             color: t.mutedText,
                             fontWeight: FontWeight.w800,
-                            fontSize: S.font(context, 12),
+                            fontSize: (12).sp,
                           ),
                         ),
                         errorWidget: (_, __, ___) => Text(
@@ -209,7 +209,7 @@ class LeaderboardRow extends StatelessWidget {
                           style: GoogleFonts.nunito(
                             color: t.mutedText,
                             fontWeight: FontWeight.w800,
-                            fontSize: S.font(context, 12),
+                            fontSize: (12).sp,
                           ),
                         ),
                       ),
@@ -219,12 +219,12 @@ class LeaderboardRow extends StatelessWidget {
                       style: GoogleFonts.nunito(
                         color: t.mutedText,
                         fontWeight: FontWeight.w800,
-                        fontSize: S.font(context, 12),
+                        fontSize: (12).sp,
                       ),
                     ),
             ),
           ),
-          SizedBox(width: S.scale(context, 8)),
+          SizedBox(width: (8).w),
           Expanded(
             child: FittedBox(
               fit: BoxFit.scaleDown,
@@ -237,14 +237,14 @@ class LeaderboardRow extends StatelessWidget {
                     style: GoogleFonts.nunito(
                       color: isCurrentUser ? t.primary : t.textPrimary,
                       fontWeight: FontWeight.w800,
-                      fontSize: S.font(context, 13),
+                      fontSize: (13).sp,
                     ),
                   ),
                 ],
               ),
             ),
           ),
-          SizedBox(width: S.scale(context, 8)),
+          SizedBox(width: (8).w),
           FittedBox(
             fit: BoxFit.scaleDown,
             child: Text(
@@ -252,7 +252,7 @@ class LeaderboardRow extends StatelessWidget {
               style: GoogleFonts.nunito(
                 color: t.textPrimary,
                 fontWeight: FontWeight.w900,
-                fontSize: S.font(context, 13),
+                fontSize: (13).sp,
               ),
             ),
           ),

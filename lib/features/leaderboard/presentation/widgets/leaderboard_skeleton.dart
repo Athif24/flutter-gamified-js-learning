@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
-import '../../../../core/utils/responsive_utils.dart';
 import '../../../../shared/themes/theme_provider.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class LeaderboardSkeleton extends StatelessWidget {
   final BloomTheme t;
@@ -9,7 +9,7 @@ class LeaderboardSkeleton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    double rs(double px) => S.scale(context, px);
+    double rs(double px) => px.w;
     final t = this.t;
     return SingleChildScrollView(
       padding: EdgeInsets.fromLTRB(rs(20), rs(20), rs(20), rs(32)),

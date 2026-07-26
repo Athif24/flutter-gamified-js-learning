@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
-import '../../../../../core/utils/responsive_utils.dart';
 import '../../../../../shared/themes/theme_provider.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class SearchCard extends StatelessWidget {
   final BloomTheme t;
@@ -15,18 +15,18 @@ class SearchCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: EdgeInsets.all(S.scale(context, 16)),
+      padding: EdgeInsets.all((16).w),
       decoration: BoxDecoration(
         color: t.bgSurface,
-        borderRadius: BorderRadius.circular(S.scale(context, 18)),
+        borderRadius: BorderRadius.circular((18).w),
         border: Border.all(
           color: t.textPrimary,
-          width: S.scale(context, 2),
+          width: (2).w,
         ),
         boxShadow: [
           BoxShadow(
             color: t.textPrimary,
-            offset: Offset(S.scale(context, 3), S.scale(context, 3)),
+            offset: Offset((3).w, (3).w),
             blurRadius: 0,
           ),
         ],
@@ -39,15 +39,15 @@ class SearchCard extends StatelessWidget {
             style: GoogleFonts.nunito(
               color: t.textPrimary,
               fontWeight: FontWeight.w700,
-              fontSize: S.font(context, 12),
+              fontSize: (12).sp,
             ),
           ),
-          SizedBox(height: S.scale(context, 8)),
+          SizedBox(height: (8).w),
           Container(
             decoration: BoxDecoration(
               color: t.bgPrimary,
-              borderRadius: BorderRadius.circular(S.scale(context, 10)),
-              border: Border.all(color: t.textPrimary.withValues(alpha: 0.3), width: S.scale(context, 1)),
+              borderRadius: BorderRadius.circular((10).w),
+              border: Border.all(color: t.textPrimary.withValues(alpha: 0.3), width: (1).w),
             ),
             child: Semantics(
               label: 'Cari pemain',
@@ -55,24 +55,24 @@ class SearchCard extends StatelessWidget {
                 onChanged: onChanged,
                 style: GoogleFonts.nunito(
                   color: t.textPrimary,
-                  fontSize: S.font(context, 13),
+                  fontSize: (13).sp,
                 ),
                 decoration: InputDecoration(
                   hintText: 'Ketik nama pemain...',
                   hintStyle: GoogleFonts.nunito(
                     color: t.mutedText,
-                    fontSize: S.font(context, 13),
+                    fontSize: (13).sp,
                   ),
                   prefixIcon: Icon(
                     Icons.search_rounded,
                     color: t.mutedText,
-                    size: S.scale(context, 20),
+                    size: (20).w,
                   ),
                   border: InputBorder.none,
                   enabledBorder: InputBorder.none,
                   focusedBorder: InputBorder.none,
                   contentPadding: EdgeInsets.symmetric(
-                    vertical: S.scale(context, 12),
+                    vertical: (12).w,
                   ),
                 ),
               ),

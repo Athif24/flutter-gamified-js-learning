@@ -2,7 +2,6 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import '../../../../core/utils/responsive_utils.dart';
 import '../../../../shared/themes/theme_provider.dart';
 import '../../../../shared/widgets/main_screen.dart';
 import '../../../../shared/widgets/error_body.dart';
@@ -18,6 +17,7 @@ import '../widgets/leaderboard_search_card.dart';
 import '../widgets/leaderboard_table.dart';
 import '../widgets/leaderboard_footer_stats.dart';
 import '../../data/models/leaderboard_model.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class LeaderboardScreen extends ConsumerStatefulWidget {
   const LeaderboardScreen({super.key});
@@ -125,27 +125,27 @@ class _LeaderboardScreenState extends ConsumerState<LeaderboardScreen> {
 
     final childWidgets = <Widget>[
       HeaderCard(t: t).animate().fadeIn(),
-      SizedBox(height: S.scale(context, 16)),
+      SizedBox(height: (16).w),
       if (currentUserRank != null && currentUserXp != null) ...[
         UserRankCard(
           t: t,
           rank: currentUserRank,
           xp: currentUserXp,
         ).animate().fadeIn(delay: 100.ms),
-        SizedBox(height: S.scale(context, 16)),
+        SizedBox(height: (16).w),
       ],
       if (entries.length >= 3) ...[
         Podium(
           t: t,
           entries: entries.take(3).toList(),
         ).animate().fadeIn(delay: 180.ms),
-        SizedBox(height: S.scale(context, 16)),
+        SizedBox(height: (16).w),
       ],
       SearchCard(
         t: t,
         onChanged: _onSearchChanged,
       ).animate().fadeIn(delay: 250.ms),
-      SizedBox(height: S.scale(context, 16)),
+      SizedBox(height: (16).w),
       LeaderboardTable(
         t: t,
         entries: filtered,
@@ -156,7 +156,7 @@ class _LeaderboardScreenState extends ConsumerState<LeaderboardScreen> {
         currentUserAvatar: myAvatar,
         topXp: topXp,
       ).animate().fadeIn(delay: 300.ms),
-      SizedBox(height: S.scale(context, 16)),
+      SizedBox(height: (16).w),
       if (entries.isNotEmpty)
         FooterStats(
           t: t,
@@ -173,10 +173,10 @@ class _LeaderboardScreenState extends ConsumerState<LeaderboardScreen> {
       },
       child: ListView.builder(
         padding: EdgeInsets.fromLTRB(
-          S.scale(context, 20),
-          S.scale(context, 20),
-          S.scale(context, 20),
-          S.scale(context, 32),
+          (20).w,
+          (20).w,
+          (20).w,
+          (32).w,
         ),
         itemCount: childWidgets.length,
         itemBuilder: (_, i) => childWidgets[i],
