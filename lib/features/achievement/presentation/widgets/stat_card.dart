@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
-import '../../../../core/utils/responsive_utils.dart';
 import '../../../../shared/themes/theme_provider.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class StatCard extends StatelessWidget {
   final BloomTheme t;
@@ -22,20 +22,20 @@ class StatCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: EdgeInsets.all(S.scale(context, 16)),
+      padding: EdgeInsets.all((16).w),
       decoration: BoxDecoration(
         color: Color.alphaBlend(color.withValues(alpha: 0.08), t.bgSurface),
-        borderRadius: BorderRadius.circular(S.scale(context, 16)),
+        borderRadius: BorderRadius.circular((16).w),
         border: Border.all(
           color: t.textPrimary,
-          width: S.scale(context, 2),
+          width: (2).w,
         ),
         boxShadow: [
           BoxShadow(
             color: t.textPrimary,
             offset: Offset(
-              S.scale(context, 3),
-              S.scale(context, 3),
+              (3).w,
+              (3).w,
             ),
             blurRadius: 0,
           ),
@@ -46,21 +46,21 @@ class StatCard extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         children: [
           Container(
-            width: S.scale(context, 40),
-            height: S.scale(context, 40),
+            width: (40).w,
+            height: (40).w,
             decoration: BoxDecoration(
               color: color.withValues(alpha: 0.15),
-              borderRadius: BorderRadius.circular(S.scale(context, 12)),
+              borderRadius: BorderRadius.circular((12).w),
               border: Border.all(
                 color: color.withValues(alpha: 0.4),
-                width: S.scale(context, 2),
+                width: (2).w,
               ),
             ),
             child: Center(
-              child: ExcludeSemantics(child: Icon(icon, color: color, size: S.scale(context, 20))),
+              child: ExcludeSemantics(child: Icon(icon, color: color, size: (20).w)),
             ),
           ),
-          SizedBox(height: S.scale(context, 12)),
+          SizedBox(height: (12).w),
           FittedBox(
             fit: BoxFit.scaleDown,
             alignment: Alignment.centerLeft,
@@ -68,13 +68,13 @@ class StatCard extends StatelessWidget {
               label,
               style: GoogleFonts.nunito(
                 color: t.mutedText,
-                fontSize: S.font(context, 11),
+                fontSize: (11).sp,
                 fontWeight: FontWeight.w700,
-                letterSpacing: S.scale(context, 0.5),
+                letterSpacing: (0.5).w,
               ),
             ),
           ),
-          SizedBox(height: S.scale(context, 2)),
+          SizedBox(height: (2).w),
           FittedBox(
             fit: BoxFit.scaleDown,
             alignment: Alignment.centerLeft,
@@ -82,7 +82,7 @@ class StatCard extends StatelessWidget {
               value,
               style: GoogleFonts.nunito(
                 color: t.textPrimary,
-                fontSize: S.font(context, 20),
+                fontSize: (20).sp,
                 fontWeight: FontWeight.w900,
               ),
               maxLines: 1,
@@ -90,14 +90,14 @@ class StatCard extends StatelessWidget {
             ),
           ),
           if (subtitle != null) ...[
-            SizedBox(height: S.scale(context, 2)),
+            SizedBox(height: (2).w),
             SingleChildScrollView(
               scrollDirection: Axis.horizontal,
               child: Text(
                 subtitle!,
                 style: GoogleFonts.nunito(
                   color: t.textPrimary.withValues(alpha: 0.5),
-                  fontSize: S.font(context, 11),
+                  fontSize: (11).sp,
                   fontWeight: FontWeight.w500,
                 ),
               ),

@@ -1,12 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:google_fonts/google_fonts.dart';
-import '../../../../core/utils/responsive_utils.dart';
-import '../../../../shared/themes/theme_provider.dart';
+import 'package:google_fonts/google_fonts.dart';import '../../../../shared/themes/theme_provider.dart';
 import '../../../../core/utils/number_formatter.dart';
 import '../../data/models/achievement_model.dart';
 import '../utils/date_utils.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class XpHistoryList extends ConsumerStatefulWidget {
   final List<XpHistoryEntry> entries;
@@ -130,20 +129,20 @@ class _XpHistoryListState extends ConsumerState<XpHistoryList> {
 
     return Container(
       width: double.infinity,
-      padding: EdgeInsets.all(S.scale(context, 20)),
+      padding: EdgeInsets.all((20).w),
       decoration: BoxDecoration(
         color: t.bgSurface,
-        borderRadius: BorderRadius.circular(S.scale(context, 24)),
+        borderRadius: BorderRadius.circular((24).w),
         border: Border.all(
           color: t.textPrimary,
-          width: S.scale(context, 2),
+          width: (2).w,
         ),
         boxShadow: [
           BoxShadow(
             color: t.textPrimary,
             offset: Offset(
-              S.scale(context, 3),
-              S.scale(context, 3),
+              (3).w,
+              (3).w,
             ),
             blurRadius: 0,
           ),
@@ -158,17 +157,17 @@ class _XpHistoryListState extends ConsumerState<XpHistoryList> {
                 child: Icon(
                   Icons.history_rounded,
                   color: t.mutedText,
-                  size: S.scale(context, 20),
+                  size: (20).w,
                 ),
               ),
-              SizedBox(width: S.scale(context, 8)),
+              SizedBox(width: (8).w),
               FittedBox(
                 fit: BoxFit.scaleDown,
                 child: Text(
                   'Riwayat XP',
                   style: GoogleFonts.nunito(
                     color: t.textPrimary,
-                    fontSize: S.font(context, 16),
+                    fontSize: (16).sp,
                     fontWeight: FontWeight.w800,
                   ),
                 ),
@@ -181,14 +180,14 @@ class _XpHistoryListState extends ConsumerState<XpHistoryList> {
                     'Total ${sorted.length} transaksi',
                     style: GoogleFonts.nunito(
                       color: t.mutedText,
-                      fontSize: S.font(context, 14),
+                      fontSize: (14).sp,
                       fontWeight: FontWeight.w600,
                     ),
                   ),
                 ),
             ],
           ),
-          SizedBox(height: S.scale(context, 16)),
+          SizedBox(height: (16).w),
           if (widget.isLoading)
             _loadingSkeleton(t)
           else if (sorted.isEmpty)
@@ -205,14 +204,14 @@ class _XpHistoryListState extends ConsumerState<XpHistoryList> {
       children: List.generate(
         6,
         (i) => Padding(
-          padding: EdgeInsets.only(top: i == 0 ? 0 : S.scale(context, 8)),
+          padding: EdgeInsets.only(top: i == 0 ? 0 : (8).w),
           child:
               Container(
-                    height: S.scale(context, 56),
+                    height: (56).w,
                     decoration: BoxDecoration(
                       color: t.bgSurface2,
                       borderRadius: BorderRadius.circular(
-                        S.scale(context, 12),
+                        (12).w,
                       ),
                     ),
                   )
@@ -235,7 +234,7 @@ class _XpHistoryListState extends ConsumerState<XpHistoryList> {
 
       items.add(
         Padding(
-          padding: EdgeInsets.only(top: groupIdx == 0 ? 0 : S.scale(context, 20)),
+          padding: EdgeInsets.only(top: groupIdx == 0 ? 0 : (20).w),
           child: Column(
             children: [
               Row(
@@ -243,39 +242,39 @@ class _XpHistoryListState extends ConsumerState<XpHistoryList> {
                   Expanded(
                       child: Divider(
                         color: t.textPrimary.withValues(alpha: 25/255),
-                        height: S.scale(context, 1),
+                        height: (1).w,
                     ),
                   ),
                   Padding(
                     padding: EdgeInsets.symmetric(
-                      horizontal: S.scale(context, 10),
+                      horizontal: (10).w,
                     ),
                     child: Text(
                       dateLabel,
                       style: GoogleFonts.nunito(
                         color: t.mutedText.withValues(alpha: 102/255),
-                        fontSize: S.font(context, 11),
+                        fontSize: (11).sp,
                         fontWeight: FontWeight.w800,
-                        letterSpacing: S.scale(context, 1.1),
+                        letterSpacing: (1.1).w,
                       ),
                     ),
                   ),
                   Expanded(
                       child: Divider(
                         color: t.textPrimary.withValues(alpha: 25/255),
-                        height: S.scale(context, 1),
+                        height: (1).w,
                     ),
                   ),
                 ],
               ),
-              SizedBox(height: S.scale(context, 8)),
+              SizedBox(height: (8).w),
             ],
           ),
         ),
       );
 
       for (final entry in groupEntries.asMap().entries) {
-        if (entry.key > 0) items.add(SizedBox(height: S.scale(context, 8)));
+        if (entry.key > 0) items.add(SizedBox(height: (8).w));
         items.add(_buildEntry(t, entry.value, groupIdx, entry.key));
       }
 
@@ -285,14 +284,14 @@ class _XpHistoryListState extends ConsumerState<XpHistoryList> {
     if (widget.isLoadingMore) {
       children.add(
         Padding(
-          padding: EdgeInsets.only(top: S.scale(context, 8)),
+          padding: EdgeInsets.only(top: (8).w),
           child:
               Container(
-                    height: S.scale(context, 56),
+                    height: (56).w,
                     decoration: BoxDecoration(
                       color: t.bgSurface2,
                       borderRadius: BorderRadius.circular(
-                        S.scale(context, 12),
+                        (12).w,
                       ),
                     ),
                   )
@@ -303,7 +302,7 @@ class _XpHistoryListState extends ConsumerState<XpHistoryList> {
         }
 
     return ConstrainedBox(
-      constraints: BoxConstraints(maxHeight: S.scale(context, 384)),
+      constraints: BoxConstraints(maxHeight: (384).w),
       child: ListView.builder(
         controller: _scrollController,
         shrinkWrap: true,
@@ -340,27 +339,27 @@ class _XpHistoryListState extends ConsumerState<XpHistoryList> {
 
     return Container(
           padding: EdgeInsets.symmetric(
-            horizontal: S.scale(context, 16),
-            vertical: S.scale(context, 10),
+            horizontal: (16).w,
+            vertical: (10).w,
           ),
           decoration: BoxDecoration(
             color: t.bgSurface2.withValues(alpha: 102/255),
-            borderRadius: BorderRadius.circular(S.scale(context, 12)),
+            borderRadius: BorderRadius.circular((12).w),
             border: Border.all(color: t.textPrimary.withAlpha(25)),
           ),
           child: Row(
             children: [
               Container(
-                width: S.scale(context, 36),
-                height: S.scale(context, 36),
+                width: (36).w,
+                height: (36).w,
                 decoration: BoxDecoration(
                   color: bgColor,
-                  borderRadius: BorderRadius.circular(S.scale(context, 12)),
+                  borderRadius: BorderRadius.circular((12).w),
                   border: Border.all(color: iconColor.withValues(alpha: 76/255)),
                 ),
-                child: ExcludeSemantics(child: Icon(icon, color: iconColor, size: S.scale(context, 18))),
+                child: ExcludeSemantics(child: Icon(icon, color: iconColor, size: (18).w)),
               ),
-              SizedBox(width: S.scale(context, 12)),
+              SizedBox(width: (12).w),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -372,7 +371,7 @@ class _XpHistoryListState extends ConsumerState<XpHistoryList> {
                         style: GoogleFonts.nunito(
                           color: t.textPrimary,
                           fontWeight: FontWeight.w800,
-                          fontSize: S.font(context, 14),
+                          fontSize: (14).sp,
                         ),
                       ),
                     ),
@@ -383,7 +382,7 @@ class _XpHistoryListState extends ConsumerState<XpHistoryList> {
                           time,
                           style: GoogleFonts.nunito(
                             color: t.mutedText.withValues(alpha: 128/255),
-                            fontSize: S.font(context, 11),
+                            fontSize: (11).sp,
                           ),
                         ),
                       ),
@@ -392,15 +391,15 @@ class _XpHistoryListState extends ConsumerState<XpHistoryList> {
               ),
               Container(
                 padding: EdgeInsets.symmetric(
-                  horizontal: S.scale(context, 10),
-                  vertical: S.scale(context, 2),
+                  horizontal: (10).w,
+                  vertical: (2).w,
                 ),
                 decoration: BoxDecoration(
                   color: t.warning.withValues(alpha: 25/255),
-                  borderRadius: BorderRadius.circular(S.scale(context, 50)),
+                  borderRadius: BorderRadius.circular((50).w),
                   border: Border.all(
                     color: t.warning.withValues(alpha: 102/255),
-                    width: S.scale(context, 2),
+                    width: (2).w,
                   ),
                 ),
                 child: Row(
@@ -410,10 +409,10 @@ class _XpHistoryListState extends ConsumerState<XpHistoryList> {
                       child: Icon(
                         Icons.bolt_rounded,
                         color: t.warning,
-                        size: S.scale(context, 14),
+                        size: (14).w,
                       ),
                     ),
-                    SizedBox(width: S.scale(context, 3)),
+                    SizedBox(width: (3).w),
                     FittedBox(
                       fit: BoxFit.scaleDown,
                       child: Text(
@@ -421,7 +420,7 @@ class _XpHistoryListState extends ConsumerState<XpHistoryList> {
                         style: GoogleFonts.nunito(
                           color: t.warning,
                           fontWeight: FontWeight.w800,
-                          fontSize: S.font(context, 14),
+                          fontSize: (14).sp,
                         ),
                       ),
                     ),
@@ -439,31 +438,31 @@ class _XpHistoryListState extends ConsumerState<XpHistoryList> {
   Widget _emptyState(BloomTheme t) {
     return Container(
       width: double.infinity,
-      padding: EdgeInsets.symmetric(vertical: S.scale(context, 32)),
+      padding: EdgeInsets.symmetric(vertical: (32).w),
       child: Column(
         children: [
           ExcludeSemantics(
             child: Icon(
               Icons.bolt_rounded,
-              size: S.scale(context, 48),
+              size: (48).w,
               color: t.mutedText,
             ),
           ),
-          SizedBox(height: S.scale(context, 12)),
+          SizedBox(height: (12).w),
           Text(
             'Belum ada XP yang dikumpulkan',
             style: GoogleFonts.nunito(
               color: t.mutedText,
-              fontSize: S.font(context, 14),
+              fontSize: (14).sp,
               fontWeight: FontWeight.w600,
             ),
           ),
-          SizedBox(height: S.scale(context, 4)),
+          SizedBox(height: (4).w),
           Text(
             'Selesaikan quiz atau pelajaran untuk mendapat XP',
             style: GoogleFonts.nunito(
               color: t.mutedText,
-              fontSize: S.font(context, 12),
+              fontSize: (12).sp,
             ),
           ),
         ],

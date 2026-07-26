@@ -3,13 +3,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bounceable/flutter_bounceable.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:google_fonts/google_fonts.dart';
-import '../../../../core/utils/responsive_utils.dart';
 import '../../../../shared/themes/theme_provider.dart';
 
 import '../../data/models/achievement_model.dart';
 import '../utils/date_utils.dart';
 import 'achievement_skeletons.dart';
 import 'section_header.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class BadgeCollection extends ConsumerStatefulWidget {
   final BloomTheme t;
@@ -87,21 +87,21 @@ class _BadgeCollectionState extends ConsumerState<BadgeCollection> {
                 title: 'Koleksi Badge',
                 icon: Icons.workspace_premium_rounded,
               ),
-              SizedBox(height: S.scale(context, 12)),
+              SizedBox(height: (12).w),
               Container(
                 width: double.infinity,
-                padding: EdgeInsets.all(S.scale(context, 24)),
+                padding: EdgeInsets.all((24).w),
                 decoration: BoxDecoration(
                   color: t.bgSurface2,
-                  borderRadius: BorderRadius.circular(S.scale(context, 16)),
+                  borderRadius: BorderRadius.circular((16).w),
                   border: Border.all(
                     color: t.textPrimary,
-                    width: S.scale(context, 2),
+                    width: (2).w,
                   ),
                   boxShadow: [
                     BoxShadow(
                       color: t.textPrimary,
-                      offset: Offset(S.scale(context, 3), S.scale(context, 3)),
+                      offset: Offset((3).w, (3).w),
                       blurRadius: 0,
                     ),
                   ],
@@ -113,17 +113,17 @@ class _BadgeCollectionState extends ConsumerState<BadgeCollection> {
                         fit: BoxFit.scaleDown,
                         child: Text(
                           '🏅',
-                          style: TextStyle(fontSize: S.font(context, 36)),
+                          style: TextStyle(fontSize: (36).sp),
                         ),
                       ),
-                      SizedBox(height: S.scale(context, 8)),
+                      SizedBox(height: (8).w),
                       FittedBox(
                         fit: BoxFit.scaleDown,
                         child: Text(
                           'Belum ada badge',
                           style: GoogleFonts.nunito(
                             color: t.textSecondary,
-                            fontSize: S.font(context, 13),
+                            fontSize: (13).sp,
                           ),
                         ),
                       ),
@@ -146,18 +146,18 @@ class _BadgeCollectionState extends ConsumerState<BadgeCollection> {
 
         return Container(
           width: double.infinity,
-          padding: EdgeInsets.all(S.scale(context, 20)),
+          padding: EdgeInsets.all((20).w),
           decoration: BoxDecoration(
             color: t.bgSurface,
-            borderRadius: BorderRadius.circular(S.scale(context, 24)),
+            borderRadius: BorderRadius.circular((24).w),
             border: Border.all(
               color: t.textPrimary,
-              width: S.scale(context, 2),
+              width: (2).w,
             ),
             boxShadow: [
               BoxShadow(
                 color: t.textPrimary,
-                offset: Offset(S.scale(context, 3), S.scale(context, 3)),
+                offset: Offset((3).w, (3).w),
                 blurRadius: 0,
               ),
             ],
@@ -171,9 +171,9 @@ class _BadgeCollectionState extends ConsumerState<BadgeCollection> {
                 icon: Icons.workspace_premium_rounded,
                 count: '$earnedCount/${badges.length}',
               ),
-              SizedBox(height: S.scale(context, 12)),
+              SizedBox(height: (12).w),
               SizedBox(
-                height: S.scale(context, 34),
+                height: (34).w,
                 child: ListView(
                   scrollDirection: Axis.horizontal,
                   children: [
@@ -186,7 +186,7 @@ class _BadgeCollectionState extends ConsumerState<BadgeCollection> {
                       },
                       t: t,
                     ),
-                    SizedBox(width: S.scale(context, 8)),
+                    SizedBox(width: (8).w),
                     FilterTab(
                       label: 'Diraih',
                       count: earnedCount,
@@ -196,7 +196,7 @@ class _BadgeCollectionState extends ConsumerState<BadgeCollection> {
                       },
                       t: t,
                     ),
-                    SizedBox(width: S.scale(context, 8)),
+                    SizedBox(width: (8).w),
                     FilterTab(
                       label: 'Terkunci',
                       count: lockedCount,
@@ -209,31 +209,31 @@ class _BadgeCollectionState extends ConsumerState<BadgeCollection> {
                   ],
                 ),
               ),
-              SizedBox(height: S.scale(context, 12)),
+              SizedBox(height: (12).w),
               Container(
-                height: S.scale(context, 2),
+                height: (2).w,
                 decoration: BoxDecoration(
                   color: t.textPrimary.withValues(alpha: 80 / 255),
                   boxShadow: [
                     BoxShadow(
                       color: t.textPrimary,
-                      offset: Offset(S.scale(context, 0), S.scale(context, 1)),
+                      offset: Offset((0).w, (1).w),
                       blurRadius: 0,
                     ),
                   ],
                 ),
               ),
-              SizedBox(height: S.scale(context, 12)),
+              SizedBox(height: (12).w),
               if (filtered.isEmpty)
                 Container(
                   width: double.infinity,
-                  padding: EdgeInsets.symmetric(vertical: S.scale(context, 32)),
+                  padding: EdgeInsets.symmetric(vertical: (32).w),
                   decoration: BoxDecoration(
                     color: t.bgSurface2,
-                    borderRadius: BorderRadius.circular(S.scale(context, 16)),
+                    borderRadius: BorderRadius.circular((16).w),
                     border: Border.all(
                       color: t.border,
-                      width: S.scale(context, 1),
+                      width: (1).w,
                     ),
                   ),
                   child: Column(
@@ -243,12 +243,12 @@ class _BadgeCollectionState extends ConsumerState<BadgeCollection> {
                         child: ExcludeSemantics(
                           child: Icon(
                             Icons.emoji_events_outlined,
-                            size: S.scale(context, 40),
+                            size: (40).w,
                             color: t.textHint,
                           ),
                         ),
                       ),
-                      SizedBox(height: S.scale(context, 8)),
+                      SizedBox(height: (8).w),
                       FittedBox(
                         fit: BoxFit.scaleDown,
                         child: Text(
@@ -257,7 +257,7 @@ class _BadgeCollectionState extends ConsumerState<BadgeCollection> {
                               : 'Semua badge sudah diraih!',
                           style: GoogleFonts.nunito(
                             color: t.textSecondary,
-                            fontSize: S.font(context, 13),
+                            fontSize: (13).sp,
                           ),
                         ),
                       ),
@@ -279,7 +279,7 @@ class _BadgeCollectionState extends ConsumerState<BadgeCollection> {
                             : constraints.maxWidth > 400
                             ? 3
                             : 2;
-                        final spacing = S.scale(context, 12);
+                        final spacing = (12).w;
                         final rowCount =
                             (filtered.length + crossAxisCount - 1) ~/
                             crossAxisCount;
@@ -366,32 +366,32 @@ class _BadgeCollectionState extends ConsumerState<BadgeCollection> {
     final condLabel = _conditionLabels[b.conditionType];
 
     final cardBody = Container(
-      padding: EdgeInsets.all(S.scale(context, 16)),
+      padding: EdgeInsets.all((16).w),
       decoration: BoxDecoration(
         color: earned ? t.bgSurface : t.bgSurface2.withValues(alpha: 180 / 255),
-        borderRadius: BorderRadius.circular(S.scale(context, 16)),
-        border: Border.all(color: t.textPrimary, width: S.scale(context, 2)),
+        borderRadius: BorderRadius.circular((16).w),
+        border: Border.all(color: t.textPrimary, width: (2).w),
       ),
       child: Column(
         mainAxisSize: MainAxisSize.max,
         crossAxisAlignment: CrossAxisAlignment.center,
         children: [
-          SizedBox(height: S.scale(context, 4)),
+          SizedBox(height: (4).w),
           SizedBox(
-            height: S.scale(context, 56),
+            height: (56).w,
             child: Align(
               alignment: Alignment.topCenter,
               child: Container(
-                width: S.scale(context, 56),
-                height: S.scale(context, 56),
+                width: (56).w,
+                height: (56).w,
                 decoration: BoxDecoration(
                   color: earned
                       ? t.warning.withValues(alpha: 25 / 255)
                       : t.bgSurface3,
-                  borderRadius: BorderRadius.circular(S.scale(context, 16)),
+                  borderRadius: BorderRadius.circular((16).w),
                   border: Border.all(
                     color: t.textPrimary,
-                    width: S.scale(context, 2),
+                    width: (2).w,
                   ),
                 ),
                 child: Semantics(
@@ -401,42 +401,42 @@ class _BadgeCollectionState extends ConsumerState<BadgeCollection> {
                     child: b.icon.startsWith('http')
                         ? CachedNetworkImage(
                             imageUrl: b.icon,
-                            width: S.scale(context, 36),
-                            height: S.scale(context, 36),
+                            width: (36).w,
+                            height: (36).w,
                             fit: BoxFit.contain,
                             placeholder: (_, __) => ExcludeSemantics(
                               child: Icon(
                                 Icons.emoji_events_rounded,
-                                size: S.scale(context, 24),
+                                size: (24).w,
                                 color: earned ? t.warning : t.textHint,
                               ),
                             ),
                             errorWidget: (_, __, ___) => ExcludeSemantics(
                               child: Icon(
                                 Icons.emoji_events_rounded,
-                                size: S.scale(context, 24),
+                                size: (24).w,
                                 color: earned ? t.warning : t.textHint,
                               ),
                             ),
                           )
                         : Text(
                             b.icon,
-                            style: TextStyle(fontSize: S.font(context, 24)),
+                            style: TextStyle(fontSize: (24).sp),
                           ),
                   ),
                 ),
               ),
             ),
           ),
-          SizedBox(height: S.scale(context, 10)),
+          SizedBox(height: (10).w),
           SizedBox(
-            height: S.scale(context, 36),
+            height: (36).w,
             child: Align(
               alignment: Alignment.topCenter,
               child: Text(
                 b.name,
                 style: GoogleFonts.nunito(
-                  fontSize: S.font(context, 14),
+                  fontSize: (14).sp,
                   fontWeight: FontWeight.w800,
                   color: earned ? t.textPrimary : t.textHint,
                 ),
@@ -447,16 +447,16 @@ class _BadgeCollectionState extends ConsumerState<BadgeCollection> {
             ),
           ),
           if (hasAnyDesc) ...[
-            SizedBox(height: S.scale(context, 4)),
+            SizedBox(height: (4).w),
             SizedBox(
-              height: S.scale(context, 26),
+              height: (26).w,
               child: Align(
                 alignment: Alignment.topCenter,
                 child: b.description != null && b.description!.isNotEmpty
                     ? Text(
                         b.description!,
                         style: GoogleFonts.nunito(
-                          fontSize: S.font(context, 11),
+                          fontSize: (11).sp,
                           color: t.textHint,
                         ),
                         textAlign: TextAlign.center,
@@ -468,26 +468,26 @@ class _BadgeCollectionState extends ConsumerState<BadgeCollection> {
             ),
           ],
           if (hasAnyCondition || hasAnyReward || hasAnyDate)
-            SizedBox(height: S.scale(context, 10)),
+            SizedBox(height: (10).w),
           if (hasAnyCondition)
             SizedBox(
-              height: S.scale(context, 20),
+              height: (20).w,
               child: Align(
                 alignment: Alignment.topCenter,
                 child: condIcon != null && b.conditionValue != null
                     ? Container(
                         padding: EdgeInsets.symmetric(
-                          horizontal: S.scale(context, 6),
-                          vertical: S.scale(context, 2),
+                          horizontal: (6).w,
+                          vertical: (2).w,
                         ),
                         decoration: BoxDecoration(
                           color: t.bgSurface2,
                           borderRadius: BorderRadius.circular(
-                            S.scale(context, 50),
+                            (50).w,
                           ),
                           border: Border.all(
                             color: t.border.withValues(alpha: 50 / 255),
-                            width: S.scale(context, 1),
+                            width: (1).w,
                           ),
                         ),
                         child: Row(
@@ -496,17 +496,17 @@ class _BadgeCollectionState extends ConsumerState<BadgeCollection> {
                             ExcludeSemantics(
                               child: Icon(
                                 condIcon,
-                                size: S.scale(context, 10),
+                                size: (10).w,
                                 color: t.textSecondary,
                               ),
                             ),
-                            SizedBox(width: S.scale(context, 3)),
+                            SizedBox(width: (3).w),
                             FittedBox(
                               fit: BoxFit.scaleDown,
                               child: Text(
                                 '$condLabel: ${b.conditionValue}',
                                 style: GoogleFonts.nunito(
-                                  fontSize: S.font(context, 10),
+                                  fontSize: (10).sp,
                                   color: t.textSecondary,
                                   fontWeight: FontWeight.w700,
                                 ),
@@ -519,10 +519,10 @@ class _BadgeCollectionState extends ConsumerState<BadgeCollection> {
               ),
             ),
           if (hasAnyReward || hasAnyDate)
-            SizedBox(height: S.scale(context, 10)),
+            SizedBox(height: (10).w),
           if (hasAnyReward)
             SizedBox(
-              height: S.scale(context, 16),
+              height: (16).w,
               child: Align(
                 alignment: Alignment.topCenter,
                 child: b.rewardJewels > 0
@@ -532,17 +532,17 @@ class _BadgeCollectionState extends ConsumerState<BadgeCollection> {
                           ExcludeSemantics(
                             child: Icon(
                               Icons.diamond_rounded,
-                              size: S.scale(context, 10),
+                              size: (10).w,
                               color: t.info,
                             ),
                           ),
-                          SizedBox(width: S.scale(context, 2)),
+                          SizedBox(width: (2).w),
                           FittedBox(
                             fit: BoxFit.scaleDown,
                             child: Text(
                               '+${b.rewardJewels} jewels',
                               style: GoogleFonts.nunito(
-                                fontSize: S.font(context, 11),
+                                fontSize: (11).sp,
                                 color: t.info,
                                 fontWeight: FontWeight.w700,
                               ),
@@ -553,10 +553,10 @@ class _BadgeCollectionState extends ConsumerState<BadgeCollection> {
                     : null,
               ),
             ),
-          if (hasAnyDate) SizedBox(height: S.scale(context, 10)),
+          if (hasAnyDate) SizedBox(height: (10).w),
           if (hasAnyDate)
             SizedBox(
-              height: S.scale(context, 16),
+              height: (16).w,
               child: Align(
                 alignment: Alignment.topCenter,
                 child: earned && b.earnedAt != null
@@ -565,7 +565,7 @@ class _BadgeCollectionState extends ConsumerState<BadgeCollection> {
                         child: Text(
                           'Diraih ${_formatDate(b.earnedAt)}',
                           style: GoogleFonts.nunito(
-                            fontSize: S.font(context, 10),
+                            fontSize: (10).sp,
                             color: t.textHint,
                           ),
                         ),
@@ -579,16 +579,16 @@ class _BadgeCollectionState extends ConsumerState<BadgeCollection> {
     );
 
     final statusIconWidget = Container(
-      width: S.scale(context, 24),
-      height: S.scale(context, 24),
+      width: (24).w,
+      height: (24).w,
       decoration: BoxDecoration(
         shape: BoxShape.circle,
         color: earned ? t.success : t.bgSurface3,
-        border: Border.all(color: t.border, width: S.scale(context, 2)),
+        border: Border.all(color: t.border, width: (2).w),
         boxShadow: [
           BoxShadow(
             color: t.border,
-            offset: Offset(S.scale(context, 1), S.scale(context, 1)),
+            offset: Offset((1).w, (1).w),
             blurRadius: 0,
           ),
         ],
@@ -599,14 +599,14 @@ class _BadgeCollectionState extends ConsumerState<BadgeCollection> {
                 child: Icon(
                   Icons.check_rounded,
                   color: t.accentText,
-                  size: S.scale(context, 16),
+                  size: (16).w,
                 ),
               )
             : ExcludeSemantics(
                 child: Icon(
                   Icons.lock_rounded,
                   color: t.textHint,
-                  size: S.scale(context, 16),
+                  size: (16).w,
                 ),
               ),
       ),
@@ -617,8 +617,8 @@ class _BadgeCollectionState extends ConsumerState<BadgeCollection> {
       children: [
         cardBody,
         Positioned(
-          top: -S.scale(context, 8),
-          right: -S.scale(context, 8),
+          top: -(8).w,
+          right: -(8).w,
           child: statusIconWidget,
         ),
       ],
@@ -658,17 +658,17 @@ class FilterTab extends StatelessWidget {
     onTap: onTap,
     child: Container(
       padding: EdgeInsets.symmetric(
-        horizontal: S.scale(context, 14),
-        vertical: S.scale(context, 6),
+        horizontal: (14).w,
+        vertical: (6).w,
       ),
       decoration: BoxDecoration(
         color: isActive ? t.accent : t.bgSurface,
-        borderRadius: BorderRadius.circular(S.scale(context, 50)),
-        border: Border.all(color: t.textPrimary, width: S.scale(context, 2)),
+        borderRadius: BorderRadius.circular((50).w),
+        border: Border.all(color: t.textPrimary, width: (2).w),
         boxShadow: [
           BoxShadow(
             color: t.textPrimary,
-            offset: Offset(S.scale(context, 3), S.scale(context, 3)),
+            offset: Offset((3).w, (3).w),
             blurRadius: 0,
           ),
         ],
@@ -682,22 +682,22 @@ class FilterTab extends StatelessWidget {
               label,
               style: GoogleFonts.nunito(
                 color: isActive ? t.accentText : t.textPrimary,
-                fontSize: S.font(context, 13),
+                fontSize: (13).sp,
                 fontWeight: FontWeight.w800,
               ),
             ),
           ),
-          SizedBox(width: S.scale(context, 6)),
+          SizedBox(width: (6).w),
           Container(
             padding: EdgeInsets.symmetric(
-              horizontal: S.scale(context, 6),
-              vertical: S.scale(context, 1),
+              horizontal: (6).w,
+              vertical: (1).w,
             ),
             decoration: BoxDecoration(
               color: isActive
                   ? t.accentText.withValues(alpha: 30 / 255)
                   : t.bgSurface2,
-              borderRadius: BorderRadius.circular(S.scale(context, 50)),
+              borderRadius: BorderRadius.circular((50).w),
             ),
             child: FittedBox(
               fit: BoxFit.scaleDown,
@@ -705,7 +705,7 @@ class FilterTab extends StatelessWidget {
                 '$count',
                 style: GoogleFonts.nunito(
                   color: isActive ? t.accentText : t.textSecondary,
-                  fontSize: S.font(context, 10),
+                  fontSize: (10).sp,
                   fontWeight: FontWeight.w900,
                 ),
               ),

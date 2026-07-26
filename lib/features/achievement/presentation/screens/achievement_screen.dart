@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:google_fonts/google_fonts.dart';
-import '../../../../core/utils/responsive_utils.dart';
 import '../../../../shared/themes/theme_provider.dart';
 import '../../../../shared/widgets/main_screen.dart';
 import '../../../../shared/widgets/error_body.dart';
@@ -17,6 +16,7 @@ import '../widgets/achievement_skeletons.dart';
 import '../widgets/hero_card.dart';
 import '../widgets/stat_card.dart';
 import '../widgets/badge_collection.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 
 class AchievementScreen extends ConsumerStatefulWidget {
@@ -62,7 +62,7 @@ class _AchievementScreenState extends ConsumerState<AchievementScreen> {
             backgroundColor: ref.read(currentThemeProvider).error,
             behavior: SnackBarBehavior.floating,
             shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(S.scale(context, 12)),
+              borderRadius: BorderRadius.circular((12).w),
             ),
           ),
         );
@@ -119,10 +119,10 @@ class _AchievementScreenState extends ConsumerState<AchievementScreen> {
                       child: SingleChildScrollView(
                         physics: const AlwaysScrollableScrollPhysics(),
                         padding: EdgeInsets.fromLTRB(
-                          S.scale(context, 20),
-                          S.scale(context, 20),
-                          S.scale(context, 20),
-                          S.scale(context, 40),
+                          (20).w,
+                          (20).w,
+                          (20).w,
+                          (40).w,
                         ),
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
@@ -139,7 +139,7 @@ class _AchievementScreenState extends ConsumerState<AchievementScreen> {
                               ).animate().fadeIn(),
                             ),
 
-                            SizedBox(height: S.scale(context, 16)),
+                            SizedBox(height: (16).w),
 
                             xpAsync.when(
                               loading: () => StatsRowSkeleton(t: t),
@@ -202,14 +202,14 @@ class _AchievementScreenState extends ConsumerState<AchievementScreen> {
                                     final crossAxisCount =
                                         constraints.maxWidth > 600 ? 4 : 2;
                                     final totalGutter =
-                                        S.scale(context, 12) *
+                                        (12).w *
                                         (crossAxisCount - 1);
                                     final childWidth =
                                         (constraints.maxWidth - totalGutter) /
                                         crossAxisCount;
                                     return Wrap(
-                                      spacing: S.scale(context, 12),
-                                      runSpacing: S.scale(context, 12),
+                                      spacing: (12).w,
+                                      runSpacing: (12).w,
                                       children: _wrapStatItems(
                                         items,
                                         childWidth,
@@ -220,14 +220,14 @@ class _AchievementScreenState extends ConsumerState<AchievementScreen> {
                               },
                             ),
 
-                            SizedBox(height: S.scale(context, 16)),
+                            SizedBox(height: (16).w),
 
                             BadgeCollection(
                               t: t,
                               badgesAsync: badgesAsync,
                             ).animate().fadeIn(delay: 200.ms),
 
-                            SizedBox(height: S.scale(context, 16)),
+                            SizedBox(height: (16).w),
 
                             xpAsync.when(
                               loading: () => LevelSkeleton(t: t),
@@ -249,7 +249,7 @@ class _AchievementScreenState extends ConsumerState<AchievementScreen> {
                                               ),
                                             ),
                                             SizedBox(
-                                              width: S.scale(context, 16),
+                                              width: (16).w,
                                             ),
                                             Expanded(
                                               child: XpHistoryList(
@@ -278,7 +278,7 @@ class _AchievementScreenState extends ConsumerState<AchievementScreen> {
                                               xpTotal: xp.totalXp,
                                             ),
                                             SizedBox(
-                                              height: S.scale(context, 16),
+                                              height: (16).w,
                                             ),
                                             XpHistoryList(
                                               entries: xpHistoryState.entries,

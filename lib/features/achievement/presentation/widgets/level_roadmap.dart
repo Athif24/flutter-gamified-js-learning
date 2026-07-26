@@ -1,11 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:google_fonts/google_fonts.dart';
-import '../../../../core/utils/responsive_utils.dart';
-import '../../../../shared/themes/theme_provider.dart';
+import 'package:google_fonts/google_fonts.dart';import '../../../../shared/themes/theme_provider.dart';
 import '../../../../core/utils/number_formatter.dart';
 import '../../data/models/achievement_model.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class LevelRoadmap extends ConsumerWidget {
   final List<LevelModel> levels;
@@ -25,15 +24,15 @@ class LevelRoadmap extends ConsumerWidget {
 
     return Container(
       width: double.infinity,
-      padding: EdgeInsets.all(S.scale(context, 20)),
+      padding: EdgeInsets.all((20).w),
       decoration: BoxDecoration(
         color: t.bgSurface,
-        borderRadius: BorderRadius.circular(S.scale(context, 24)),
-        border: Border.all(color: t.textPrimary, width: S.scale(context, 2)),
+        borderRadius: BorderRadius.circular((24).w),
+        border: Border.all(color: t.textPrimary, width: (2).w),
         boxShadow: [
           BoxShadow(
             color: t.textPrimary,
-            offset: Offset(S.scale(context, 3), S.scale(context, 3)),
+            offset: Offset((3).w, (3).w),
             blurRadius: 0,
           ),
         ],
@@ -47,17 +46,17 @@ class LevelRoadmap extends ConsumerWidget {
                 child: Icon(
                   Icons.map_rounded,
                   color: t.primary,
-                  size: S.scale(context, 20),
+                  size: (20).w,
                 ),
               ),
-              SizedBox(width: S.scale(context, 8)),
+              SizedBox(width: (8).w),
               FittedBox(
                 fit: BoxFit.scaleDown,
                 child: Text(
                   'Peta Level',
                   style: GoogleFonts.nunito(
                     color: t.textPrimary,
-                    fontSize: S.font(context, 16),
+                    fontSize: (16).sp,
                     fontWeight: FontWeight.w800,
                   ),
                 ),
@@ -69,14 +68,14 @@ class LevelRoadmap extends ConsumerWidget {
                   '${currentLevelIdx + 1} / ${sorted.length} level',
                   style: GoogleFonts.nunito(
                     color: t.mutedText,
-                    fontSize: S.font(context, 14),
+                    fontSize: (14).sp,
                     fontWeight: FontWeight.w700,
                   ),
                 ),
               ),
             ],
           ),
-          SizedBox(height: S.scale(context, 20)),
+          SizedBox(height: (20).w),
           ConstrainedBox(
             constraints: BoxConstraints(
               maxHeight: MediaQuery.of(context).size.height * 0.4,
@@ -85,11 +84,11 @@ class LevelRoadmap extends ConsumerWidget {
               child: Stack(
                 children: [
                   Positioned(
-                    left: S.scale(context, 26),
-                    top: S.scale(context, 16),
-                    bottom: S.scale(context, 16),
+                    left: (26).w,
+                    top: (16).w,
+                    bottom: (16).w,
                     child: Container(
-                      width: S.scale(context, 2),
+                      width: (2).w,
                       color: t.border.withValues(alpha: 25 / 255),
                     ),
                   ),
@@ -115,10 +114,10 @@ class LevelRoadmap extends ConsumerWidget {
                       final outerCard = Container(
                         margin: EdgeInsets.only(
                           bottom: i < sorted.length - 1
-                              ? S.scale(context, 12)
+                              ? (12).w
                               : 0,
                         ),
-                        padding: EdgeInsets.all(S.scale(context, 16)),
+                        padding: EdgeInsets.all((16).w),
                         decoration: BoxDecoration(
                           color: isCurrent
                               ? t.primary.withValues(alpha: 12 / 255)
@@ -126,7 +125,7 @@ class LevelRoadmap extends ConsumerWidget {
                               ? t.success.withValues(alpha: 12 / 255)
                               : t.bgSurface2.withValues(alpha: 76 / 255),
                           borderRadius: BorderRadius.circular(
-                            S.scale(context, 16),
+                            (16).w,
                           ),
                           border: Border.all(
                             color: isCurrent
@@ -134,7 +133,7 @@ class LevelRoadmap extends ConsumerWidget {
                                 : isPassed
                                 ? t.success.withValues(alpha: 102 / 255)
                                 : t.border.withValues(alpha: 25 / 255),
-                            width: S.scale(context, 2),
+                            width: (2).w,
                           ),
                           boxShadow: isCurrent
                               ? [
@@ -143,8 +142,8 @@ class LevelRoadmap extends ConsumerWidget {
                                       alpha: 76 / 255,
                                     ),
                                     offset: Offset(
-                                      S.scale(context, 3),
-                                      S.scale(context, 3),
+                                      (3).w,
+                                      (3).w,
                                     ),
                                     blurRadius: 0,
                                   ),
@@ -156,13 +155,13 @@ class LevelRoadmap extends ConsumerWidget {
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               SizedBox(
-                                width: S.scale(context, 28),
+                                width: (28).w,
                                 child: Column(
                                   children: [
-                                    SizedBox(height: S.scale(context, 2)),
+                                    SizedBox(height: (2).w),
                                     Container(
-                                      width: S.scale(context, 28),
-                                      height: S.scale(context, 28),
+                                      width: (28).w,
+                                      height: (28).w,
                                       decoration: BoxDecoration(
                                         shape: BoxShape.circle,
                                         color: isPassed
@@ -178,7 +177,7 @@ class LevelRoadmap extends ConsumerWidget {
                                               : t.border.withValues(
                                                   alpha: 50 / 255,
                                                 ),
-                                          width: S.scale(context, 2),
+                                          width: (2).w,
                                         ),
                                       ),
                                       child: Center(
@@ -187,7 +186,7 @@ class LevelRoadmap extends ConsumerWidget {
                                                 child: Icon(
                                                   Icons.check_rounded,
                                                   color: t.primaryContent,
-                                                  size: S.scale(context, 16),
+                                                  size: (16).w,
                                                 ),
                                               )
                                             : isCurrent
@@ -195,7 +194,7 @@ class LevelRoadmap extends ConsumerWidget {
                                                 child: Icon(
                                                   Icons.star_rounded,
                                                   color: t.primaryContent,
-                                                  size: S.scale(context, 14),
+                                                  size: (14).w,
                                                 ),
                                               )
                                             : ExcludeSemantics(
@@ -204,7 +203,7 @@ class LevelRoadmap extends ConsumerWidget {
                                                   color: t.mutedText.withValues(
                                                     alpha: 100 / 255,
                                                   ),
-                                                  size: S.scale(context, 14),
+                                                  size: (14).w,
                                                 ),
                                               ),
                                       ),
@@ -212,14 +211,14 @@ class LevelRoadmap extends ConsumerWidget {
                                   ],
                                 ),
                               ),
-                              SizedBox(width: S.scale(context, 16)),
+                              SizedBox(width: (16).w),
                               Expanded(
                                 child: Column(
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
                                     Wrap(
-                                      spacing: S.scale(context, 8),
-                                      runSpacing: S.scale(context, 4),
+                                      spacing: (8).w,
+                                      runSpacing: (4).w,
                                       crossAxisAlignment:
                                           WrapCrossAlignment.center,
                                       children: [
@@ -239,30 +238,27 @@ class LevelRoadmap extends ConsumerWidget {
                                                           alpha: 127 / 255,
                                                         ),
                                                   fontWeight: FontWeight.w800,
-                                                  fontSize: S.font(context, 14),
+                                                  fontSize: (14).sp,
                                                 ),
                                                 overflow: TextOverflow.ellipsis,
                                               ),
                                             ),
                                             if (isCurrent) ...[
                                               SizedBox(
-                                                width: S.scale(context, 8),
+                                                width: (8).w,
                                               ),
                                               Container(
-                                                padding: EdgeInsets.symmetric(
-                                                  horizontal: S.scale(
-                                                    context,
-                                                    8,
+                                                  padding: EdgeInsets.symmetric(
+                                                    horizontal: (8).w,
+                                                    vertical: (2).w,
                                                   ),
-                                                  vertical: S.scale(context, 2),
-                                                ),
                                                 decoration: BoxDecoration(
                                                   color: t.primary.withValues(
                                                     alpha: 25 / 255,
                                                   ),
                                                   borderRadius:
                                                       BorderRadius.circular(
-                                                        S.scale(context, 50),
+                                                        (50).w,
                                                       ),
                                                   border: Border.all(
                                                     color: t.primary.withValues(
@@ -270,22 +266,16 @@ class LevelRoadmap extends ConsumerWidget {
                                                     ),
                                                   ),
                                                 ),
-                                                child: FittedBox(
+                                                  child: FittedBox(
                                                   fit: BoxFit.scaleDown,
                                                   child: Text(
                                                     'SEKARANG',
                                                     style: GoogleFonts.nunito(
                                                       color: t.primary,
-                                                      fontSize: S.font(
-                                                        context,
-                                                        10,
-                                                      ),
+                                                      fontSize: (10).sp,
                                                       fontWeight:
                                                           FontWeight.w900,
-                                                      letterSpacing: S.scale(
-                                                        context,
-                                                        0.5,
-                                                      ),
+                                                      letterSpacing: (0.5).w,
                                                     ),
                                                   ),
                                                 ),
@@ -293,23 +283,20 @@ class LevelRoadmap extends ConsumerWidget {
                                             ],
                                             if (isPassed) ...[
                                               SizedBox(
-                                                width: S.scale(context, 8),
+                                                width: (8).w,
                                               ),
                                               Container(
-                                                padding: EdgeInsets.symmetric(
-                                                  horizontal: S.scale(
-                                                    context,
-                                                    8,
+                                                  padding: EdgeInsets.symmetric(
+                                                    horizontal: (8).w,
+                                                    vertical: (2).w,
                                                   ),
-                                                  vertical: S.scale(context, 2),
-                                                ),
                                                 decoration: BoxDecoration(
                                                   color: t.success.withValues(
                                                     alpha: 25 / 255,
                                                   ),
                                                   borderRadius:
                                                       BorderRadius.circular(
-                                                        S.scale(context, 50),
+                                                        (50).w,
                                                       ),
                                                   border: Border.all(
                                                     color: t.success.withValues(
@@ -317,22 +304,16 @@ class LevelRoadmap extends ConsumerWidget {
                                                     ),
                                                   ),
                                                 ),
-                                                child: FittedBox(
+                                                  child: FittedBox(
                                                   fit: BoxFit.scaleDown,
                                                   child: Text(
                                                     'SELESAI',
                                                     style: GoogleFonts.nunito(
                                                       color: t.success,
-                                                      fontSize: S.font(
-                                                        context,
-                                                        10,
-                                                      ),
+                                                      fontSize: (10).sp,
                                                       fontWeight:
                                                           FontWeight.w900,
-                                                      letterSpacing: S.scale(
-                                                        context,
-                                                        0.5,
-                                                      ),
+                                                      letterSpacing: (0.5).w,
                                                     ),
                                                   ),
                                                 ),
@@ -347,11 +328,11 @@ class LevelRoadmap extends ConsumerWidget {
                                               child: Icon(
                                                 Icons.bolt_rounded,
                                                 color: t.warning,
-                                                size: S.scale(context, 14),
+                                                size: (14).w,
                                               ),
                                             ),
                                             SizedBox(
-                                              width: S.scale(context, 4),
+                                              width: (4).w,
                                             ),
                                             FittedBox(
                                               fit: BoxFit.scaleDown,
@@ -359,14 +340,14 @@ class LevelRoadmap extends ConsumerWidget {
                                                 '${formatNumber(level.requiredXp)} XP',
                                                 style: GoogleFonts.nunito(
                                                   color: t.mutedText,
-                                                  fontSize: S.font(context, 11),
+                                                  fontSize: (11).sp,
                                                   fontWeight: FontWeight.w700,
                                                 ),
                                               ),
                                             ),
                                             if (level.rewardJewels > 0) ...[
                                               SizedBox(
-                                                width: S.scale(context, 8),
+                                                width: (8).w,
                                               ),
                                               FittedBox(
                                                 fit: BoxFit.scaleDown,
@@ -374,22 +355,19 @@ class LevelRoadmap extends ConsumerWidget {
                                                   '+${level.rewardJewels}',
                                                   style: GoogleFonts.nunito(
                                                     color: t.info,
-                                                    fontSize: S.font(
-                                                      context,
-                                                      11,
-                                                    ),
+                                                    fontSize: (11).sp,
                                                     fontWeight: FontWeight.w700,
                                                   ),
                                                 ),
                                               ),
                                               SizedBox(
-                                                width: S.scale(context, 2),
+                                                width: (2).w,
                                               ),
                                               ExcludeSemantics(
                                                 child: Icon(
                                                   Icons.diamond_rounded,
                                                   color: t.info,
-                                                  size: S.scale(context, 14),
+                                                  size: (14).w,
                                                 ),
                                               ),
                                             ],
@@ -398,7 +376,7 @@ class LevelRoadmap extends ConsumerWidget {
                                       ],
                                     ),
                                     if (isCurrent && nextLevel != null) ...[
-                                      SizedBox(height: S.scale(context, 8)),
+                                      SizedBox(height: (8).w),
                                       Container(
                                         decoration: BoxDecoration(
                                           border: Border.all(
@@ -407,12 +385,12 @@ class LevelRoadmap extends ConsumerWidget {
                                             ),
                                           ),
                                           borderRadius: BorderRadius.circular(
-                                            S.scale(context, 4),
+                                            (4).w,
                                           ),
                                         ),
                                         child: ClipRRect(
                                           borderRadius: BorderRadius.circular(
-                                            S.scale(context, 3),
+                                            (3).w,
                                           ),
                                           child: LinearProgressIndicator(
                                             value: pct,
@@ -420,18 +398,18 @@ class LevelRoadmap extends ConsumerWidget {
                                             valueColor: AlwaysStoppedAnimation(
                                               t.primary,
                                             ),
-                                            minHeight: S.scale(context, 8),
+                                            minHeight: (8).w,
                                           ),
                                         ),
                                       ),
-                                      SizedBox(height: S.scale(context, 4)),
+                                      SizedBox(height: (4).w),
                                       FittedBox(
                                         fit: BoxFit.scaleDown,
                                         child: Text(
                                           '${xpInLevel.clamp(0, 999999)} / $xpNeeded XP dalam level ini',
                                           style: GoogleFonts.nunito(
                                             color: t.mutedText,
-                                            fontSize: S.font(context, 10),
+                                            fontSize: (10).sp,
                                             fontWeight: FontWeight.w500,
                                           ),
                                         ),

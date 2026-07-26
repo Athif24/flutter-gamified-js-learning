@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
-import '../../../../core/utils/responsive_utils.dart';
 import '../../../../shared/themes/theme_provider.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class HeroCardSkeleton extends StatelessWidget {
   final BloomTheme t;
@@ -10,15 +10,15 @@ class HeroCardSkeleton extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Container(
     width: double.infinity,
-    padding: EdgeInsets.all(S.scale(context, 24)),
+    padding: EdgeInsets.all((24).w),
     decoration: BoxDecoration(
       color: t.bgSurface2,
-      borderRadius: BorderRadius.circular(S.scale(context, 24)),
-      border: Border.all(color: t.textPrimary, width: S.scale(context, 2)),
+      borderRadius: BorderRadius.circular((24).w),
+      border: Border.all(color: t.textPrimary, width: (2).w),
       boxShadow: [
         BoxShadow(
           color: t.textPrimary,
-          offset: Offset(S.scale(context, 3), S.scale(context, 3)),
+          offset: Offset((3).w, (3).w),
           blurRadius: 0,
         ),
       ],
@@ -30,68 +30,68 @@ class HeroCardSkeleton extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 Container(
-                  width: S.scale(context, 100),
-                  height: S.scale(context, 14),
+                  width: (100).w,
+                  height: (14).w,
                   decoration: BoxDecoration(
                     color: t.bgSurface3,
-                    borderRadius: BorderRadius.circular(S.scale(context, 4)),
+                    borderRadius: BorderRadius.circular((4).w),
                   ),
                 ),
                 Container(
-                  width: S.scale(context, 80),
-                  height: S.scale(context, 24),
+                  width: (80).w,
+                  height: (24).w,
                   decoration: BoxDecoration(
                     color: t.bgSurface3,
-                    borderRadius: BorderRadius.circular(S.scale(context, 50)),
+                    borderRadius: BorderRadius.circular((50).w),
                   ),
                 ),
               ],
             )
             .animate(onPlay: (c) => c.repeat())
             .shimmer(duration: 1200.ms, color: t.bgSurface3),
-        SizedBox(height: S.scale(context, 8)),
+        SizedBox(height: (8).w),
         Container(
-              width: S.scale(context, 160),
-              height: S.scale(context, 28),
+              width: (160).w,
+              height: (28).w,
               decoration: BoxDecoration(
                 color: t.bgSurface3,
-                borderRadius: BorderRadius.circular(S.scale(context, 4)),
+                borderRadius: BorderRadius.circular((4).w),
               ),
             )
             .animate(onPlay: (c) => c.repeat())
             .shimmer(duration: 1200.ms, color: t.bgSurface3),
-        SizedBox(height: S.scale(context, 16)),
+        SizedBox(height: (16).w),
         Container(
               width: double.infinity,
-              height: S.scale(context, 24),
+              height: (24).w,
               decoration: BoxDecoration(
                 color: t.bgSurface3,
-                borderRadius: BorderRadius.circular(S.scale(context, 12)),
+                borderRadius: BorderRadius.circular((12).w),
                 border: Border.all(
                   color: t.textPrimary,
-                  width: S.scale(context, 2),
+                  width: (2).w,
                 ),
               ),
             )
             .animate(onPlay: (c) => c.repeat())
             .shimmer(duration: 1200.ms, color: t.bgSurface3),
-        SizedBox(height: S.scale(context, 20)),
+        SizedBox(height: (20).w),
         Row(
           mainAxisAlignment: MainAxisAlignment.spaceEvenly,
           children: List.generate(
             3,
             (_) =>
                 Container(
-                      width: S.scale(context, 80),
-                      height: S.scale(context, 70),
+                      width: (80).w,
+                      height: (70).w,
                       decoration: BoxDecoration(
                         color: t.bgSurface3,
                         borderRadius: BorderRadius.circular(
-                          S.scale(context, 16),
+                          (16).w,
                         ),
                         border: Border.all(
                           color: t.textPrimary,
-                          width: S.scale(context, 2),
+                          width: (2).w,
                         ),
                       ),
                     )
@@ -112,7 +112,7 @@ class StatsRowSkeleton extends StatelessWidget {
   Widget build(BuildContext context) => LayoutBuilder(
     builder: (_, constraints) {
       final crossAxisCount = constraints.maxWidth > 600 ? 4 : 2;
-      final spacing = S.scale(context, 12);
+      final spacing = (12).w;
       final totalGutter = spacing * (crossAxisCount - 1);
       final childWidth = (constraints.maxWidth - totalGutter) / crossAxisCount;
       return Wrap(
@@ -124,22 +124,22 @@ class StatsRowSkeleton extends StatelessWidget {
             width: childWidth,
             child:
                 Container(
-                      padding: EdgeInsets.all(S.scale(context, 16)),
+                      padding: EdgeInsets.all((16).w),
                       decoration: BoxDecoration(
                         color: t.bgSurface2,
                         borderRadius: BorderRadius.circular(
-                          S.scale(context, 16),
+                          (16).w,
                         ),
                         border: Border.all(
                           color: t.textPrimary,
-                          width: S.scale(context, 2),
+                          width: (2).w,
                         ),
                         boxShadow: [
                           BoxShadow(
                             color: t.textPrimary,
                             offset: Offset(
-                              S.scale(context, 3),
-                              S.scale(context, 3),
+                              (3).w,
+                              (3).w,
                             ),
                             blurRadius: 0,
                           ),
@@ -149,49 +149,49 @@ class StatsRowSkeleton extends StatelessWidget {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Container(
-                            width: S.scale(context, 40),
-                            height: S.scale(context, 40),
+                            width: (40).w,
+                            height: (40).w,
                             decoration: BoxDecoration(
                               color: t.bgSurface3,
                               borderRadius: BorderRadius.circular(
-                                S.scale(context, 12),
+                                (12).w,
                               ),
                               border: Border.all(
                                 color: t.textPrimary,
-                                width: S.scale(context, 2),
+                                width: (2).w,
                               ),
                             ),
                           ),
-                          SizedBox(height: S.scale(context, 12)),
+                          SizedBox(height: (12).w),
                           Container(
-                            width: S.scale(context, 60),
-                            height: S.scale(context, 11),
+                            width: (60).w,
+                            height: (11).w,
                             decoration: BoxDecoration(
                               color: t.bgSurface3,
                               borderRadius: BorderRadius.circular(
-                                S.scale(context, 4),
+                                (4).w,
                               ),
                             ),
                           ),
-                          SizedBox(height: S.scale(context, 6)),
+                          SizedBox(height: (6).w),
                           Container(
-                            width: S.scale(context, 80),
-                            height: S.scale(context, 20),
+                            width: (80).w,
+                            height: (20).w,
                             decoration: BoxDecoration(
                               color: t.bgSurface3,
                               borderRadius: BorderRadius.circular(
-                                S.scale(context, 4),
+                                (4).w,
                               ),
                             ),
                           ),
-                          SizedBox(height: S.scale(context, 6)),
+                          SizedBox(height: (6).w),
                           Container(
-                            width: S.scale(context, 70),
-                            height: S.scale(context, 11),
+                            width: (70).w,
+                            height: (11).w,
                             decoration: BoxDecoration(
                               color: t.bgSurface3,
                               borderRadius: BorderRadius.circular(
-                                S.scale(context, 4),
+                                (4).w,
                               ),
                             ),
                           ),
@@ -214,15 +214,15 @@ class LevelSkeleton extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Container(
     width: double.infinity,
-    padding: EdgeInsets.all(S.scale(context, 20)),
+    padding: EdgeInsets.all((20).w),
     decoration: BoxDecoration(
       color: t.bgSurface2,
-      borderRadius: BorderRadius.circular(S.scale(context, 24)),
-      border: Border.all(color: t.textPrimary, width: S.scale(context, 2)),
+      borderRadius: BorderRadius.circular((24).w),
+      border: Border.all(color: t.textPrimary, width: (2).w),
       boxShadow: [
         BoxShadow(
           color: t.textPrimary,
-          offset: Offset(S.scale(context, 3), S.scale(context, 3)),
+          offset: Offset((3).w, (3).w),
           blurRadius: 0,
         ),
       ],
@@ -233,90 +233,90 @@ class LevelSkeleton extends StatelessWidget {
         Row(
               children: [
                 Container(
-                  width: S.scale(context, 20),
-                  height: S.scale(context, 20),
+                  width: (20).w,
+                  height: (20).w,
                   decoration: BoxDecoration(
                     color: t.bgSurface3,
-                    borderRadius: BorderRadius.circular(S.scale(context, 4)),
+                    borderRadius: BorderRadius.circular((4).w),
                   ),
                 ),
-                SizedBox(width: S.scale(context, 8)),
+                SizedBox(width: (8).w),
                 Container(
-                  width: S.scale(context, 80),
-                  height: S.scale(context, 16),
+                  width: (80).w,
+                  height: (16).w,
                   decoration: BoxDecoration(
                     color: t.bgSurface3,
-                    borderRadius: BorderRadius.circular(S.scale(context, 4)),
+                    borderRadius: BorderRadius.circular((4).w),
                   ),
                 ),
                 const Spacer(),
                 Container(
-                  width: S.scale(context, 60),
-                  height: S.scale(context, 14),
+                  width: (60).w,
+                  height: (14).w,
                   decoration: BoxDecoration(
                     color: t.bgSurface3,
-                    borderRadius: BorderRadius.circular(S.scale(context, 4)),
+                    borderRadius: BorderRadius.circular((4).w),
                   ),
                 ),
               ],
             )
             .animate(onPlay: (c) => c.repeat())
             .shimmer(duration: 1200.ms, color: t.bgSurface3),
-        SizedBox(height: S.scale(context, 20)),
+        SizedBox(height: (20).w),
         ...List.generate(
           3,
           (i) => Padding(
-            padding: EdgeInsets.only(bottom: i < 2 ? S.scale(context, 12) : 0),
+            padding: EdgeInsets.only(bottom: i < 2 ? (12).w : 0),
             child:
                 Row(
                       children: [
                         Container(
-                          width: S.scale(context, 28),
-                          height: S.scale(context, 28),
+                          width: (28).w,
+                          height: (28).w,
                           decoration: BoxDecoration(
                             shape: BoxShape.circle,
                             color: t.bgSurface3,
                             border: Border.all(
                               color: t.textPrimary,
-                              width: S.scale(context, 2),
+                              width: (2).w,
                             ),
                           ),
                         ),
-                        SizedBox(width: S.scale(context, 16)),
+                        SizedBox(width: (16).w),
                         Expanded(
                           child: Container(
-                            padding: EdgeInsets.all(S.scale(context, 16)),
+                            padding: EdgeInsets.all((16).w),
                             decoration: BoxDecoration(
                               color: t.bgSurface3.withValues(alpha: 50 / 255),
                               borderRadius: BorderRadius.circular(
-                                S.scale(context, 16),
+                                (16).w,
                               ),
                               border: Border.all(
                                 color: t.textPrimary,
-                                width: S.scale(context, 2),
+                                width: (2).w,
                               ),
                             ),
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
                                 Container(
-                                  width: S.scale(context, 100),
-                                  height: S.scale(context, 14),
+                                  width: (100).w,
+                                  height: (14).w,
                                   decoration: BoxDecoration(
                                     color: t.bgSurface3,
                                     borderRadius: BorderRadius.circular(
-                                      S.scale(context, 4),
+                                      (4).w,
                                     ),
                                   ),
                                 ),
-                                SizedBox(height: S.scale(context, 8)),
+                                SizedBox(height: (8).w),
                                 Container(
-                                  width: S.scale(context, 80),
-                                  height: S.scale(context, 8),
+                                  width: (80).w,
+                                  height: (8).w,
                                   decoration: BoxDecoration(
                                     color: t.bgSurface3,
                                     borderRadius: BorderRadius.circular(
-                                      S.scale(context, 4),
+                                      (4).w,
                                     ),
                                   ),
                                 ),
@@ -342,15 +342,15 @@ class BadgeGridSkeleton extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Container(
     width: double.infinity,
-    padding: EdgeInsets.all(S.scale(context, 20)),
+    padding: EdgeInsets.all((20).w),
     decoration: BoxDecoration(
       color: t.bgSurface,
-      borderRadius: BorderRadius.circular(S.scale(context, 24)),
-      border: Border.all(color: t.textPrimary, width: S.scale(context, 2)),
+      borderRadius: BorderRadius.circular((24).w),
+      border: Border.all(color: t.textPrimary, width: (2).w),
       boxShadow: [
         BoxShadow(
           color: t.textPrimary,
-          offset: Offset(S.scale(context, 3), S.scale(context, 3)),
+          offset: Offset((3).w, (3).w),
           blurRadius: 0,
         ),
       ],
@@ -361,81 +361,81 @@ class BadgeGridSkeleton extends StatelessWidget {
         Row(
               children: [
                 Container(
-                  width: S.scale(context, 20),
-                  height: S.scale(context, 20),
+                  width: (20).w,
+                  height: (20).w,
                   decoration: BoxDecoration(
                     color: t.bgSurface3,
-                    borderRadius: BorderRadius.circular(S.scale(context, 4)),
+                    borderRadius: BorderRadius.circular((4).w),
                   ),
                 ),
-                SizedBox(width: S.scale(context, 8)),
+                SizedBox(width: (8).w),
                 Container(
-                  width: S.scale(context, 100),
-                  height: S.scale(context, 16),
+                  width: (100).w,
+                  height: (16).w,
                   decoration: BoxDecoration(
                     color: t.bgSurface3,
-                    borderRadius: BorderRadius.circular(S.scale(context, 4)),
+                    borderRadius: BorderRadius.circular((4).w),
                   ),
                 ),
                 const Spacer(),
                 Container(
-                  width: S.scale(context, 50),
-                  height: S.scale(context, 14),
+                  width: (50).w,
+                  height: (14).w,
                   decoration: BoxDecoration(
                     color: t.bgSurface3,
-                    borderRadius: BorderRadius.circular(S.scale(context, 4)),
+                    borderRadius: BorderRadius.circular((4).w),
                   ),
                 ),
               ],
             )
             .animate(onPlay: (c) => c.repeat())
             .shimmer(duration: 1200.ms, color: t.bgSurface3),
-        SizedBox(height: S.scale(context, 12)),
+        SizedBox(height: (12).w),
         SizedBox(
-          height: S.scale(context, 34),
+          height: (34).w,
           child: ListView(
             scrollDirection: Axis.horizontal,
             children: List.generate(
               3,
               (_) => Padding(
-                padding: EdgeInsets.only(right: S.scale(context, 8)),
+                padding: EdgeInsets.only(right: (8).w),
                 child:
                     Container(
                           padding: EdgeInsets.symmetric(
-                            horizontal: S.scale(context, 14),
-                            vertical: S.scale(context, 6),
+                            horizontal: (14).w,
+                            vertical: (6).w,
                           ),
                           decoration: BoxDecoration(
                             color: t.bgSurface3.withValues(alpha: 50 / 255),
                             borderRadius: BorderRadius.circular(
-                              S.scale(context, 50),
+                              (50).w,
                             ),
                             border: Border.all(
                               color: t.textPrimary,
-                              width: S.scale(context, 2),
+                              width: (2).w,
                             ),
                           ),
                           child: Row(
                             mainAxisSize: MainAxisSize.min,
                             children: [
                               Container(
-                                width: S.scale(context, 40),
-                                height: S.scale(context, 13),
+                                width: (40).w,
+                                height: (13).w,
                                 decoration: BoxDecoration(
                                   color: t.bgSurface3,
                                   borderRadius: BorderRadius.circular(
-                                    S.scale(context, 4),
+                                    (4).w,
                                   ),
                                 ),
                               ),
-                              SizedBox(width: S.scale(context, 6)),
+                              SizedBox(width: (6).w),
                               Container(
-                                width: S.scale(context, 20),
-                                height: S.scale(context, 13),
+                                width: (20).w,
+                                height: (13).w,
                                 decoration: BoxDecoration(
                                   color: t.bgSurface3,
                                   borderRadius: BorderRadius.circular(
-                                    S.scale(context, 4),
+                                    (4).w,
                                   ),
                                 ),
                               ),
@@ -448,14 +448,14 @@ class BadgeGridSkeleton extends StatelessWidget {
             ),
           ),
         ),
-        SizedBox(height: S.scale(context, 12)),
+        SizedBox(height: (12).w),
         Container(
-          height: S.scale(context, 2),
+          height: (2).w,
           decoration: BoxDecoration(
             color: t.textPrimary.withValues(alpha: 80 / 255),
           ),
         ),
-        SizedBox(height: S.scale(context, 12)),
+        SizedBox(height: (12).w),
         LayoutBuilder(
           builder: (_, constraints) {
             final crossAxisCount = constraints.maxWidth > 800
@@ -465,7 +465,7 @@ class BadgeGridSkeleton extends StatelessWidget {
                 : constraints.maxWidth > 400
                 ? 3
                 : 2;
-            final spacing = S.scale(context, 12);
+            final spacing = (12).w;
             final rowCount = 2;
 
             return Column(
@@ -496,70 +496,70 @@ class BadgeGridSkeleton extends StatelessWidget {
 
   Widget _buildSkeletonCard(BloomTheme t, BuildContext context) =>
       Container(
-            padding: EdgeInsets.all(S.scale(context, 16)),
+            padding: EdgeInsets.all((16).w),
             decoration: BoxDecoration(
               color: t.bgSurface3.withValues(alpha: 50 / 255),
-              borderRadius: BorderRadius.circular(S.scale(context, 16)),
+              borderRadius: BorderRadius.circular((16).w),
               border: Border.all(
                 color: t.textPrimary,
-                width: S.scale(context, 2),
+                width: (2).w,
               ),
             ),
             child: Column(
               mainAxisSize: MainAxisSize.max,
               crossAxisAlignment: CrossAxisAlignment.center,
               children: [
-                SizedBox(height: S.scale(context, 4)),
+                SizedBox(height: (4).w),
                 Container(
-                  width: S.scale(context, 56),
-                  height: S.scale(context, 56),
+                  width: (56).w,
+                  height: (56).w,
                   decoration: BoxDecoration(
                     color: t.bgSurface3,
-                    borderRadius: BorderRadius.circular(S.scale(context, 16)),
+                    borderRadius: BorderRadius.circular((16).w),
                     border: Border.all(
                       color: t.textPrimary,
-                      width: S.scale(context, 2),
+                      width: (2).w,
                     ),
                   ),
                 ),
-                SizedBox(height: S.scale(context, 10)),
+                SizedBox(height: (10).w),
                 Container(
-                  height: S.scale(context, 36),
+                  height: (36).w,
                   width: double.infinity,
                   decoration: BoxDecoration(
                     color: t.bgSurface3,
-                    borderRadius: BorderRadius.circular(S.scale(context, 4)),
+                    borderRadius: BorderRadius.circular((4).w),
                   ),
                 ),
-                SizedBox(height: S.scale(context, 10)),
+                SizedBox(height: (10).w),
                 Container(
-                  height: S.scale(context, 20),
-                  width: S.scale(context, 60),
+                  height: (20).w,
+                  width: (60).w,
                   decoration: BoxDecoration(
                     color: t.bgSurface3,
-                    borderRadius: BorderRadius.circular(S.scale(context, 50)),
+                    borderRadius: BorderRadius.circular((50).w),
                     border: Border.all(
                       color: t.textPrimary.withValues(alpha: 50 / 255),
-                      width: S.scale(context, 1),
+                      width: (1).w,
                     ),
                   ),
                 ),
-                SizedBox(height: S.scale(context, 10)),
+                SizedBox(height: (10).w),
                 Container(
-                  height: S.scale(context, 16),
-                  width: S.scale(context, 50),
+                  height: (16).w,
+                  width: (50).w,
                   decoration: BoxDecoration(
                     color: t.bgSurface3,
-                    borderRadius: BorderRadius.circular(S.scale(context, 4)),
+                    borderRadius: BorderRadius.circular((4).w),
                   ),
                 ),
-                SizedBox(height: S.scale(context, 10)),
+                SizedBox(height: (10).w),
                 Container(
-                  height: S.scale(context, 16),
-                  width: S.scale(context, 70),
+                  height: (16).w,
+                  width: (70).w,
                   decoration: BoxDecoration(
                     color: t.bgSurface3,
-                    borderRadius: BorderRadius.circular(S.scale(context, 4)),
+                    borderRadius: BorderRadius.circular((4).w),
                   ),
                 ),
                 const Spacer(),

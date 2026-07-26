@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
-import '../../../../core/utils/responsive_utils.dart';
 import '../../../../shared/themes/theme_provider.dart';
 import '../../../../core/utils/number_formatter.dart';
 import '../../data/models/achievement_model.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class HeroCard extends StatelessWidget {
   final BloomTheme t;
@@ -27,18 +27,18 @@ class HeroCard extends StatelessWidget {
       children: [
         Container(
           width: double.infinity,
-          padding: EdgeInsets.all(S.scale(context, 24)),
+          padding: EdgeInsets.all((24).w),
           decoration: BoxDecoration(
             color: t.primary,
-            borderRadius: BorderRadius.circular(S.scale(context, 24)),
+            borderRadius: BorderRadius.circular((24).w),
             border: Border.all(
               color: t.textPrimary,
-              width: S.scale(context, 2),
+              width: (2).w,
             ),
             boxShadow: [
               BoxShadow(
                 color: t.textPrimary,
-                offset: Offset(S.scale(context, 3), S.scale(context, 3)),
+                offset: Offset((3).w, (3).w),
                 blurRadius: 0,
               ),
             ],
@@ -56,22 +56,22 @@ class HeroCard extends StatelessWidget {
                       'Progress Kamu',
                       style: GoogleFonts.nunito(
                         color: t.primaryContent.withValues(alpha: 0.8),
-                        fontSize: S.font(context, 14),
+                        fontSize: (14).sp,
                         fontWeight: FontWeight.w700,
                       ),
                     ),
                   ),
                   Container(
                     padding: EdgeInsets.symmetric(
-                      horizontal: S.scale(context, 8),
-                      vertical: S.scale(context, 4),
+                      horizontal: (8).w,
+                      vertical: (4).w,
                     ),
                     decoration: BoxDecoration(
                       color: t.primaryContent.withValues(alpha: 0.2),
-                      borderRadius: BorderRadius.circular(S.scale(context, 50)),
+                      borderRadius: BorderRadius.circular((50).w),
                       border: Border.all(
                         color: t.textPrimary,
-                        width: S.scale(context, 1.5),
+                        width: (1.5).w,
                       ),
                     ),
                     child: Row(
@@ -81,10 +81,10 @@ class HeroCard extends StatelessWidget {
                           child: Icon(
                             Icons.military_tech_rounded,
                             color: t.primaryContent,
-                            size: S.scale(context, 12),
+                            size: (12).w,
                           ),
                         ),
-                        SizedBox(width: S.scale(context, 4)),
+                        SizedBox(width: (4).w),
                         FittedBox(
                           fit: BoxFit.scaleDown,
                           child: Text(
@@ -92,7 +92,7 @@ class HeroCard extends StatelessWidget {
                             style: GoogleFonts.nunito(
                               color: t.primaryContent,
                               fontWeight: FontWeight.w800,
-                              fontSize: S.font(context, 11),
+                              fontSize: (11).sp,
                             ),
                           ),
                         ),
@@ -108,12 +108,12 @@ class HeroCard extends StatelessWidget {
                   name,
                   style: GoogleFonts.nunito(
                     color: t.primaryContent,
-                    fontSize: S.font(context, 24),
+                    fontSize: (24).sp,
                     fontWeight: FontWeight.w900,
                   ),
                 ),
               ),
-              SizedBox(height: S.scale(context, 12)),
+              SizedBox(height: (12).w),
 
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -124,10 +124,10 @@ class HeroCard extends StatelessWidget {
                         child: Icon(
                           Icons.bolt_rounded,
                           color: t.primaryContent.withValues(alpha: 0.8),
-                          size: S.scale(context, 16),
+                          size: (16).w,
                         ),
                       ),
-                      SizedBox(width: S.scale(context, 6)),
+                      SizedBox(width: (6).w),
                       FittedBox(
                         fit: BoxFit.scaleDown,
                         child: Text(
@@ -135,7 +135,7 @@ class HeroCard extends StatelessWidget {
                           style: GoogleFonts.nunito(
                             color: t.primaryContent.withValues(alpha: 0.8),
                             fontWeight: FontWeight.w800,
-                            fontSize: S.font(context, 14),
+                            fontSize: (14).sp,
                           ),
                         ),
                       ),
@@ -154,19 +154,19 @@ class HeroCard extends StatelessWidget {
                                   : 'Max level!',
                               style: GoogleFonts.nunito(
                                 color: t.primaryContent.withValues(alpha: 0.8),
-                                fontSize: S.font(context, 12),
+                                fontSize: (12).sp,
                               ),
                             ),
                           ),
                         ),
                         if (xp.nextLevelTitle != null)
                           Padding(
-                            padding: EdgeInsets.only(left: S.scale(context, 4)),
+                            padding: EdgeInsets.only(left: (4).w),
                             child: ExcludeSemantics(
                               child: Icon(
                                 Icons.chevron_right,
                                 color: t.primaryContent.withValues(alpha: 0.8),
-                                size: S.scale(context, 14),
+                                size: (14).w,
                               ),
                             ),
                           ),
@@ -175,25 +175,25 @@ class HeroCard extends StatelessWidget {
                   ),
                 ],
               ),
-              SizedBox(height: S.scale(context, 6)),
+              SizedBox(height: (6).w),
               Container(
-                height: S.scale(context, 24),
+                height: (24).w,
                 decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(S.scale(context, 12)),
+                  borderRadius: BorderRadius.circular((12).w),
                   border: Border.all(
                     color: t.border.withValues(alpha: 120 / 255),
-                    width: S.scale(context, 2),
+                    width: (2).w,
                   ),
                   boxShadow: [
                     BoxShadow(
                       color: t.border.withValues(alpha: 75 / 255),
-                      offset: Offset(S.scale(context, 1), S.scale(context, 1)),
+                      offset: Offset((1).w, (1).w),
                       blurRadius: 0,
                     ),
                   ],
                 ),
                 child: ClipRRect(
-                  borderRadius: BorderRadius.circular(S.scale(context, 10)),
+                  borderRadius: BorderRadius.circular((10).w),
                   child: TweenAnimationBuilder<double>(
                     tween: Tween(begin: 0, end: xp.progress),
                     duration: const Duration(milliseconds: 1000),
@@ -202,12 +202,12 @@ class HeroCard extends StatelessWidget {
                       value: value,
                       backgroundColor: t.bgSurface3,
                       valueColor: AlwaysStoppedAnimation(t.primary),
-                      minHeight: S.scale(context, 20),
+                      minHeight: (20).w,
                     ),
                   ),
                 ),
               ),
-              SizedBox(height: S.scale(context, 8)),
+              SizedBox(height: (8).w),
               Row(
                 children: [
                   FittedBox(
@@ -216,7 +216,7 @@ class HeroCard extends StatelessWidget {
                       xp.levelTitle,
                       style: GoogleFonts.nunito(
                         color: t.primaryContent.withValues(alpha: 0.8),
-                        fontSize: S.font(context, 12),
+                        fontSize: (12).sp,
                         fontWeight: FontWeight.w700,
                       ),
                     ),
@@ -229,7 +229,7 @@ class HeroCard extends StatelessWidget {
                         xp.nextLevelTitle!,
                         style: GoogleFonts.nunito(
                           color: t.primaryContent.withValues(alpha: 0.8),
-                          fontSize: S.font(context, 12),
+                          fontSize: (12).sp,
                           fontWeight: FontWeight.w700,
                         ),
                       ),
@@ -237,19 +237,19 @@ class HeroCard extends StatelessWidget {
                 ],
               ),
 
-              SizedBox(height: S.scale(context, 12)),
+              SizedBox(height: (12).w),
               Container(
                 width: double.infinity,
                 padding: EdgeInsets.symmetric(
-                  vertical: S.scale(context, 12),
-                  horizontal: S.scale(context, 16),
+                  vertical: (12).w,
+                  horizontal: (16).w,
                 ),
                 decoration: BoxDecoration(
                   color: t.bgSurface.withValues(alpha: 0.2),
-                  borderRadius: BorderRadius.circular(S.scale(context, 16)),
+                  borderRadius: BorderRadius.circular((16).w),
                   border: Border.all(
                     color: t.textPrimary.withValues(alpha: 0.5),
-                    width: S.scale(context, 2),
+                    width: (2).w,
                   ),
                 ),
                 child: Row(
@@ -260,33 +260,33 @@ class HeroCard extends StatelessWidget {
                         children: [
                           ExcludeSemantics(
                             child: Container(
-                              width: S.scale(context, 28),
-                              height: S.scale(context, 28),
+                              width: (28).w,
+                              height: (28).w,
                               decoration: BoxDecoration(
                                 color: t.warning.withValues(alpha: 0.15),
                                 shape: BoxShape.circle,
                                 border: Border.all(
                                   color: t.warning.withValues(alpha: 0.3),
-                                  width: S.scale(context, 1.5),
+                                  width: (1.5).w,
                                 ),
                               ),
                               child: Center(
                                 child: Icon(
                                   Icons.local_fire_department_rounded,
                                   color: t.warning,
-                                  size: S.scale(context, 16),
+                                  size: (16).w,
                                 ),
                               ),
                             ),
                           ),
-                          SizedBox(height: S.scale(context, 8)),
+                          SizedBox(height: (8).w),
                           FittedBox(
                             fit: BoxFit.scaleDown,
                             child: Text(
                               '${streak?.currentStreak ?? 0}',
                               style: GoogleFonts.nunito(
                                 color: t.primaryContent,
-                                fontSize: S.font(context, 18),
+                                fontSize: (18).sp,
                                 fontWeight: FontWeight.w900,
                               ),
                             ),
@@ -297,9 +297,9 @@ class HeroCard extends StatelessWidget {
                               'HARI STREAK',
                               style: GoogleFonts.nunito(
                                 color: t.primaryContent.withValues(alpha: 0.8),
-                                fontSize: S.font(context, 10),
+                                fontSize: (10).sp,
                                 fontWeight: FontWeight.w700,
-                                letterSpacing: S.scale(context, 0.5),
+                                letterSpacing: (0.5).w,
                               ),
                             ),
                           ),
@@ -307,8 +307,8 @@ class HeroCard extends StatelessWidget {
                       ),
                     ),
                     Container(
-                      width: S.scale(context, 1),
-                      height: S.scale(context, 40),
+                      width: (1).w,
+                      height: (40).w,
                       color: t.textPrimary.withValues(alpha: 0.2),
                     ),
                     Expanded(
@@ -316,33 +316,33 @@ class HeroCard extends StatelessWidget {
                         children: [
                           ExcludeSemantics(
                             child: Container(
-                              width: S.scale(context, 32),
-                              height: S.scale(context, 32),
+                              width: (32).w,
+                              height: (32).w,
                               decoration: BoxDecoration(
                                 color: t.info.withValues(alpha: 0.15),
                                 shape: BoxShape.circle,
                                 border: Border.all(
                                   color: t.info.withValues(alpha: 0.3),
-                                  width: S.scale(context, 1.5),
+                                  width: (1.5).w,
                                 ),
                               ),
                               child: Center(
                                 child: Icon(
                                   Icons.diamond_rounded,
                                   color: t.info,
-                                  size: S.scale(context, 16),
+                                  size: (16).w,
                                 ),
                               ),
                             ),
                           ),
-                          SizedBox(height: S.scale(context, 8)),
+                          SizedBox(height: (8).w),
                           FittedBox(
                             fit: BoxFit.scaleDown,
                             child: Text(
                               formatNumber(xp.jewels),
                               style: GoogleFonts.nunito(
                                 color: t.primaryContent,
-                                fontSize: S.font(context, 18),
+                                fontSize: (18).sp,
                                 fontWeight: FontWeight.w900,
                               ),
                             ),
@@ -353,9 +353,9 @@ class HeroCard extends StatelessWidget {
                               'JEWELS',
                               style: GoogleFonts.nunito(
                                 color: t.primaryContent.withValues(alpha: 0.8),
-                                fontSize: S.font(context, 10),
+                                fontSize: (10).sp,
                                 fontWeight: FontWeight.w700,
-                                letterSpacing: S.scale(context, 0.5),
+                                letterSpacing: (0.5).w,
                               ),
                             ),
                           ),
@@ -363,8 +363,8 @@ class HeroCard extends StatelessWidget {
                       ),
                     ),
                     Container(
-                      width: S.scale(context, 1),
-                      height: S.scale(context, 40),
+                      width: (1).w,
+                      height: (40).w,
                       color: t.textPrimary.withValues(alpha: 0.2),
                     ),
                     Expanded(
@@ -372,33 +372,33 @@ class HeroCard extends StatelessWidget {
                         children: [
                           ExcludeSemantics(
                             child: Container(
-                              width: S.scale(context, 32),
-                              height: S.scale(context, 32),
+                              width: (32).w,
+                              height: (32).w,
                               decoration: BoxDecoration(
                                 color: t.error.withValues(alpha: 0.15),
                                 shape: BoxShape.circle,
                                 border: Border.all(
                                   color: t.error.withValues(alpha: 0.3),
-                                  width: S.scale(context, 1.5),
+                                  width: (1.5).w,
                                 ),
                               ),
                               child: Center(
                                 child: Icon(
                                   Icons.favorite_rounded,
                                   color: t.error,
-                                  size: S.scale(context, 16),
+                                  size: (16).w,
                                 ),
                               ),
                             ),
                           ),
-                          SizedBox(height: S.scale(context, 8)),
+                          SizedBox(height: (8).w),
                           FittedBox(
                             fit: BoxFit.scaleDown,
                             child: Text(
                               '${lives?.current ?? 0}',
                               style: GoogleFonts.nunito(
                                 color: t.primaryContent,
-                                fontSize: S.font(context, 18),
+                                fontSize: (18).sp,
                                 fontWeight: FontWeight.w900,
                               ),
                             ),
@@ -409,9 +409,9 @@ class HeroCard extends StatelessWidget {
                               'LIVES',
                               style: GoogleFonts.nunito(
                                 color: t.primaryContent.withValues(alpha: 0.8),
-                                fontSize: S.font(context, 10),
+                                fontSize: (10).sp,
                                 fontWeight: FontWeight.w700,
-                                letterSpacing: S.scale(context, 0.5),
+                                letterSpacing: (0.5).w,
                               ),
                             ),
                           ),

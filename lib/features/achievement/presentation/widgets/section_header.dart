@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
-import '../../../../core/utils/responsive_utils.dart';
 import '../../../../shared/themes/theme_provider.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class SectionHeader extends StatelessWidget {
   final BloomTheme t;
@@ -20,13 +20,13 @@ class SectionHeader extends StatelessWidget {
   Widget build(BuildContext context) {
     return Row(
       children: [
-        ExcludeSemantics(child: Icon(icon, color: t.warning, size: S.scale(context, 20))),
-        SizedBox(width: S.scale(context, 8)),
+        ExcludeSemantics(child: Icon(icon, color: t.warning, size: (20).w)),
+        SizedBox(width: (8).w),
         Text(
           title,
           style: GoogleFonts.nunito(
             color: t.textPrimary,
-            fontSize: S.font(context, 16),
+            fontSize: (16).sp,
             fontWeight: FontWeight.w800,
           ),
         ),
@@ -36,7 +36,7 @@ class SectionHeader extends StatelessWidget {
             count!,
             style: GoogleFonts.nunito(
               color: t.textSecondary,
-              fontSize: S.font(context, 13),
+              fontSize: (13).sp,
               fontWeight: FontWeight.w700,
             ),
           ),
