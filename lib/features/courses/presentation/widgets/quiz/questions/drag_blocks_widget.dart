@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../../../../../../shared/themes/theme_provider.dart';
-import '../../../../../../core/utils/responsive_utils.dart';
 import '../../../../data/models/course_model.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class CodeBlockItem {
   final String id;
@@ -66,26 +66,26 @@ class DragBlocksWidgetState extends State<DragBlocksWidget> {
         children: [
           Container(
             padding: EdgeInsets.symmetric(
-              horizontal: S.scale(context, 8),
-              vertical: S.scale(context, 4),
+              horizontal: (8).w,
+              vertical: (4).w,
             ),
             decoration: BoxDecoration(
               color: widget.t.info.withValues(alpha: 0.15),
-              borderRadius: BorderRadius.circular(S.scale(context, 6)),
+              borderRadius: BorderRadius.circular((6).w),
             ),
             child: Text(
               'JAVASCRIPT',
               style: GoogleFonts.firaCode(
                 color: widget.t.info,
-                fontSize: S.font(context, 10),
+                fontSize: (10).sp,
                 fontWeight: FontWeight.w800,
-                letterSpacing: S.scale(context, 1.2),
+                letterSpacing: (1.2).w,
               ),
             ),
           ),
         ],
       ),
-      SizedBox(height: S.scale(context, 12)),
+      SizedBox(height: (12).w),
       ReorderableListView.builder(
         buildDefaultDragHandles: false,
         shrinkWrap: true,
@@ -103,10 +103,10 @@ class DragBlocksWidgetState extends State<DragBlocksWidget> {
           final block = _orderedBlocks[i];
           return Container(
             key: ValueKey(block.id),
-            margin: EdgeInsets.only(bottom: S.scale(context, 8)),
+            margin: EdgeInsets.only(bottom: (8).w),
             decoration: BoxDecoration(
               color: widget.t.bgSurface2,
-              borderRadius: BorderRadius.circular(S.scale(context, 14)),
+              borderRadius: BorderRadius.circular((14).w),
               border: Border.all(color: widget.t.info.withValues(alpha: 0.3)),
             ),
             child: Row(
@@ -114,29 +114,29 @@ class DragBlocksWidgetState extends State<DragBlocksWidget> {
                 ReorderableDragStartListener(
                   index: i,
                   child: Container(
-                    width: S.scale(context, 56),
-                    height: S.scale(context, 50),
+                    width: (56).w,
+                    height: (50).w,
                     alignment: Alignment.center,
                     child: Icon(
                       Icons.drag_handle_rounded,
                       color: widget.t.mutedText.withValues(alpha: 0.3),
-                      size: S.scale(context, 28),
+                      size: (28).w,
                     ),
                   ),
                 ),
                 Expanded(
                   child: Padding(
                     padding: EdgeInsets.fromLTRB(
-                      S.scale(context, 4),
-                      S.scale(context, 12),
-                      S.scale(context, 12),
-                      S.scale(context, 12),
+                      (4).w,
+                      (12).w,
+                      (12).w,
+                      (12).w,
                     ),
                     child: Text(
                       block.text,
                       style: GoogleFonts.firaCode(
                         color: widget.t.info,
-                        fontSize: S.font(context, 12),
+                        fontSize: (12).sp,
                         height: 1.6,
                       ),
                     ),

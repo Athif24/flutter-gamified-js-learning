@@ -5,11 +5,10 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:go_router/go_router.dart';
 import '../../../../../shared/themes/theme_provider.dart';
-
-import '../../../../../core/utils/responsive_utils.dart';
 import '../../../../../core/utils/error_helper.dart';
 import '../../../data/models/course_model.dart';
 import '../../providers/course_provider.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class CourseCard extends ConsumerStatefulWidget {
   final CourseModel course;
@@ -47,7 +46,7 @@ class CourseCardState extends ConsumerState<CourseCard> {
             backgroundColor: widget.t.error,
             behavior: SnackBarBehavior.floating,
             shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(S.scale(context, 12)),
+              borderRadius: BorderRadius.circular((12).w),
             ),
           ),
         );
@@ -82,15 +81,15 @@ class CourseCardState extends ConsumerState<CourseCard> {
     final (headerBg, headerFg) = palettes[index % palettes.length];
 
     Widget card = Container(
-      margin: EdgeInsets.only(bottom: S.scale(context, 16)),
+      margin: EdgeInsets.only(bottom: (16).w),
       decoration: BoxDecoration(
         color: t.bgSurface,
-        borderRadius: BorderRadius.circular(S.scale(context, 24)),
-        border: Border.all(color: t.textPrimary, width: S.scale(context, 2)),
+        borderRadius: BorderRadius.circular((24).w),
+        border: Border.all(color: t.textPrimary, width: (2).w),
         boxShadow: [
           BoxShadow(
             color: t.textPrimary,
-            offset: Offset(S.scale(context, 3), S.scale(context, 3)),
+            offset: Offset((3).w, (3).w),
             blurRadius: 0,
           ),
         ],
@@ -101,11 +100,11 @@ class CourseCardState extends ConsumerState<CourseCard> {
           Hero(
             tag: 'course-thumb-${course.id}',
             child: Container(
-              height: S.scale(context, 144),
+              height: (144).w,
               decoration: BoxDecoration(
                 color: headerBg,
                 borderRadius: BorderRadius.vertical(
-                  top: Radius.circular(S.scale(context, 23)),
+                  top: Radius.circular((23).w),
                 ),
                 image: course.thumbnail != null
                     ? DecorationImage(
@@ -120,40 +119,40 @@ class CourseCardState extends ConsumerState<CourseCard> {
                     Center(
                       child: Icon(
                         Icons.menu_book,
-                        size: S.scale(context, 56),
+                        size: (56).w,
                         color: headerFg.withValues(alpha: 0.8),
                       ),
                     ),
                   if (isCompleted)
                     Positioned(
-                      right: S.scale(context, 12),
-                      top: S.scale(context, 12),
+                      right: (12).w,
+                      top: (12).w,
                       child: Container(
                         padding: EdgeInsets.symmetric(
-                          horizontal: S.scale(context, 8),
-                          vertical: S.scale(context, 4),
+                          horizontal: (8).w,
+                          vertical: (4).w,
                         ),
                         decoration: BoxDecoration(
                           color: t.primary.withValues(alpha: 0.2),
                           borderRadius: BorderRadius.circular(
-                            S.scale(context, 50),
+                            (50).w,
                           ),
-                          border: Border.all(color: t.textPrimary, width: S.scale(context, 2)),
+                          border: Border.all(color: t.textPrimary, width: (2).w),
                         ),
                         child: Row(
                           mainAxisSize: MainAxisSize.min,
                           children: [
                             Icon(
                               Icons.check,
-                              size: S.scale(context, 12),
+                              size: (12).w,
                               color: t.primary,
                             ),
-                            SizedBox(width: S.scale(context, 4)),
+                            SizedBox(width: (4).w),
                             Text(
                               'Selesai',
                               style: GoogleFonts.nunito(
                                 color: t.primary,
-                                fontSize: S.font(context, 10),
+                                fontSize: (10).sp,
                                 fontWeight: FontWeight.w700,
                               ),
                             ),
@@ -163,25 +162,25 @@ class CourseCardState extends ConsumerState<CourseCard> {
                     ),
                   if (isEnrolled && !isCompleted)
                     Positioned(
-                      right: S.scale(context, 12),
-                      top: S.scale(context, 12),
+                      right: (12).w,
+                      top: (12).w,
                       child: Container(
                         padding: EdgeInsets.symmetric(
-                          horizontal: S.scale(context, 8),
-                          vertical: S.scale(context, 4),
+                          horizontal: (8).w,
+                          vertical: (4).w,
                         ),
                         decoration: BoxDecoration(
                           color: t.primary.withValues(alpha: 0.2),
                           borderRadius: BorderRadius.circular(
-                            S.scale(context, 50),
+                            (50).w,
                           ),
-                          border: Border.all(color: t.textPrimary, width: S.scale(context, 2)),
+                          border: Border.all(color: t.textPrimary, width: (2).w),
                         ),
                         child: Text(
                           'Enrolled',
                           style: GoogleFonts.nunito(
                             color: t.textPrimary,
-                            fontSize: S.font(context, 10),
+                            fontSize: (10).sp,
                             fontWeight: FontWeight.w700,
                           ),
                         ),
@@ -193,10 +192,10 @@ class CourseCardState extends ConsumerState<CourseCard> {
           ),
           Padding(
             padding: EdgeInsets.fromLTRB(
-              S.scale(context, 16),
-              S.scale(context, 12),
-              S.scale(context, 16),
-              S.scale(context, 16),
+              (16).w,
+              (12).w,
+              (16).w,
+              (16).w,
             ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -209,7 +208,7 @@ class CourseCardState extends ConsumerState<CourseCard> {
                       course.title,
                       style: GoogleFonts.nunito(
                         color: t.textPrimary,
-                        fontSize: S.font(context, 16),
+                        fontSize: (16).sp,
                         fontWeight: FontWeight.w800,
                       ),
                       maxLines: 2,
@@ -219,28 +218,28 @@ class CourseCardState extends ConsumerState<CourseCard> {
                 ),
                 if (course.description != null &&
                     course.description!.isNotEmpty) ...[
-                  SizedBox(height: S.scale(context, 4)),
+                  SizedBox(height: (4).w),
                   Text(
                     course.description!,
                     style: GoogleFonts.nunito(
                       color: t.mutedText,
-                      fontSize: S.font(context, 12),
+                      fontSize: (12).sp,
                     ),
                     maxLines: 2,
                     overflow: TextOverflow.ellipsis,
                   ),
                 ],
-                SizedBox(height: S.scale(context, 4)),
+                SizedBox(height: (4).w),
                 Text(
                   '${course.totalLessons} lesson',
                   style: GoogleFonts.nunito(
                     color: t.mutedText,
-                    fontSize: S.font(context, 12),
+                    fontSize: (12).sp,
                     fontWeight: FontWeight.w600,
                   ),
                 ),
                 if (isEnrolled) ...[
-                  SizedBox(height: S.scale(context, 10)),
+                  SizedBox(height: (10).w),
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
@@ -248,31 +247,31 @@ class CourseCardState extends ConsumerState<CourseCard> {
                         'Progress',
                         style: GoogleFonts.nunito(
                           color: t.mutedText,
-                          fontSize: S.font(context, 11),
+                          fontSize: (11).sp,
                         ),
                       ),
                       Text(
                         '$progressPct%',
                         style: GoogleFonts.nunito(
                           color: t.textPrimary,
-                          fontSize: S.font(context, 11),
+                          fontSize: (11).sp,
                           fontWeight: FontWeight.w700,
                         ),
                       ),
                     ],
                   ),
-                  SizedBox(height: S.scale(context, 4)),
+                  SizedBox(height: (4).w),
                   ClipRRect(
-                    borderRadius: BorderRadius.circular(S.scale(context, 4)),
+                    borderRadius: BorderRadius.circular((4).w),
                     child: LinearProgressIndicator(
                       value: progress.clamp(0.0, 1.0),
                       backgroundColor: t.bgSurface2,
                       valueColor: AlwaysStoppedAnimation(t.primary),
-                      minHeight: S.scale(context, 10),
+                      minHeight: (10).w,
                     ),
                   ),
                 ],
-                SizedBox(height: S.scale(context, 12)),
+                SizedBox(height: (12).w),
                 if (isEnrolled)
                   Semantics(
                     label: isCompleted
@@ -285,23 +284,23 @@ class CourseCardState extends ConsumerState<CourseCard> {
                       child: Container(
                         width: double.infinity,
                         constraints: BoxConstraints(
-                          minHeight: S.scale(context, 48),
+                          minHeight: (48).w,
                         ),
                         padding: EdgeInsets.symmetric(
-                          vertical: S.scale(context, 8),
+                          vertical: (8).w,
                         ),
                         decoration: BoxDecoration(
                           color: t.bgSurface,
                           borderRadius: BorderRadius.circular(
-                            S.scale(context, 16),
+                            (16).w,
                           ),
-                          border: Border.all(color: t.textPrimary, width: S.scale(context, 2)),
+                          border: Border.all(color: t.textPrimary, width: (2).w),
                           boxShadow: [
                             BoxShadow(
                               color: t.textPrimary,
                               offset: Offset(
-                                S.scale(context, 3),
-                                S.scale(context, 3),
+                                (3).w,
+                                (3).w,
                               ),
                               blurRadius: 0,
                             ),
@@ -314,22 +313,22 @@ class CourseCardState extends ConsumerState<CourseCard> {
                               if (isCompleted)
                                 Icon(
                                   Icons.check,
-                                  size: S.scale(context, 16),
+                                  size: (16).w,
                                   color: t.success,
                                 ),
                               Text(
                                 isCompleted ? ' Ulangi' : 'Lanjutkan',
                                 style: GoogleFonts.nunito(
                                   color: t.textPrimary,
-                                  fontSize: S.font(context, 13),
+                                  fontSize: (13).sp,
                                   fontWeight: FontWeight.w800,
                                 ),
                               ),
                               if (!isCompleted) ...[
-                                SizedBox(width: S.scale(context, 4)),
+                                SizedBox(width: (4).w),
                                 Icon(
                                   Icons.arrow_forward,
-                                  size: S.scale(context, 16),
+                                  size: (16).w,
                                   color: t.textPrimary,
                                 ),
                               ],
@@ -353,23 +352,23 @@ class CourseCardState extends ConsumerState<CourseCard> {
                       child: Container(
                         width: double.infinity,
                         constraints: BoxConstraints(
-                          minHeight: S.scale(context, 48),
+                          minHeight: (48).w,
                         ),
                         padding: EdgeInsets.symmetric(
-                          vertical: S.scale(context, 8),
+                          vertical: (8).w,
                         ),
                         decoration: BoxDecoration(
                           color: t.primary,
                           borderRadius: BorderRadius.circular(
-                            S.scale(context, 16),
+                            (16).w,
                           ),
-                          border: Border.all(color: t.textPrimary, width: S.scale(context, 2)),
+                          border: Border.all(color: t.textPrimary, width: (2).w),
                           boxShadow: [
                             BoxShadow(
                               color: t.textPrimary,
                               offset: Offset(
-                                S.scale(context, 3),
-                                S.scale(context, 3),
+                                (3).w,
+                                (3).w,
                               ),
                               blurRadius: 0,
                             ),
@@ -378,10 +377,10 @@ class CourseCardState extends ConsumerState<CourseCard> {
                         child: Center(
                           child: _isEnrolling
                               ? SizedBox(
-                                  width: S.scale(context, 18),
-                                  height: S.scale(context, 18),
+                                  width: (18).w,
+                                  height: (18).w,
                                   child: CircularProgressIndicator(
-                                    strokeWidth: S.scale(context, 2),
+                                    strokeWidth: (2).w,
                                     color: t.primaryContent,
                                   ),
                                 )
@@ -392,14 +391,14 @@ class CourseCardState extends ConsumerState<CourseCard> {
                                       'Mulai',
                                       style: GoogleFonts.nunito(
                                         color: t.primaryContent,
-                                        fontSize: S.font(context, 13),
+                                        fontSize: (13).sp,
                                         fontWeight: FontWeight.w800,
                                       ),
                                     ),
-                                    SizedBox(width: S.scale(context, 4)),
+                                    SizedBox(width: (4).w),
                                     Icon(
                                       Icons.arrow_forward,
-                                      size: S.scale(context, 16),
+                                      size: (16).w,
                                       color: t.primaryContent,
                                     ),
                                   ],

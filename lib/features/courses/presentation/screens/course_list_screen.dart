@@ -11,9 +11,8 @@ import '../../../../shared/widgets/main_screen.dart';
 import '../../../../shared/widgets/error_body.dart';
 import '../../../../core/utils/error_helper.dart';
 import '../../../../core/constants/app_strings.dart';
-import '../providers/course_provider.dart';
-import '../../../../core/utils/responsive_utils.dart';
-import '../../data/models/course_model.dart';
+import '../providers/course_provider.dart';import '../../data/models/course_model.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class CourseListScreen extends ConsumerStatefulWidget {
   const CourseListScreen({super.key});
@@ -78,7 +77,7 @@ class _CourseListScreenState extends ConsumerState<CourseListScreen> {
                 child: Center(
                   child: ConstrainedBox(
                     constraints: BoxConstraints(
-                      maxWidth: S.isTablet(context) ? 600 : double.infinity,
+                      maxWidth: MediaQuery.of(context).size.shortestSide >= 600 ? 600 : double.infinity,
                     ),
                     child: CustomScrollView(
                       physics: const AlwaysScrollableScrollPhysics(),
@@ -134,7 +133,7 @@ class _CourseListScreenState extends ConsumerState<CourseListScreen> {
       return SliverFillRemaining(child: EmptyState(t: t));
     }
     return SliverPadding(
-      padding: EdgeInsets.only(bottom: S.scale(context, 32)),
+      padding: EdgeInsets.only(bottom: (32).w),
       sliver: SliverList(
         delegate: SliverChildBuilderDelegate((_, i) {
           if (i == 0) {
@@ -142,13 +141,13 @@ class _CourseListScreenState extends ConsumerState<CourseListScreen> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 HeaderBanner(courseCount: courses.length, t: t),
-                SizedBox(height: S.scale(context, 24)),
+                SizedBox(height: (24).w),
               ],
             );
           }
           final course = courses[i - 1];
           return Padding(
-            padding: EdgeInsets.symmetric(horizontal: S.scale(context, 20)),
+            padding: EdgeInsets.symmetric(horizontal: (20).w),
             child: CourseCard(course: course, index: i - 1, t: t)
                 .animate()
                 .fadeIn(delay: (60 * (i - 1)).ms)
@@ -169,13 +168,13 @@ class _CourseListScreenState extends ConsumerState<CourseListScreen> {
         (_, _) => Column(
           children: [
             HeaderBannerSkeleton(t: t),
-            SizedBox(height: S.scale(context, 24)),
+            SizedBox(height: (24).w),
             Padding(
               padding: EdgeInsets.fromLTRB(
-                S.scale(context, 20),
+                (20).w,
                 0,
-                S.scale(context, 20),
-                S.scale(context, 32),
+                (20).w,
+                (32).w,
               ),
               child: Column(
                 children: List.generate(count, (_) => CourseCardSkeleton(t: t)),

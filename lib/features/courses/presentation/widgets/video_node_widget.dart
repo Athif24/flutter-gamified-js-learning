@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:video_player/video_player.dart';
-import '../../../../core/utils/responsive_utils.dart';
 import '../../../../shared/themes/theme_provider.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class VideoNodeWidget extends StatefulWidget {
   final String src;
@@ -52,11 +52,11 @@ class _VideoNodeWidgetState extends State<VideoNodeWidget> {
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                Icon(Icons.videocam_off_rounded, color: widget.t.mutedText, size: S.scale(context, 32)),
-                SizedBox(height: S.scale(context, 8)),
+                Icon(Icons.videocam_off_rounded, color: widget.t.mutedText, size: (32).w),
+                SizedBox(height: (8).w),
                 Text(
                   'Video tidak dapat dimuat',
-                  style: TextStyle(color: widget.t.mutedText, fontSize: S.font(context, 13)),
+                  style: TextStyle(color: widget.t.mutedText, fontSize: (13).sp),
                 ),
               ],
             ),
@@ -97,8 +97,8 @@ class _VideoNodeWidgetState extends State<VideoNodeWidget> {
                 _playing ? _controller!.play() : _controller!.pause();
               },
               child: Container(
-                width: S.scale(context, 56),
-                height: S.scale(context, 56),
+                width: (56).w,
+                height: (56).w,
                 decoration: BoxDecoration(
                   color: Colors.black.withValues(alpha: 0.5),
                   shape: BoxShape.circle,
@@ -108,7 +108,7 @@ class _VideoNodeWidgetState extends State<VideoNodeWidget> {
                       ? Icons.pause_rounded
                       : Icons.play_arrow_rounded,
                   color: Colors.white,
-                  size: S.scale(context, 32),
+                  size: (32).w,
                 ),
               ),
             ),
@@ -118,7 +118,7 @@ class _VideoNodeWidgetState extends State<VideoNodeWidget> {
       VideoProgressIndicator(
         _controller!,
         allowScrubbing: true,
-        padding: EdgeInsets.all(S.scale(context, 8)),
+        padding: EdgeInsets.all((8).w),
         colors: VideoProgressColors(
           playedColor: widget.t.primary,
           bufferedColor: widget.t.primary.withValues(alpha: 0.3),

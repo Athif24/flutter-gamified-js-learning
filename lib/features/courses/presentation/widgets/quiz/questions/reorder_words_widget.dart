@@ -2,8 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bounceable/flutter_bounceable.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../../../../../../shared/themes/theme_provider.dart';
-import '../../../../../../core/utils/responsive_utils.dart';
 import '../../../../data/models/course_model.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 bool detectIsCodeMode(List<QuizOption> options) {
   int score = 0;
@@ -163,18 +163,18 @@ class ReorderWordsWidgetState extends State<ReorderWordsWidget> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         if (_isCodeMode) _buildCodeAnswerArea() else _buildWordAnswerArea(),
-        SizedBox(height: S.scale(context, 12)),
+        SizedBox(height: (12).w),
         Text(
           _isCodeMode
               ? (_lineMode ? 'Baris tersedia:' : 'Token tersedia:')
               : 'Kata tersedia:',
           style: GoogleFonts.nunito(
-            fontSize: S.font(context, 11),
+            fontSize: (11).sp,
             fontWeight: FontWeight.w500,
             color: widget.t.mutedText,
           ),
         ),
-        SizedBox(height: S.scale(context, 8)),
+        SizedBox(height: (8).w),
         if (_isCodeMode) _buildCodeChips() else _buildWordChips(),
       ],
     );
@@ -183,28 +183,28 @@ class ReorderWordsWidgetState extends State<ReorderWordsWidget> {
   Widget _buildWordAnswerArea() {
     return Container(
       width: double.infinity,
-      constraints: BoxConstraints(minHeight: S.scale(context, 60)),
-      padding: EdgeInsets.all(S.scale(context, 12)),
+      constraints: BoxConstraints(minHeight: (60).w),
+      padding: EdgeInsets.all((12).w),
       decoration: BoxDecoration(
         color: widget.t.bgSurface,
-        borderRadius: BorderRadius.circular(S.scale(context, 12)),
+        borderRadius: BorderRadius.circular((12).w),
         border: Border.all(
           color: widget.t.border.withValues(alpha: 0.5),
-          width: S.scale(context, 1.5),
+          width: (1.5).w,
         ),
       ),
       child: _placed.isEmpty
           ? Text(
               'Ketuk kata di bawah untuk menyusun jawaban...',
               style: GoogleFonts.nunito(
-                fontSize: S.font(context, 12),
+                fontSize: (12).sp,
                 fontStyle: FontStyle.italic,
                 color: widget.t.mutedText.withValues(alpha: 0.7),
               ),
             )
           : Wrap(
-              spacing: S.scale(context, 7),
-              runSpacing: S.scale(context, 7),
+              spacing: (7).w,
+              runSpacing: (7).w,
               children: [
                 for (int i = 0; i < _placed.length; i++)
                   _buildPlacedWordChip(_placed[i], i),
@@ -221,12 +221,12 @@ class ReorderWordsWidgetState extends State<ReorderWordsWidget> {
         onTap: () => _removeAt(index),
         child: Container(
           padding: EdgeInsets.symmetric(
-            horizontal: S.scale(context, 12),
-            vertical: S.scale(context, 6),
+            horizontal: (12).w,
+            vertical: (6).w,
           ),
           decoration: BoxDecoration(
             color: widget.t.primary,
-            borderRadius: BorderRadius.circular(S.scale(context, 20)),
+            borderRadius: BorderRadius.circular((20).w),
           ),
           child: Row(
             mainAxisSize: MainAxisSize.min,
@@ -234,7 +234,7 @@ class ReorderWordsWidgetState extends State<ReorderWordsWidget> {
               Text(
                 word.text,
                 style: GoogleFonts.nunito(
-                  fontSize: S.font(context, 13),
+                  fontSize: (13).sp,
                   fontWeight: FontWeight.w700,
                   color: widget.t.primaryContent,
                 ),
@@ -248,8 +248,8 @@ class ReorderWordsWidgetState extends State<ReorderWordsWidget> {
 
   Widget _buildWordChips() {
     return Wrap(
-      spacing: S.scale(context, 8),
-      runSpacing: S.scale(context, 8),
+      spacing: (8).w,
+      runSpacing: (8).w,
       children: _options.map((opt) {
         final used = _isOptionUsed(opt);
         return Semantics(
@@ -262,21 +262,21 @@ class ReorderWordsWidgetState extends State<ReorderWordsWidget> {
               duration: const Duration(milliseconds: 150),
               child: Container(
                 padding: EdgeInsets.symmetric(
-                  horizontal: S.scale(context, 14),
-                  vertical: S.scale(context, 7),
+                  horizontal: (14).w,
+                  vertical: (7).w,
                 ),
                 decoration: BoxDecoration(
                   color: widget.t.bgSurface2,
                   border: Border.all(
                     color: widget.t.border.withValues(alpha: 0.6),
-                    width: S.scale(context, 1.5),
+                    width: (1.5).w,
                   ),
-                  borderRadius: BorderRadius.circular(S.scale(context, 20)),
+                  borderRadius: BorderRadius.circular((20).w),
                 ),
                 child: Text(
                   opt.text,
                   style: GoogleFonts.nunito(
-                    fontSize: S.font(context, 13),
+                    fontSize: (13).sp,
                     fontWeight: FontWeight.w600,
                     color: used ? widget.t.mutedText : widget.t.textPrimary,
                   ),
@@ -293,7 +293,7 @@ class ReorderWordsWidgetState extends State<ReorderWordsWidget> {
     return Container(
       decoration: BoxDecoration(
         color: widget.t.bgSurface2,
-        borderRadius: BorderRadius.circular(S.scale(context, 10)),
+        borderRadius: BorderRadius.circular((10).w),
       ),
       clipBehavior: Clip.hardEdge,
       child: Column(
@@ -301,7 +301,7 @@ class ReorderWordsWidgetState extends State<ReorderWordsWidget> {
         children: [
           _buildEditorTopBar(),
           Padding(
-            padding: EdgeInsets.all(S.scale(context, 12)),
+            padding: EdgeInsets.all((12).w),
             child: _placed.isEmpty
                 ? _buildCodePlaceholder()
                 : _lineMode
@@ -316,22 +316,22 @@ class ReorderWordsWidgetState extends State<ReorderWordsWidget> {
   Widget _buildEditorTopBar() {
     return Container(
       padding: EdgeInsets.symmetric(
-        horizontal: S.scale(context, 11),
-        vertical: S.scale(context, 7),
+        horizontal: (11).w,
+        vertical: (7).w,
       ),
       color: widget.t.bgSurface,
       child: Row(
         children: [
           _dot(widget.t.error),
-          SizedBox(width: S.scale(context, 5)),
+          SizedBox(width: (5).w),
           _dot(widget.t.warning),
-          SizedBox(width: S.scale(context, 5)),
+          SizedBox(width: (5).w),
           _dot(widget.t.success),
-          SizedBox(width: S.scale(context, 8)),
+          SizedBox(width: (8).w),
           Text(
             'script.js',
             style: GoogleFonts.firaCode(
-              fontSize: S.font(context, 10),
+              fontSize: (10).sp,
               color: widget.t.mutedText,
             ),
           ),
@@ -342,8 +342,8 @@ class ReorderWordsWidgetState extends State<ReorderWordsWidget> {
 
   Widget _dot(Color color) {
     return Container(
-      width: S.scale(context, 9),
-      height: S.scale(context, 9),
+      width: (9).w,
+      height: (9).w,
       decoration: BoxDecoration(color: color, shape: BoxShape.circle),
     );
   }
@@ -352,7 +352,7 @@ class ReorderWordsWidgetState extends State<ReorderWordsWidget> {
     return Text(
       '// ketuk token di bawah...',
       style: GoogleFonts.firaCode(
-        fontSize: S.font(context, 11),
+        fontSize: (11).sp,
         color: widget.t.border,
         fontStyle: FontStyle.italic,
       ),
@@ -370,22 +370,22 @@ class ReorderWordsWidgetState extends State<ReorderWordsWidget> {
 
   Widget _buildCodeLine(QuizOption option, int index) {
     return Padding(
-      padding: EdgeInsets.only(bottom: S.scale(context, 6)),
+      padding: EdgeInsets.only(bottom: (6).w),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           SizedBox(
-            width: S.scale(context, 24),
+            width: (24).w,
             child: Text(
               '${index + 1}',
               style: GoogleFonts.firaCode(
-                fontSize: S.font(context, 11),
+                fontSize: (11).sp,
                 color: widget.t.border,
                 height: 1.6,
               ),
             ),
           ),
-          SizedBox(width: S.scale(context, 12)),
+          SizedBox(width: (12).w),
           Expanded(
             child: SingleChildScrollView(
               scrollDirection: Axis.horizontal,
@@ -398,7 +398,7 @@ class ReorderWordsWidgetState extends State<ReorderWordsWidget> {
                   child: Text(
                     option.text,
                     style: GoogleFonts.firaCode(
-                      fontSize: S.font(context, 12),
+                      fontSize: (12).sp,
                       color: widget.t.textPrimary,
                       height: 1.6,
                     ),
@@ -421,13 +421,13 @@ class ReorderWordsWidgetState extends State<ReorderWordsWidget> {
         children: [
           Padding(
             padding: EdgeInsets.only(
-              top: S.scale(context, 4),
-              right: S.scale(context, 8),
+              top: (4).w,
+              right: (8).w,
             ),
             child: Text(
               '1',
               style: GoogleFonts.firaCode(
-                fontSize: S.font(context, 11),
+                fontSize: (11).sp,
                 color: widget.t.border,
               ),
             ),
@@ -447,20 +447,20 @@ class ReorderWordsWidgetState extends State<ReorderWordsWidget> {
       child: Bounceable(
         onTap: () => _removeAt(index),
         child: Container(
-          height: S.scale(context, 26),
-          margin: EdgeInsets.only(right: S.scale(context, 2)),
-          padding: EdgeInsets.symmetric(horizontal: S.scale(context, 6)),
+          height: (26).w,
+          margin: EdgeInsets.only(right: (2).w),
+          padding: EdgeInsets.symmetric(horizontal: (6).w),
           decoration: BoxDecoration(
             color: widget.t.bgSurface2,
             border: Border.all(color: widget.t.border),
-            borderRadius: BorderRadius.circular(S.scale(context, 4)),
+            borderRadius: BorderRadius.circular((4).w),
           ),
           child: Align(
             alignment: Alignment.centerLeft,
             child: Text(
               token.text,
               style: GoogleFonts.firaCode(
-                fontSize: S.font(context, 12),
+                fontSize: (12).sp,
                 color: _getSyntaxColor(token.text),
               ),
             ),
@@ -472,8 +472,8 @@ class ReorderWordsWidgetState extends State<ReorderWordsWidget> {
 
   Widget _buildCodeChips() {
     return Wrap(
-      spacing: S.scale(context, 7),
-      runSpacing: S.scale(context, 7),
+      spacing: (7).w,
+      runSpacing: (7).w,
       children: _options.map((opt) {
         final used = _isOptionUsed(opt);
         return Semantics(
@@ -486,18 +486,18 @@ class ReorderWordsWidgetState extends State<ReorderWordsWidget> {
               duration: const Duration(milliseconds: 150),
               child: Container(
                 padding: EdgeInsets.symmetric(
-                  horizontal: S.scale(context, 11),
-                  vertical: S.scale(context, 7),
+                  horizontal: (11).w,
+                  vertical: (7).w,
                 ),
                 decoration: BoxDecoration(
                   color: widget.t.bgSurface,
                   border: Border.all(color: widget.t.border),
-                  borderRadius: BorderRadius.circular(S.scale(context, 7)),
+                  borderRadius: BorderRadius.circular((7).w),
                 ),
                 child: Text(
                   opt.text,
                   style: GoogleFonts.firaCode(
-                    fontSize: S.font(context, 12),
+                    fontSize: (12).sp,
                     color: used
                         ? widget.t.mutedText
                         : _getSyntaxColor(opt.text),

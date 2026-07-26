@@ -2,8 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../../../../../../shared/themes/theme_provider.dart';
 import '../../../../../../shared/widgets/game_3d_button.dart';
-import '../../../../../../core/utils/responsive_utils.dart';
 import 'action_btn_data.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class BuildButtons extends StatelessWidget {
   final BloomTheme t;
@@ -28,8 +28,8 @@ class BuildButtons extends StatelessWidget {
       if (i > 0) {
         list.add(
           SizedBox(
-            width: axis == Axis.horizontal ? S.scale(context, 12) : 0,
-            height: axis == Axis.vertical ? S.scale(context, 10) : 0,
+            width: axis == Axis.horizontal ? (12).w : 0,
+            height: axis == Axis.vertical ? (10).w : 0,
           ),
         );
       }
@@ -39,22 +39,22 @@ class BuildButtons extends StatelessWidget {
         color: btn.color,
         shadowColor: btn.shadowColor,
         textColor: btn.textColor,
-        horizontalPadding: S.scale(context, 16),
-        verticalPadding: S.scale(context, 15),
+        horizontalPadding: (16).w,
+        verticalPadding: (15).w,
         isLoading: btn.isLoading,
         onTap: btn.onTap,
         child: noLives
             ? Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  Icon(Icons.lock_rounded, size: S.scale(context, 14), color: t.mutedText),
-                  SizedBox(width: S.scale(context, 6)),
+                  Icon(Icons.lock_rounded, size: (14).w, color: t.mutedText),
+                  SizedBox(width: (6).w),
                   Text(
                     'Nyawa Habis',
                     style: GoogleFonts.nunito(
                       color: t.mutedText,
                       fontWeight: FontWeight.w800,
-                      fontSize: S.font(context, 14),
+                      fontSize: (14).sp,
                     ),
                   ),
                 ],

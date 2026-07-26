@@ -2,8 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../../../../../shared/themes/theme_provider.dart';
-import '../../../../../core/utils/responsive_utils.dart';
-
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 class StartHereLabel extends StatelessWidget {
   final BloomTheme t;
   const StartHereLabel({super.key, required this.t});
@@ -15,28 +14,28 @@ class StartHereLabel extends StatelessWidget {
           children: [
             Container(
               padding: EdgeInsets.symmetric(
-                horizontal: S.scale(context, 12),
-                vertical: S.scale(context, 6),
+                horizontal: (12).w,
+                vertical: (6).w,
               ),
               decoration: BoxDecoration(
                 color: t.textPrimary,
-                borderRadius: BorderRadius.circular(S.scale(context, 12)),
-                border: Border.all(color: t.textPrimary, width: S.scale(context, 2)),
+                borderRadius: BorderRadius.circular((12).w),
+                border: Border.all(color: t.textPrimary, width: (2).w),
               ),
               child: Text(
                 'Mulai di sini!',
                 style: GoogleFonts.nunito(
                   color: t.bgPrimary,
-                  fontSize: S.font(context, 11),
+                  fontSize: (11).sp,
                   fontWeight: FontWeight.w900,
                 ),
               ),
             ),
             Transform.translate(
-              offset: Offset(0, S.scale(context, -6)),
+              offset: Offset(0, (-6).w),
               child: Transform.rotate(
                 angle: 0.7854,
-                child: Container(width: S.scale(context, 10), height: S.scale(context, 10), color: t.textPrimary),
+                child: Container(width: (10).w, height: (10).w, color: t.textPrimary),
               ),
             ),
           ],

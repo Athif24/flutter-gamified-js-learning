@@ -13,9 +13,7 @@ import '../../../../shared/widgets/error_body.dart';
 import '../../../../shared/widgets/loading_circle.dart';
 import '../../../../shared/widgets/celebration_screen.dart';
 import '../../../../core/utils/error_helper.dart';
-import '../../../../core/constants/app_strings.dart';
-import '../../../../core/utils/responsive_utils.dart';
-import '../../../../shared/utils/color_utils.dart';
+import '../../../../core/constants/app_strings.dart';import '../../../../shared/utils/color_utils.dart';
 import '../../data/models/course_model.dart';
 import '../providers/course_provider.dart';
 import '../widgets/quiz/questions/question_card.dart';
@@ -29,6 +27,7 @@ import 'quiz_result_screen.dart';
 import '../../../../shared/services/sound_service.dart';
 import '../../../../shared/widgets/volume_control.dart';
 import '../../../achievement/presentation/providers/achievement_provider.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class QuizScreen extends ConsumerStatefulWidget {
   final String quizId;
@@ -94,19 +93,19 @@ class _QuizScreenState extends ConsumerState<QuizScreen> {
           }
         },
         child: Container(
-          width: S.scale(context, 38),
-          height: S.scale(context, 38),
+          width: (38).w,
+          height: (38).w,
           decoration: BoxDecoration(
             color: t.bgSurface2,
             shape: BoxShape.circle,
             border: Border.all(
               color: t.textPrimary,
-              width: S.scale(context, 2),
+              width: (2).w,
             ),
             boxShadow: [
               BoxShadow(
                 color: t.textPrimary,
-                offset: Offset(S.scale(context, 3), S.scale(context, 3)),
+                offset: Offset((3).w, (3).w),
                 blurRadius: 0,
               ),
             ],
@@ -114,7 +113,7 @@ class _QuizScreenState extends ConsumerState<QuizScreen> {
           child: Icon(
             Icons.arrow_back_ios_rounded,
             color: t.textPrimary,
-            size: S.scale(context, 15),
+            size: (15).w,
           ),
         ),
       ),
@@ -129,21 +128,21 @@ class _QuizScreenState extends ConsumerState<QuizScreen> {
               SlowLoadingIndicator(visible: true, t: t),
               Padding(
                 padding: EdgeInsets.fromLTRB(
-                  S.scale(context, 12),
-                  S.scale(context, 8),
-                  S.scale(context, 12),
+                  (12).w,
+                  (8).w,
+                  (12).w,
                   0,
                 ),
                 child: Row(
                   children: [
                     backButton,
-                    SizedBox(width: S.scale(context, 12)),
+                    SizedBox(width: (12).w),
                     Expanded(
                       child: Text(
                         'Memuat Kuis...',
                         style: GoogleFonts.nunito(
                           color: t.textPrimary,
-                          fontSize: S.font(context, 15),
+                          fontSize: (15).sp,
                           fontWeight: FontWeight.w800,
                         ),
                       ),
@@ -169,21 +168,21 @@ class _QuizScreenState extends ConsumerState<QuizScreen> {
               SlowLoadingIndicator(visible: false, t: t),
               Padding(
                 padding: EdgeInsets.fromLTRB(
-                  S.scale(context, 12),
-                  S.scale(context, 8),
-                  S.scale(context, 12),
+                  (12).w,
+                  (8).w,
+                  (12).w,
                   0,
                 ),
                 child: Row(
                   children: [
                     backButton,
-                    SizedBox(width: S.scale(context, 12)),
+                    SizedBox(width: (12).w),
                     Expanded(
                       child: Text(
                         'Kuis',
                         style: GoogleFonts.nunito(
                           color: t.textPrimary,
-                          fontSize: S.font(context, 15),
+                          fontSize: (15).sp,
                           fontWeight: FontWeight.w800,
                         ),
                       ),
@@ -194,7 +193,7 @@ class _QuizScreenState extends ConsumerState<QuizScreen> {
               Expanded(
                 child: Center(
                   child: Padding(
-                    padding: EdgeInsets.all(S.scale(context, 32)),
+                    padding: EdgeInsets.all((32).w),
                     child: ErrorBody(
                       t: t,
                       icon: iconForError(quiz.error!),
@@ -272,27 +271,27 @@ class _QuizScreenState extends ConsumerState<QuizScreen> {
             children: [
               Icon(
                 Icons.assignment_outlined,
-                size: S.scale(context, 56),
+                size: (56).w,
                 color: t.mutedText,
               ),
-              SizedBox(height: S.scale(context, 12)),
+              SizedBox(height: (12).w),
               Text(
                 'Belum ada soal',
                 style: GoogleFonts.nunito(
                   color: t.textPrimary,
                   fontWeight: FontWeight.w700,
-                  fontSize: S.font(context, 16),
+                  fontSize: (16).sp,
                 ),
               ),
-              SizedBox(height: S.scale(context, 8)),
+              SizedBox(height: (8).w),
               Text(
                 'Soal untuk kuis ini belum ditambahkan.',
                 style: GoogleFonts.nunito(
                   color: t.mutedText,
-                  fontSize: S.font(context, 13),
+                  fontSize: (13).sp,
                 ),
               ),
-              SizedBox(height: S.scale(context, 22)),
+              SizedBox(height: (22).w),
               Semantics(
                 button: true,
                 label: 'Kembali',
@@ -321,9 +320,9 @@ class _QuizScreenState extends ConsumerState<QuizScreen> {
           children: [
             Padding(
               padding: EdgeInsets.fromLTRB(
-                S.scale(context, 16),
-                S.scale(context, 12),
-                S.scale(context, 16),
+                (16).w,
+                (12).w,
+                (16).w,
                 0,
               ),
               child: Row(
@@ -336,31 +335,31 @@ class _QuizScreenState extends ConsumerState<QuizScreen> {
                         _confirmExit(context, t);
                       },
                       child: Container(
-                        width: S.scale(context, 36),
-                        height: S.scale(context, 36),
+                        width: (36).w,
+                        height: (36).w,
                         decoration: BoxDecoration(
                           color: t.bgSurface2,
                           shape: BoxShape.circle,
                           border: Border.all(
-                            width: S.scale(context, 1),
+                            width: (1).w,
                             color: t.border,
                           ),
                         ),
                         child: Icon(
                           Icons.close_rounded,
                           color: t.textPrimary,
-                          size: S.scale(context, 18),
+                          size: (18).w,
                         ),
                       ),
                     ),
                   ),
-                  SizedBox(width: S.scale(context, 12)),
+                  SizedBox(width: (12).w),
                   Expanded(
                     child: Text(
                       quiz.quiz!.title,
                       style: GoogleFonts.nunito(
                         color: t.textPrimary,
-                        fontSize: S.font(context, 14),
+                        fontSize: (14).sp,
                         fontWeight: FontWeight.w800,
                       ),
                       overflow: TextOverflow.ellipsis,
@@ -373,7 +372,7 @@ class _QuizScreenState extends ConsumerState<QuizScreen> {
                       onTimeUp: () =>
                           ref.read(quizProvider.notifier).submit(widget.quizId),
                     ),
-                    SizedBox(width: S.scale(context, 10)),
+                    SizedBox(width: (10).w),
                   ],
                   VolumeButton(t: t),
                 ],
@@ -381,9 +380,9 @@ class _QuizScreenState extends ConsumerState<QuizScreen> {
             ),
             Padding(
               padding: EdgeInsets.fromLTRB(
-                S.scale(context, 16),
-                S.scale(context, 12),
-                S.scale(context, 16),
+                (16).w,
+                (12).w,
+                (16).w,
                 0,
               ),
               child: Row(
@@ -393,43 +392,43 @@ class _QuizScreenState extends ConsumerState<QuizScreen> {
                     style: GoogleFonts.nunito(
                       color: t.primary,
                       fontWeight: FontWeight.w900,
-                      fontSize: S.font(context, 14),
+                      fontSize: (14).sp,
                     ),
                   ),
                   Text(
                     '/${questions.length}',
                     style: GoogleFonts.nunito(
                       color: t.mutedText,
-                      fontSize: S.font(context, 14),
+                      fontSize: (14).sp,
                     ),
                   ),
-                  SizedBox(width: S.scale(context, 10)),
+                  SizedBox(width: (10).w),
                   Expanded(
                     child: LinearPercentIndicator(
                       percent: progress,
-                      lineHeight: S.scale(context, 10),
+                      lineHeight: (10).w,
                       backgroundColor: t.bgSurface3,
                       progressColor: t.primary,
-                      barRadius: Radius.circular(S.scale(context, 5)),
+                      barRadius: Radius.circular((5).w),
                       padding: EdgeInsets.zero,
                       animation: true,
                       animateFromLastPercent: true,
                     ),
                   ),
                   if (livesAsync.asData != null) ...[
-                    SizedBox(width: S.scale(context, 8)),
+                    SizedBox(width: (8).w),
                     Container(
                       padding: EdgeInsets.symmetric(
-                        horizontal: S.scale(context, 10),
-                        vertical: S.scale(context, 5),
+                        horizontal: (10).w,
+                        vertical: (5).w,
                       ),
                       decoration: BoxDecoration(
                         color: t.bgSurface3,
                         borderRadius: BorderRadius.circular(
-                          S.scale(context, 50),
+                          (50).w,
                         ),
                         border: Border.all(
-                          width: S.scale(context, 1),
+                          width: (1).w,
                           color: t.border,
                         ),
                       ),
@@ -441,15 +440,15 @@ class _QuizScreenState extends ConsumerState<QuizScreen> {
                           children: [
                             Icon(
                               Icons.favorite_rounded,
-                              size: S.scale(context, 14),
+                              size: (14).w,
                               color: t.error,
                             ),
-                            SizedBox(width: S.scale(context, 4)),
+                            SizedBox(width: (4).w),
                             Text(
                               '${livesAsync.asData!.value.current}',
                               style: GoogleFonts.nunito(
                                 color: t.textPrimary,
-                                fontSize: S.font(context, 12),
+                                fontSize: (12).sp,
                                 fontWeight: FontWeight.w700,
                               ),
                             ),
@@ -465,10 +464,10 @@ class _QuizScreenState extends ConsumerState<QuizScreen> {
               child: Center(
                 child: ConstrainedBox(
                   constraints: BoxConstraints(
-                    maxWidth: S.isTablet(context) ? 600 : double.infinity,
+                    maxWidth: MediaQuery.of(context).size.shortestSide >= 600 ? 600 : double.infinity,
                   ),
                   child: SingleChildScrollView(
-                    padding: EdgeInsets.all(S.scale(context, 20)),
+                    padding: EdgeInsets.all((20).w),
                     child: OrientationBuilder(
                       builder: (context, orientation) {
                         final isLandscape =
@@ -522,7 +521,7 @@ class _QuizScreenState extends ConsumerState<QuizScreen> {
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Expanded(flex: 2, child: questionWidget),
-                              SizedBox(width: S.scale(context, 16)),
+                              SizedBox(width: (16).w),
                               Expanded(flex: 3, child: answersWidget),
                             ],
                           );
@@ -531,9 +530,9 @@ class _QuizScreenState extends ConsumerState<QuizScreen> {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             questionWidget,
-                            SizedBox(height: S.scale(context, 18)),
+                            SizedBox(height: (18).w),
                             answersWidget,
-                            SizedBox(height: S.scale(context, 32)),
+                            SizedBox(height: (32).w),
                           ],
                         );
                       },
@@ -585,17 +584,17 @@ class _QuizScreenState extends ConsumerState<QuizScreen> {
       builder: (_) => AlertDialog(
         backgroundColor: t.bgSurface,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(S.scale(context, 16)),
-          side: BorderSide(color: t.textPrimary, width: S.scale(context, 2)),
+          borderRadius: BorderRadius.circular((16).w),
+          side: BorderSide(color: t.textPrimary, width: (2).w),
         ),
         title: Row(
           children: [
             Icon(
               Icons.favorite_rounded,
               color: t.error,
-              size: S.scale(context, 24),
+              size: (24).w,
             ),
-            SizedBox(width: S.scale(context, 8)),
+            SizedBox(width: (8).w),
             Text(
               'Nyawa Habis!',
               style: GoogleFonts.nunito(
@@ -612,10 +611,10 @@ class _QuizScreenState extends ConsumerState<QuizScreen> {
               'Nyawa kamu habis. Beli nyawa di Store untuk melanjutkan kuis.',
               style: GoogleFonts.nunito(
                 color: t.mutedText,
-                fontSize: S.font(context, 13),
+                fontSize: (13).sp,
               ),
             ),
-            SizedBox(height: S.scale(context, 20)),
+            SizedBox(height: (20).w),
             Row(
               children: [
                 Expanded(
@@ -627,8 +626,8 @@ class _QuizScreenState extends ConsumerState<QuizScreen> {
                       color: t.bgSurface2,
                       shadowColor: t.textPrimary,
                       textColor: t.textPrimary,
-                      horizontalPadding: S.scale(context, 16),
-                      verticalPadding: S.scale(context, 10),
+                      horizontalPadding: (16).w,
+                      verticalPadding: (10).w,
                       onTap: () {
                         Navigator.pop(context);
                         ref.read(quizProvider.notifier).reset();
@@ -637,7 +636,7 @@ class _QuizScreenState extends ConsumerState<QuizScreen> {
                     ),
                   ),
                 ),
-                SizedBox(width: S.scale(context, 12)),
+                SizedBox(width: (12).w),
                 Expanded(
                   child: Semantics(
                     button: true,
@@ -647,8 +646,8 @@ class _QuizScreenState extends ConsumerState<QuizScreen> {
                       color: t.error,
                       shadowColor: t.textPrimary,
                       textColor: Colors.white,
-                      horizontalPadding: S.scale(context, 16),
-                      verticalPadding: S.scale(context, 10),
+                      horizontalPadding: (16).w,
+                      verticalPadding: (10).w,
                       onTap: () {
                         Navigator.pop(context);
                         ref.read(quizProvider.notifier).clearLastAnswerResult();
@@ -672,8 +671,8 @@ class _QuizScreenState extends ConsumerState<QuizScreen> {
       builder: (_) => AlertDialog(
         backgroundColor: t.bgSurface,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(S.scale(context, 16)),
-          side: BorderSide(color: t.textPrimary, width: S.scale(context, 2)),
+          borderRadius: BorderRadius.circular((16).w),
+          side: BorderSide(color: t.textPrimary, width: (2).w),
         ),
         title: Text(
           'Keluar dari Kuis?',
@@ -689,10 +688,10 @@ class _QuizScreenState extends ConsumerState<QuizScreen> {
               'Progres kuis sudah tersimpan. Kamu dapat melanjutkan kuis ini kapan saja.',
               style: GoogleFonts.nunito(
                 color: t.mutedText,
-                fontSize: S.font(context, 13),
+                fontSize: (13).sp,
               ),
             ),
-            SizedBox(height: S.scale(context, 20)),
+            SizedBox(height: (20).w),
             Row(
               children: [
                 Expanded(
@@ -704,13 +703,13 @@ class _QuizScreenState extends ConsumerState<QuizScreen> {
                       color: t.primary,
                       shadowColor: t.textPrimary,
                       textColor: t.primaryContent,
-                      horizontalPadding: S.scale(context, 16),
-                      verticalPadding: S.scale(context, 10),
+                      horizontalPadding: (16).w,
+                      verticalPadding: (10).w,
                       onTap: () => Navigator.pop(context),
                     ),
                   ),
                 ),
-                SizedBox(width: S.scale(context, 12)),
+                SizedBox(width: (12).w),
                 Expanded(
                   child: Semantics(
                     button: true,
@@ -720,8 +719,8 @@ class _QuizScreenState extends ConsumerState<QuizScreen> {
                       color: t.error,
                       shadowColor: darken(t.error, 0.25),
                       textColor: Colors.white,
-                      horizontalPadding: S.scale(context, 16),
-                      verticalPadding: S.scale(context, 10),
+                      horizontalPadding: (16).w,
+                      verticalPadding: (10).w,
                       onTap: () {
                         Navigator.pop(context);
                         context.pop();

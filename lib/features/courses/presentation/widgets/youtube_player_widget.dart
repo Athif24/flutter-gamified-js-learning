@@ -3,8 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../../../../shared/themes/theme_provider.dart';
-import '../../../../core/utils/responsive_utils.dart';
-
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 String? extractYoutubeId(String url) {
   final uri = Uri.parse(url);
   if (uri.host.contains('youtu.be')) {
@@ -41,7 +40,7 @@ class YoutubePlayerWidget extends StatelessWidget {
         child: Container(
           decoration: BoxDecoration(
             color: t.bgSurface2,
-            borderRadius: BorderRadius.circular(S.scale(context, 12)),
+            borderRadius: BorderRadius.circular((12).w),
           ),
           clipBehavior: Clip.antiAlias,
           child: AspectRatio(
@@ -59,20 +58,20 @@ class YoutubePlayerWidget extends StatelessWidget {
                 ),
 
                 Positioned(
-                  top: S.scale(context, 8), left: S.scale(context, 8),
+                  top: (8).w, left: (8).w,
                   child: Container(
-                    padding: EdgeInsets.symmetric(horizontal: S.scale(context, 8), vertical: S.scale(context, 4)),
+                    padding: EdgeInsets.symmetric(horizontal: (8).w, vertical: (4).w),
                     decoration: BoxDecoration(
                       color: Colors.black.withValues(alpha: 0.6),
-                      borderRadius: BorderRadius.circular(S.scale(context, 6)),
+                      borderRadius: BorderRadius.circular((6).w),
                     ),
                     child: Row(mainAxisSize: MainAxisSize.min, children: [
                       Icon(Icons.play_circle_fill_rounded,
-                          color: const Color(0xFFFF0000), size: S.scale(context, 16)),
-                      SizedBox(width: S.scale(context, 4)),
+                          color: const Color(0xFFFF0000), size: (16).w),
+                      SizedBox(width: (4).w),
                       Text('YouTube',
                           style: GoogleFonts.nunito(
-                              color: Colors.white, fontSize: S.font(context, 11),
+                              color: Colors.white, fontSize: (11).sp,
                               fontWeight: FontWeight.w700)),
                     ]),
                   ),
@@ -80,20 +79,20 @@ class YoutubePlayerWidget extends StatelessWidget {
 
                 Center(
                   child: Container(
-                    width: S.scale(context, 64), height: S.scale(context, 64),
+                    width: (64).w, height: (64).w,
                     decoration: const BoxDecoration(
                       color: Color(0xFFF5C518),
                       shape: BoxShape.circle,
                     ),
                     child: Icon(Icons.play_arrow_rounded,
-                        color: const Color(0xFF1A1A1A), size: S.scale(context, 38)),
+                        color: const Color(0xFF1A1A1A), size: (38).w),
                   ),
                 ),
 
                 Positioned(
                   left: 0, right: 0, bottom: 0,
                   child: Container(
-                    height: S.scale(context, 72),
+                    height: (72).w,
                     decoration: BoxDecoration(
                       gradient: LinearGradient(
                         begin: Alignment.bottomCenter,
@@ -104,20 +103,20 @@ class YoutubePlayerWidget extends StatelessWidget {
                         ],
                       ),
                     ),
-                    padding: EdgeInsets.fromLTRB(S.scale(context, 12), S.scale(context, 20), S.scale(context, 12), S.scale(context, 10)),
+                    padding: EdgeInsets.fromLTRB((12).w, (20).w, (12).w, (10).w),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       mainAxisSize: MainAxisSize.min,
                       children: [
                         Text(title ?? 'Tonton Video',
                             style: GoogleFonts.nunito(
-                                color: Colors.white, fontSize: S.font(context, 13),
+                                color: Colors.white, fontSize: (13).sp,
                                 fontWeight: FontWeight.w700),
                             maxLines: 1, overflow: TextOverflow.ellipsis),
-                        SizedBox(height: S.scale(context, 2)),
+                        SizedBox(height: (2).w),
                         Text('Ketuk untuk menonton di YouTube',
                             style: GoogleFonts.nunito(
-                                color: Colors.white70, fontSize: S.font(context, 10))),
+                                color: Colors.white70, fontSize: (10).sp)),
                       ],
                     ),
                   ),

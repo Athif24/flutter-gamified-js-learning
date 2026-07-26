@@ -2,9 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../../../../../shared/themes/theme_provider.dart';
-import '../../../../../shared/widgets/game_3d_button.dart';
-import '../../../../../core/utils/responsive_utils.dart';
-import '../../../data/models/course_model.dart';
+import '../../../../../shared/widgets/game_3d_button.dart';import '../../../data/models/course_model.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class QuizFeedbackPopup extends StatelessWidget {
   final SubmitAnswerResponse result;
@@ -106,16 +105,16 @@ class QuizFeedbackPopup extends StatelessWidget {
     return Container(
       width: double.infinity,
       padding: EdgeInsets.fromLTRB(
-        S.scale(context, 20),
-        S.scale(context, 16),
-        S.scale(context, 20),
-        S.scale(context, 28),
+        (20).w,
+        (16).w,
+        (20).w,
+        (28).w,
       ),
       decoration: BoxDecoration(
         color: bgColor,
         border: Border(
           top: BorderSide(
-            width: S.scale(context, 1),
+            width: (1).w,
             color: t.border.withValues(alpha: 0.4),
           ),
         ),
@@ -132,7 +131,7 @@ class QuizFeedbackPopup extends StatelessWidget {
                   child: Row(
                     children: [
                       _buildAnimatedIcon(context, isCorrect),
-                      SizedBox(width: S.scale(context, 12)),
+                      SizedBox(width: (12).w),
                       Expanded(
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
@@ -144,16 +143,16 @@ class QuizFeedbackPopup extends StatelessWidget {
                                   : _getWrongMessage(),
                               style: GoogleFonts.nunito(
                                 fontWeight: FontWeight.w800,
-                                fontSize: S.font(context, 16),
+                                fontSize: (16).sp,
                                 color: t.textPrimary,
                               ),
                             ),
-                            SizedBox(height: S.scale(context, 2)),
+                            SizedBox(height: (2).w),
                             if (isCorrect)
                               Text(
                                 'Kamu menjawab dengan benar',
                                 style: GoogleFonts.nunito(
-                                  fontSize: S.font(context, 12),
+                                  fontSize: (12).sp,
                                   color: t.textSecondary,
                                 ),
                               )
@@ -161,7 +160,7 @@ class QuizFeedbackPopup extends StatelessWidget {
                               Text(
                                 _getWrongAnswerSubtext(),
                                 style: GoogleFonts.nunito(
-                                  fontSize: S.font(context, 12),
+                                  fontSize: (12).sp,
                                   color: t.textSecondary,
                                 ),
                               ),
@@ -171,7 +170,7 @@ class QuizFeedbackPopup extends StatelessWidget {
                     ],
                   ),
                 ),
-                SizedBox(width: S.scale(context, 12)),
+                SizedBox(width: (12).w),
                 Semantics(
                   button: true,
                   label: isLast ? 'Selesai' : 'Lanjut',
@@ -180,8 +179,8 @@ class QuizFeedbackPopup extends StatelessWidget {
                     color: btnColor,
                     shadowColor: t.textPrimary,
                     textColor: isCorrect ? t.successContent : t.errorContent,
-                    horizontalPadding: S.scale(context, 28),
-                    verticalPadding: S.scale(context, 13),
+                    horizontalPadding: (28).w,
+                    verticalPadding: (13).w,
                     onTap: onLanjut,
                   ),
                 ),
@@ -189,12 +188,12 @@ class QuizFeedbackPopup extends StatelessWidget {
             ),
 
             if (currentStreak >= 3) ...[
-              SizedBox(height: S.scale(context, 12)),
+              SizedBox(height: (12).w),
               _buildStreakBadge(context),
             ],
 
             if (!isCorrect && livesRemaining != null) ...[
-              SizedBox(height: S.scale(context, 12)),
+              SizedBox(height: (12).w),
               _buildLivesIndicator(context),
             ],
           ],
@@ -211,8 +210,8 @@ class QuizFeedbackPopup extends StatelessWidget {
   Widget _buildAnimatedIcon(BuildContext context, bool isCorrect) {
     final color = isCorrect ? t.success : t.error;
     final icon = Container(
-      width: S.scale(context, 40),
-      height: S.scale(context, 40),
+      width: (40).w,
+      height: (40).w,
       decoration: BoxDecoration(
         color: color.withValues(alpha: 0.15),
         shape: BoxShape.circle,
@@ -220,7 +219,7 @@ class QuizFeedbackPopup extends StatelessWidget {
       child: Icon(
         isCorrect ? Icons.check : Icons.close,
         color: color,
-        size: S.scale(context, 24),
+        size: (24).w,
       ),
     );
 
@@ -236,27 +235,27 @@ class QuizFeedbackPopup extends StatelessWidget {
   Widget _buildStreakBadge(BuildContext context) {
     return Container(
       padding: EdgeInsets.symmetric(
-        horizontal: S.scale(context, 12),
-        vertical: S.scale(context, 6),
+        horizontal: (12).w,
+        vertical: (6).w,
       ),
       decoration: BoxDecoration(
         color: t.warning.withValues(alpha: 0.12),
-        borderRadius: BorderRadius.circular(S.scale(context, 50)),
+        borderRadius: BorderRadius.circular((50).w),
         border: Border.all(
-          width: S.scale(context, 1),
+          width: (1).w,
           color: t.warning.withValues(alpha: 0.3),
         ),
       ),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Text('🔥', style: TextStyle(fontSize: S.scale(context, 16))),
-          SizedBox(width: S.scale(context, 6)),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text('🔥', style: TextStyle(fontSize: (16).sp)),
+              SizedBox(width: (6).w),
           Text(
             '$currentStreak beruntun!',
             style: GoogleFonts.nunito(
               color: t.warning,
-              fontSize: S.font(context, 12),
+              fontSize: (12).sp,
               fontWeight: FontWeight.w800,
             ),
           ),
@@ -276,12 +275,12 @@ class QuizFeedbackPopup extends StatelessWidget {
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          SizedBox(width: S.scale(context, 4)),
+          SizedBox(width: (4).w),
           Text(
             'Nyawa tersisa: ',
             style: GoogleFonts.nunito(
               color: t.textSecondary,
-              fontSize: S.font(context, 12),
+              fontSize: (12).sp,
               fontWeight: FontWeight.w600,
             ),
           ),
@@ -289,7 +288,7 @@ class QuizFeedbackPopup extends StatelessWidget {
             final heart = Icon(
               Icons.favorite_rounded,
               color: t.error,
-              size: S.scale(context, 16),
+              size: (16).w,
             );
             Widget animated;
             if (lifeLost) {
@@ -314,7 +313,7 @@ class QuizFeedbackPopup extends StatelessWidget {
               animated = heart;
             }
             return Padding(
-              padding: EdgeInsets.only(right: S.scale(context, 2)),
+              padding: EdgeInsets.only(right: (2).w),
               child: animated,
             );
           }),
@@ -324,14 +323,14 @@ class QuizFeedbackPopup extends StatelessWidget {
 
     return Container(
       padding: EdgeInsets.symmetric(
-        horizontal: S.scale(context, 10),
-        vertical: S.scale(context, 6),
+        horizontal: (10).w,
+        vertical: (6).w,
       ),
       decoration: BoxDecoration(
         color: isCritical
             ? t.error.withValues(alpha: 0.12)
             : Colors.transparent,
-        borderRadius: BorderRadius.circular(S.scale(context, 8)),
+        borderRadius: BorderRadius.circular((8).w),
       ),
       child: hearts,
     );

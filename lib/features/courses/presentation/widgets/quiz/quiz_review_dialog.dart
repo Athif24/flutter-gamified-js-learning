@@ -2,10 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bounceable/flutter_bounceable.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:google_fonts/google_fonts.dart';
-import '../../../../../shared/themes/theme_provider.dart';
-import '../../../../../core/utils/responsive_utils.dart';
-
-import '../../../data/models/course_model.dart';
+import '../../../../../shared/themes/theme_provider.dart';import '../../../data/models/course_model.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class ReviewDialog extends ConsumerWidget {
   final List<QuestionResultModel> questionResults;
@@ -23,14 +21,14 @@ class ReviewDialog extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) => Dialog(
     backgroundColor: t.bgSurface,
     shape: RoundedRectangleBorder(
-      borderRadius: BorderRadius.circular(S.scale(context, 24)),
+      borderRadius: BorderRadius.circular((24).w),
     ),
     child: Container(
       constraints: BoxConstraints(
         maxHeight: MediaQuery.of(context).size.height * 0.8,
         maxWidth: MediaQuery.of(context).size.width * 0.9,
       ),
-      padding: EdgeInsets.all(S.scale(context, 20)),
+      padding: EdgeInsets.all((20).w),
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
@@ -40,7 +38,7 @@ class ReviewDialog extends ConsumerWidget {
                 'Lihat Jawaban',
                 style: GoogleFonts.nunito(
                   color: t.textPrimary,
-                  fontSize: S.font(context, 18),
+                  fontSize: (18).sp,
                   fontWeight: FontWeight.w900,
                 ),
               ),
@@ -55,19 +53,19 @@ class ReviewDialog extends ConsumerWidget {
                   child: Icon(
                     Icons.close_rounded,
                     color: t.mutedText,
-                    size: S.scale(context, 22),
+                    size: (22).w,
                   ),
                 ),
               ),
             ],
           ),
-          SizedBox(height: S.scale(context, 12)),
+          SizedBox(height: (12).w),
           Flexible(
             child: ListView.separated(
               shrinkWrap: true,
               itemCount: questionResults.length,
               separatorBuilder: (_, __) =>
-                  SizedBox(height: S.scale(context, 8)),
+                  SizedBox(height: (8).w),
               itemBuilder: (_, i) {
                 final qr = questionResults[i];
                 final q = questions.firstWhere(
@@ -80,14 +78,14 @@ class ReviewDialog extends ConsumerWidget {
                   ),
                 );
                 return Container(
-                  padding: EdgeInsets.all(S.scale(context, 14)),
+                  padding: EdgeInsets.all((14).w),
                   decoration: BoxDecoration(
                     color: qr.isCorrect
                         ? t.success.withValues(alpha: 0.08)
                         : t.error.withValues(alpha: 0.08),
-                    borderRadius: BorderRadius.circular(S.scale(context, 14)),
+                    borderRadius: BorderRadius.circular((14).w),
                     border: Border.all(
-                      width: S.scale(context, 1),
+                      width: (1).w,
                       color: qr.isCorrect
                           ? t.success.withValues(alpha: 0.3)
                           : t.error.withValues(alpha: 0.3),
@@ -103,29 +101,29 @@ class ReviewDialog extends ConsumerWidget {
                                 ? Icons.check_circle_rounded
                                 : Icons.cancel_rounded,
                             color: qr.isCorrect ? t.success : t.error,
-                            size: S.scale(context, 18),
+                            size: (18).w,
                           ),
-                          SizedBox(width: S.scale(context, 8)),
+                          SizedBox(width: (8).w),
                           Text(
                             'Soal ${i + 1}',
                             style: GoogleFonts.nunito(
                               color: t.textPrimary,
-                              fontSize: S.font(context, 14),
+                              fontSize: (14).sp,
                               fontWeight: FontWeight.w800,
                             ),
                           ),
                         ],
                       ),
-                      SizedBox(height: S.scale(context, 6)),
+                      SizedBox(height: (6).w),
                       Text(
                         q.text,
                         style: GoogleFonts.nunito(
                           color: t.textPrimary,
-                          fontSize: S.font(context, 13),
+                          fontSize: (13).sp,
                           fontWeight: FontWeight.w700,
                         ),
                       ),
-                      SizedBox(height: S.scale(context, 10)),
+                      SizedBox(height: (10).w),
                       Row(
                         mainAxisAlignment: MainAxisAlignment.end,
                         children: [
@@ -133,7 +131,7 @@ class ReviewDialog extends ConsumerWidget {
                             'Skor: ${qr.score}/${qr.maxScore}',
                             style: GoogleFonts.nunito(
                               color: qr.isCorrect ? t.success : t.error,
-                              fontSize: S.font(context, 13),
+                              fontSize: (13).sp,
                               fontWeight: FontWeight.w800,
                             ),
                           ),

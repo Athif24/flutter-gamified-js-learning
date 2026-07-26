@@ -1,8 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../../../../../shared/themes/theme_provider.dart';
-import '../../../../../core/utils/responsive_utils.dart';
-
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 class ScoreRing extends StatelessWidget {
   final int pct;
   final bool isPassed;
@@ -30,7 +29,7 @@ class ScoreRing extends StatelessWidget {
         painter: RingPainter(
           pct: pct / 100.0,
           color: isPassed ? t.success : t.error,
-          strokeWidth: S.scale(context, 10),
+          strokeWidth: (10).w,
           ringBgColor: ringBgColor,
         ),
         child: Center(
@@ -41,7 +40,7 @@ class ScoreRing extends StatelessWidget {
                 '$pct%',
                 style: GoogleFonts.nunito(
                   color: t.textPrimary,
-                  fontSize: S.font(context, 24),
+                  fontSize: (24).sp,
                   fontWeight: FontWeight.w900,
                 ),
               ),
@@ -49,7 +48,7 @@ class ScoreRing extends StatelessWidget {
                 'SKOR',
                 style: GoogleFonts.nunito(
                   color: t.textSecondary,
-                  fontSize: S.font(context, 10),
+                  fontSize: (10).sp,
                   fontWeight: FontWeight.w700,
                 ),
               ),

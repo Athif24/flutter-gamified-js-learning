@@ -1,8 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../../../../../../shared/themes/theme_provider.dart';
-import '../../../../../../core/utils/responsive_utils.dart';
-
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 class QuestionCard extends StatelessWidget {
   final String type;
   final String? arrangeVariant;
@@ -77,10 +76,10 @@ class QuestionCard extends StatelessWidget {
     final style = _style;
     return Container(
       width: double.infinity,
-      padding: EdgeInsets.all(S.scale(context, 18)),
+      padding: EdgeInsets.all((18).w),
       decoration: BoxDecoration(
         color: style.darkBg ? t.bgSurface2 : t.bgSurface,
-        borderRadius: BorderRadius.circular(S.scale(context, 20)),
+        borderRadius: BorderRadius.circular((20).w),
         border: Border.all(color: style.accent.withValues(alpha: 0.3)),
       ),
       child: Column(
@@ -88,54 +87,54 @@ class QuestionCard extends StatelessWidget {
         children: [
           Container(
             padding: EdgeInsets.symmetric(
-              horizontal: S.scale(context, 10),
-              vertical: S.scale(context, 5),
+              horizontal: (10).w,
+              vertical: (5).w,
             ),
             decoration: BoxDecoration(
               color: style.accent.withValues(alpha: 0.12),
-              borderRadius: BorderRadius.circular(S.scale(context, 50)),
+              borderRadius: BorderRadius.circular((50).w),
             ),
             child: Row(
               mainAxisSize: MainAxisSize.min,
               children: [
-                Icon(style.icon, color: style.accent, size: S.scale(context, 14)),
-                SizedBox(width: S.scale(context, 5)),
+                Icon(style.icon, color: style.accent, size: (14).w),
+                SizedBox(width: (5).w),
                 Text(
                   style.label,
                   style: GoogleFonts.nunito(
                     color: style.accent,
-                    fontSize: S.font(context, 11),
+                    fontSize: (11).sp,
                     fontWeight: FontWeight.w800,
                   ),
                 ),
               ],
             ),
           ),
-          SizedBox(height: S.scale(context, 12)),
+          SizedBox(height: (12).w),
           Text(
             text,
             style: GoogleFonts.nunito(
               color: style.darkBg ? t.info : t.textPrimary,
-              fontSize: S.font(context, 15),
+              fontSize: (15).sp,
               fontWeight: FontWeight.w700,
               height: 1.5,
             ),
           ),
           if (codeSnippet != null && codeSnippet!.isNotEmpty) ...[
-            SizedBox(height: S.scale(context, 12)),
+            SizedBox(height: (12).w),
             Container(
               width: double.infinity,
-              padding: EdgeInsets.all(S.scale(context, 14)),
+              padding: EdgeInsets.all((14).w),
               decoration: BoxDecoration(
                 color: t.bgSurface2,
-                borderRadius: BorderRadius.circular(S.scale(context, 12)),
+                borderRadius: BorderRadius.circular((12).w),
                 border: Border.all(color: style.accent.withValues(alpha: 0.2)),
               ),
               child: Text(
                 codeSnippet!,
                 style: GoogleFonts.jetBrainsMono(
                   color: t.info,
-                  fontSize: S.font(context, 13),
+                  fontSize: (13).sp,
                   height: 1.6,
                 ),
               ),

@@ -2,9 +2,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../../../../../shared/themes/theme_provider.dart';
-import '../../../../../core/utils/responsive_utils.dart';
-
-class TimerChip extends StatelessWidget {
+import 'package:flutter_screenutil/flutter_screenutil.dart';class TimerChip extends StatelessWidget {
   final String display;
   final Color color;
   final BloomTheme t;
@@ -18,25 +16,25 @@ class TimerChip extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Container(
     padding: EdgeInsets.symmetric(
-      horizontal: S.scale(context, 10),
-      vertical: S.scale(context, 5),
+      horizontal: (10).w,
+      vertical: (5).w,
     ),
     decoration: BoxDecoration(
       color: color.withValues(alpha: 0.15),
-      borderRadius: BorderRadius.circular(S.scale(context, 50)),
+      borderRadius: BorderRadius.circular((50).w),
       border: Border.all(color: color.withValues(alpha: 0.3)),
     ),
     child: Row(
       mainAxisSize: MainAxisSize.min,
       children: [
-        Icon(Icons.timer_outlined, color: color, size: S.scale(context, 14)),
-        SizedBox(width: S.scale(context, 4)),
+        Icon(Icons.timer_outlined, color: color, size: (14).w),
+        SizedBox(width: (4).w),
         Text(
           display,
           style: GoogleFonts.firaCode(
             color: color,
             fontWeight: FontWeight.w800,
-            fontSize: S.font(context, 12),
+            fontSize: (12).sp,
           ),
         ),
       ],

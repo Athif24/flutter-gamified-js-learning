@@ -4,6 +4,7 @@ import 'package:flutter_bounceable/flutter_bounceable.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:google_fonts/google_fonts.dart';
+
 import '../../../../shared/themes/theme_provider.dart';
 import '../../../../shared/widgets/loading_circle.dart';
 import '../../../../shared/widgets/slow_loading_indicator.dart';
@@ -11,15 +12,13 @@ import '../../../../shared/widgets/error_body.dart';
 import '../../../../core/constants/app_strings.dart';
 import '../../../../core/utils/error_helper.dart';
 import '../../../../core/utils/silent_refresh_mixin.dart';
-import '../../../../core/utils/responsive_utils.dart';
-
-import '../../../auth/presentation/providers/auth_provider.dart';
 import '../providers/course_provider.dart';
 import '../../data/models/course_model.dart';
 import '../widgets/course_detail/map_item.dart';
 import '../widgets/course_detail/header_card.dart';
 import '../widgets/course_detail/peta_belajar_widget.dart';
-import '../widgets/course_detail/course_tutorial_overlay.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+
 
 class CourseDetailScreen extends ConsumerStatefulWidget {
   final String courseId;
@@ -37,37 +36,14 @@ class _CourseDetailScreenState extends ConsumerState<CourseDetailScreen>
   final _activeUnitName = ValueNotifier('');
   final _isUnitHeaderVisible = ValueNotifier<bool>(true);
   bool _scrolledToActive = false;
-  bool _tutorialCheckDone = false;
   String? _lastActiveLessonId;
-  bool _tutorialSeen = false;
-  final _headerKey = GlobalKey();
-  final _petaKey = GlobalKey();
   bool _isCardExpanded = true;
+
 
   @override
   void initState() {
     super.initState();
     _scrollCtrl.addListener(_onScroll);
-    _checkTutorial();
-  }
-
-  Future<void> _checkTutorial() async {
-    final userId = ref.read(authProvider).user?.id;
-    if (userId == null) {
-      if (mounted) setState(() => _tutorialCheckDone = true);
-      return;
-    }
-    try {
-      final seen = await isCourseTutorialSeen(userId);
-      if (mounted) {
-        setState(() {
-          _tutorialSeen = seen;
-          _tutorialCheckDone = true;
-        });
-      }
-    } catch (_) {
-      if (mounted) setState(() => _tutorialCheckDone = true);
-    }
   }
 
   @override
@@ -84,7 +60,7 @@ class _CourseDetailScreenState extends ConsumerState<CourseDetailScreen>
     final offset = _scrollCtrl.offset;
     int activeIdx = 0;
     for (int i = 0; i < _unitPositions.length; i++) {
-      if (_unitPositions[i] <= offset + S.scale(context, 48)) {
+      if (_unitPositions[i] <= offset + (48).w) {
         activeIdx = i;
       } else {
         break;
@@ -93,7 +69,7 @@ class _CourseDetailScreenState extends ConsumerState<CourseDetailScreen>
 
     // Header "tidak terlihat" jika top-nya sudah ter-scroll melewati 16px dari viewport top
     final unitHeaderTop = _unitPositions[activeIdx];
-    _isUnitHeaderVisible.value = unitHeaderTop >= offset - S.scale(context, 16);
+    _isUnitHeaderVisible.value = unitHeaderTop >= offset - (16).w;
 
     _activeUnitName.value = _unitNames[activeIdx];
   }
@@ -104,11 +80,11 @@ class _CourseDetailScreenState extends ConsumerState<CourseDetailScreen>
     double y = 0;
     for (final item in items) {
       if (item.isLesson) {
-        y += S.scale(context, item.isFirstActive ? 192 : 152);
+        y += (item.isFirstActive ? 192 : 152).w;
       } else {
         _unitPositions.add(y);
         _unitNames.add(item.unitName ?? '');
-        y += S.scale(context, 72);
+        y += (72).w;
       }
     }
   }
@@ -187,8 +163,7 @@ class _CourseDetailScreenState extends ConsumerState<CourseDetailScreen>
     final items = _buildMapItems(units);
     _computeUnitInfo(items);
     if (_activeUnitName.value.isEmpty &&
-        _unitNames.isNotEmpty &&
-        !_tutorialSeen) {
+        _unitNames.isNotEmpty) {
       _activeUnitName.value = _unitNames.first;
     }
     if (_itemKeys.length != items.length) {
@@ -206,7 +181,7 @@ class _CourseDetailScreenState extends ConsumerState<CourseDetailScreen>
       _lastActiveLessonId = currentActiveId;
       _scrolledToActive = false;
     }
-    if (_tutorialCheckDone && !_scrolledToActive) {
+    if (!_scrolledToActive) {
       _scrollToActive(items);
       _scrolledToActive = true;
     }
@@ -216,9 +191,9 @@ class _CourseDetailScreenState extends ConsumerState<CourseDetailScreen>
         // Back button + Course title (app bar region)
         Padding(
           padding: EdgeInsets.fromLTRB(
-            S.scale(context, 16),
-            S.scale(context, 8),
-            S.scale(context, 16),
+            (16).w,
+            (8).w,
+            (16).w,
             0,
           ),
           child: Row(
@@ -235,21 +210,21 @@ class _CourseDetailScreenState extends ConsumerState<CourseDetailScreen>
                     }
                   },
                   child: Container(
-                    width: S.scale(context, 38),
-                    height: S.scale(context, 38),
+                    width: (38).w,
+                    height: (38).w,
                     decoration: BoxDecoration(
                       color: t.bgSurface2,
                       shape: BoxShape.circle,
                       border: Border.all(
                         color: t.textPrimary,
-                        width: S.scale(context, 2),
+                        width: (2).w,
                       ),
                       boxShadow: [
                         BoxShadow(
                           color: t.textPrimary,
                           offset: Offset(
-                            S.scale(context, 3),
-                            S.scale(context, 3),
+                            (3).w,
+                            (3).w,
                           ),
                           blurRadius: 0,
                         ),
@@ -258,18 +233,18 @@ class _CourseDetailScreenState extends ConsumerState<CourseDetailScreen>
                     child: Icon(
                       Icons.arrow_back_ios_rounded,
                       color: t.textPrimary,
-                      size: S.scale(context, 15),
+                      size: (15).w,
                     ),
                   ),
                 ),
               ),
-              SizedBox(width: S.scale(context, 12)),
+              SizedBox(width: (12).w),
               Flexible(
                 child: Text(
                   'Detail Kursus',
                   style: GoogleFonts.nunito(
                     color: t.textPrimary,
-                    fontSize: S.font(context, 18),
+                    fontSize: (18).sp,
                     fontWeight: FontWeight.w900,
                   ),
                 ),
@@ -277,45 +252,41 @@ class _CourseDetailScreenState extends ConsumerState<CourseDetailScreen>
             ],
           ),
         ),
-        Container(
-          key: _headerKey,
-          child: HeaderCard(
-            course: course,
-            progress: p,
-            progressPct: pct,
-            completedUnits: completedUnits,
-            t: t,
-            isExpanded: _isCardExpanded,
-            onToggle: () {
-              setState(() => _isCardExpanded = !_isCardExpanded);
-              Future.delayed(const Duration(milliseconds: 350), () {
-                if (mounted) setState(() {});
-              });
-            },
-          ),
+        HeaderCard(
+          course: course,
+          progress: p,
+          progressPct: pct,
+          completedUnits: completedUnits,
+          t: t,
+          isExpanded: _isCardExpanded,
+          onToggle: () {
+            setState(() => _isCardExpanded = !_isCardExpanded);
+            Future.delayed(const Duration(milliseconds: 350), () {
+              if (mounted) setState(() {});
+            });
+          },
         ),
         // Peta Belajar title (fixed — never scrolls)
         Padding(
           padding: EdgeInsets.fromLTRB(
-            S.scale(context, 24),
-            S.scale(context, 16),
-            S.scale(context, 24),
+            (24).w,
+            (16).w,
+            (24).w,
             0,
           ),
           child: Row(
-            key: _petaKey,
             children: [
               Icon(
                 Icons.menu_book,
-                size: S.scale(context, 24),
+                size: (24).w,
                 color: t.primary,
               ),
-              SizedBox(width: S.scale(context, 8)),
+              SizedBox(width: (8).w),
               Text(
                 'Peta Belajar',
                 style: GoogleFonts.nunito(
                   color: t.textPrimary,
-                  fontSize: S.font(context, 20),
+                  fontSize: (20).sp,
                   fontWeight: FontWeight.w900,
                 ),
               ),
@@ -338,23 +309,23 @@ class _CourseDetailScreenState extends ConsumerState<CourseDetailScreen>
                       ? Container(
                           key: ValueKey('banner-$name'),
                           margin: EdgeInsets.fromLTRB(
-                            S.scale(context, 24),
-                            S.scale(context, 6),
-                            S.scale(context, 24),
+                            (24).w,
+                            (6).w,
+                            (24).w,
                             0,
                           ),
                           padding: EdgeInsets.symmetric(
-                            horizontal: S.scale(context, 14),
-                            vertical: S.scale(context, 5),
+                            horizontal: (14).w,
+                            vertical: (5).w,
                           ),
                           decoration: BoxDecoration(
                             color: t.primary.withValues(alpha: 0.1),
                             borderRadius: BorderRadius.circular(
-                              S.scale(context, 50),
+                              (50).w,
                             ),
                             border: Border.all(
                               color: t.textPrimary,
-                              width: S.scale(context, 2),
+                              width: (2).w,
                             ),
                           ),
                           child: Row(
@@ -362,17 +333,17 @@ class _CourseDetailScreenState extends ConsumerState<CourseDetailScreen>
                             children: [
                               Icon(
                                 Icons.flag,
-                                size: S.scale(context, 12),
+                                size: (12).w,
                                 color: t.primary,
                               ),
-                              SizedBox(width: S.scale(context, 6)),
+                              SizedBox(width: (6).w),
                               Text(
                                 name.toUpperCase(),
                                 style: GoogleFonts.nunito(
                                   color: t.primary,
-                                  fontSize: S.font(context, 10),
+                                  fontSize: (10).sp,
                                   fontWeight: FontWeight.w900,
-                                  letterSpacing: S.scale(context, 1.5),
+                                  letterSpacing: (1.5).w,
                                 ),
                               ),
                             ],
@@ -384,7 +355,7 @@ class _CourseDetailScreenState extends ConsumerState<CourseDetailScreen>
             );
           },
         ),
-        SizedBox(height: S.scale(context, 24)),
+        SizedBox(height: (24).w),
         Expanded(
           child: items.isEmpty
               ? Center(
@@ -392,7 +363,7 @@ class _CourseDetailScreenState extends ConsumerState<CourseDetailScreen>
                     'Belum ada bab',
                     style: GoogleFonts.nunito(
                       color: t.mutedText,
-                      fontSize: S.font(context, 14),
+                      fontSize: (14).sp,
                     ),
                   ),
                 )
@@ -414,69 +385,7 @@ class _CourseDetailScreenState extends ConsumerState<CourseDetailScreen>
       ],
     );
 
-    final userId = ref.read(authProvider).user?.id ?? '';
-    final firstActiveKey =
-        firstActiveLessonIdx >= 0 && firstActiveLessonIdx < _itemKeys.length
-        ? _itemKeys[firstActiveLessonIdx]
-        : null;
-
-    return SafeArea(
-      child: CourseTutorialOverlay(
-        show: !_tutorialSeen,
-        theme: t,
-        onComplete: () async {
-          if (userId.isNotEmpty) {
-            await markCourseTutorialSeen(userId);
-          }
-          _activeUnitName.value = '';
-          if (mounted) setState(() => _tutorialSeen = true);
-        },
-        steps: [
-          TutorialStepData(
-            targetKey: _headerKey,
-            spotlightRadius: 24,
-            extendToTop: 16,
-            insetLeft: 8,
-            insetRight: 8,
-            insetBottom: 18,
-            title: 'Informasi Kursus',
-            description:
-                'Ini header kursus. Kamu bisa melihat judul, jumlah materi, unit yang sudah selesai, dan progres belajarmu. **Klik tombol ▲/▼** untuk menyembunyikan atau menampilkan detail.',
-          ),
-          TutorialStepData(
-            targetKey: _petaKey,
-            extendToBottom: -1,
-            extendToTop: 22,
-            insetLeft: -5,
-            insetRight: -5,
-            title: 'Peta Belajar',
-            description:
-                'Ini adalah peta belajarmu. Di sini semua materi tersusun rapi dari awal hingga akhir. Kamu bisa melihat gambaran urutan materi dari atas ke bawah.',
-          ),
-          TutorialStepData(
-            targetKey: firstActiveKey,
-            circleHighlight: true,
-            circleRadius: 38,
-            circleOffset: Offset(-70, -42),
-            title: 'Materi Pembelajaran',
-            description:
-                'Setiap *bubble* adalah satu materi. *Bubble* dengan icon buku = siap dipelajari, icon centang = sudah selesai, icon kunci = masih terkunci.',
-          ),
-          TutorialStepData(
-            targetKey: firstActiveKey,
-            extendToTop: 25,
-            insetLeft: 50,
-            insetRight: 185,
-            insetBottom: 75,
-            spotlightRadius: 16,
-            title: 'Mulai Belajar',
-            description:
-                '*Bubble* berisi materi yang harus kamu pelajari. Setelah selesai membaca, kerjakan quiz yang tersedia untuk menguji pemahamanmu.',
-          ),
-        ],
-        child: content,
-      ),
-    );
+    return SafeArea(child: content);
   }
 
   List<MapItem> _buildMapItems(List<UnitModel> units) {

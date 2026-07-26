@@ -2,8 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../../../../../shared/themes/theme_provider.dart';
-import '../../../../../core/utils/responsive_utils.dart';
 import 'start_here_label.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class LessonBubble extends StatelessWidget {
   final String name;
@@ -26,10 +26,10 @@ class LessonBubble extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final offsetX = mapIndex.isEven
-        ? -S.scale(context, 70.0)
-        : S.scale(context, 70.0);
+        ? -(70.0).w
+        : (70.0).w;
 
-    final bubbleSize = S.scale(context, 64.0);
+    final bubbleSize = (64.0).w;
     Widget circle = Container(
       width: bubbleSize,
       height: bubbleSize,
@@ -40,12 +40,12 @@ class LessonBubble extends StatelessWidget {
             : isLocked
             ? t.bgSurface2
             : t.primary,
-        border: Border.all(width: S.scale(context, 2), color: t.textPrimary),
+        border: Border.all(width: (2).w, color: t.textPrimary),
         boxShadow: [
           BoxShadow(
             color: t.textPrimary,
             blurRadius: 0,
-            offset: Offset(S.scale(context, 3), S.scale(context, 3)),
+            offset: Offset((3).w, (3).w),
           ),
         ],
       ),
@@ -97,12 +97,12 @@ class LessonBubble extends StatelessWidget {
             children: [
               circle,
               SizedBox(
-                height: S.isTablet(context)
-                    ? S.scale(context, 16)
-                    : S.scale(context, 8),
+                height: MediaQuery.of(context).size.shortestSide >= 600
+                    ? (16).w
+                    : (8).w,
               ),
               SizedBox(
-                width: S.scale(context, 120.0).clamp(80.0, 180.0),
+                width: (120.0).w.clamp(80.0, 180.0),
                 child: Text(
                   name,
                   textAlign: TextAlign.center,
@@ -112,7 +112,7 @@ class LessonBubble extends StatelessWidget {
                     color: isLocked
                         ? t.mutedText.withValues(alpha: 0.5)
                         : t.textPrimary.withValues(alpha: 0.8),
-                    fontSize: S.font(context, 11),
+                    fontSize: (11).sp,
                     fontWeight: FontWeight.w800,
                   ),
                 ),
@@ -121,7 +121,7 @@ class LessonBubble extends StatelessWidget {
           ),
           if (isFirstActive)
             Positioned(
-              top: S.scale(context, -40),
+              top: (-40).w,
               left: 0,
               right: 0,
               child: Center(child: StartHereLabel(t: t)),

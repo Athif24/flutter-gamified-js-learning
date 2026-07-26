@@ -9,8 +9,6 @@ import '../../../../../../shared/themes/theme_provider.dart';
 import '../../../../../../shared/widgets/main_screen.dart';
 import '../../../../../../core/utils/error_helper.dart';
 import '../../../../../../core/constants/app_strings.dart';
-import '../../../../../../core/utils/responsive_utils.dart';
-
 import '../../../../data/models/course_model.dart';
 import '../../../../../achievement/data/models/achievement_model.dart';
 import '../../../providers/course_provider.dart';
@@ -18,6 +16,7 @@ import 'action_btn_data.dart';
 import 'build_single_button.dart';
 import 'build_buttons.dart';
 import 'info_chip.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class IntroBody extends StatefulWidget {
   final QuizPreviewModel preview;
@@ -158,7 +157,7 @@ class IntroBodyState extends State<IntroBody> {
           backgroundColor: widget.t.error,
           behavior: SnackBarBehavior.floating,
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(S.scale(context, 12)),
+            borderRadius: BorderRadius.circular((12).w),
           ),
         ),
       );
@@ -178,24 +177,24 @@ class IntroBodyState extends State<IntroBody> {
     return Column(
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
-        SizedBox(height: S.scale(context, 20)),
+        SizedBox(height: (20).w),
         Column(
           children: [
             Container(
-              width: S.scale(context, 80),
-              height: S.scale(context, 80),
+              width: (80).w,
+              height: (80).w,
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
                 border: Border.all(
                   color: t.primary,
-                  width: S.scale(context, 4),
+                  width: (4).w,
                 ),
                 color: t.primary.withValues(alpha: 0.1),
               ),
               child: Icon(
                 Icons.quiz_rounded,
                 color: t.primary,
-                size: S.scale(context, 40),
+                size: (40).w,
               ),
             ).animate().scale(
               begin: const Offset(0, 0),
@@ -203,27 +202,27 @@ class IntroBodyState extends State<IntroBody> {
               duration: 600.ms,
               curve: Curves.elasticOut,
             ),
-            SizedBox(height: S.scale(context, 16)),
+            SizedBox(height: (16).w),
             Text(
               preview.title,
               style: GoogleFonts.nunito(
                 color: t.textPrimary,
-                fontSize: S.font(context, 22),
+                fontSize: (22).sp,
                 fontWeight: FontWeight.w900,
               ),
               textAlign: TextAlign.center,
             ).animate().fadeIn(delay: 200.ms),
-            SizedBox(height: S.scale(context, 10)),
+            SizedBox(height: (10).w),
             Container(
               padding: EdgeInsets.symmetric(
-                horizontal: S.scale(context, 16),
-                vertical: S.scale(context, 5),
+                horizontal: (16).w,
+                vertical: (5).w,
               ),
               decoration: BoxDecoration(
                 color: _difficultyColor.withValues(alpha: 0.1),
-                borderRadius: BorderRadius.circular(S.scale(context, 50)),
+                borderRadius: BorderRadius.circular((50).w),
                 border: Border.all(
-                  width: S.scale(context, 1),
+                  width: (1).w,
                   color: _difficultyColor.withValues(alpha: 0.4),
                 ),
               ),
@@ -231,43 +230,43 @@ class IntroBodyState extends State<IntroBody> {
                 preview.difficulty,
                 style: GoogleFonts.nunito(
                   color: _difficultyColor,
-                  fontSize: S.font(context, 11),
+                  fontSize: (11).sp,
                   fontWeight: FontWeight.w900,
                 ),
               ),
             ).animate().fadeIn(delay: 300.ms),
           ],
         ),
-        SizedBox(height: S.scale(context, 28)),
+        SizedBox(height: (28).w),
         Wrap(
-          spacing: S.scale(context, 4),
-          runSpacing: S.scale(context, 4),
+          spacing: (4).w,
+          runSpacing: (4).w,
           alignment: WrapAlignment.center,
           children: [
             Text(
               'Nyawa: ',
               style: GoogleFonts.nunito(
                 color: t.mutedText,
-                fontSize: S.font(context, 12),
+                fontSize: (12).sp,
                 fontWeight: FontWeight.w700,
               ),
             ),
             ...List.generate(_maxLives, (i) {
               final filled = i < _currentLives;
               return Padding(
-                padding: EdgeInsets.only(right: S.scale(context, 2)),
+                padding: EdgeInsets.only(right: (2).w),
                 child: Icon(
                   Icons.favorite_rounded,
-                  size: S.scale(context, 20),
+                  size: (20).w,
                   color: filled ? t.error : t.bgSurface3,
                 ),
               );
             }),
-            SizedBox(width: S.scale(context, 6)),
+            SizedBox(width: (6).w),
             Text(
               '$_currentLives/$_maxLives',
               style: GoogleFonts.nunito(
-                fontSize: S.font(context, 12),
+                fontSize: (12).sp,
                 fontWeight: FontWeight.w800,
                 color: _currentLives > 0 ? t.success : t.error,
               ),
@@ -275,18 +274,18 @@ class IntroBodyState extends State<IntroBody> {
             if (!_hasLives) ...[
               if (_countdownSeconds != null && _countdownSeconds! > 0)
                 Padding(
-                  padding: EdgeInsets.only(top: S.scale(context, 6)),
+                  padding: EdgeInsets.only(top: (6).w),
                   child: Text(
                     'Nyawa berikutnya dalam ${_formatCountdown(_countdownSeconds!)}',
                     style: GoogleFonts.nunito(
                       color: t.mutedText,
-                      fontSize: S.font(context, 11),
+                      fontSize: (11).sp,
                       fontWeight: FontWeight.w600,
                     ),
                   ),
                 ),
               Padding(
-                padding: EdgeInsets.only(top: S.scale(context, 4)),
+                padding: EdgeInsets.only(top: (4).w),
                 child: GestureDetector(
                   onTap: () {
                     widget.ref.read(navIndexProvider.notifier).state = 3;
@@ -296,7 +295,7 @@ class IntroBodyState extends State<IntroBody> {
                     'Beli Nyawa di Store',
                     style: GoogleFonts.nunito(
                       color: t.primary,
-                      fontSize: S.font(context, 11),
+                      fontSize: (11).sp,
                       fontWeight: FontWeight.w700,
                       decoration: TextDecoration.underline,
                     ),
@@ -306,10 +305,10 @@ class IntroBodyState extends State<IntroBody> {
             ],
           ],
         ).animate().fadeIn(delay: 400.ms),
-        SizedBox(height: S.scale(context, 20)),
+        SizedBox(height: (20).w),
         Wrap(
-          spacing: S.scale(context, 10),
-          runSpacing: S.scale(context, 10),
+          spacing: (10).w,
+          runSpacing: (10).w,
           alignment: WrapAlignment.center,
           children: [
             InfoChip(
@@ -340,21 +339,21 @@ class IntroBodyState extends State<IntroBody> {
               ),
           ],
         ).animate().fadeIn(delay: 500.ms),
-        SizedBox(height: S.scale(context, 24)),
+        SizedBox(height: (24).w),
         if (myResult != null && myResult.attempted)
           Container(
             width: double.infinity,
             padding: EdgeInsets.symmetric(
-              horizontal: S.scale(context, 20),
-              vertical: S.scale(context, 12),
+              horizontal: (20).w,
+              vertical: (12).w,
             ),
             decoration: BoxDecoration(
               color: myResult.isPassed
                   ? t.success.withValues(alpha: 0.1)
                   : t.error.withValues(alpha: 0.1),
-              borderRadius: BorderRadius.circular(S.scale(context, 16)),
+              borderRadius: BorderRadius.circular((16).w),
               border: Border.all(
-                width: S.scale(context, 1),
+                width: (1).w,
                 color: myResult.isPassed
                     ? t.success.withValues(alpha: 0.4)
                     : t.error.withValues(alpha: 0.4),
@@ -367,7 +366,7 @@ class IntroBodyState extends State<IntroBody> {
                   'Nilai terakhirmu',
                   style: GoogleFonts.nunito(
                     color: t.mutedText,
-                    fontSize: S.font(context, 13),
+                    fontSize: (13).sp,
                     fontWeight: FontWeight.w600,
                   ),
                 ),
@@ -375,19 +374,19 @@ class IntroBodyState extends State<IntroBody> {
                   '${myResult.percentageScore}% ${myResult.isPassed ? '✓ Lulus' : '✗ Belum Lulus'}',
                   style: GoogleFonts.nunito(
                     color: myResult.isPassed ? t.success : t.error,
-                    fontSize: S.font(context, 14),
+                    fontSize: (14).sp,
                     fontWeight: FontWeight.w900,
                   ),
                 ),
               ],
             ),
           ).animate().fadeIn(delay: 600.ms).slideY(begin: 0.1),
-        SizedBox(height: S.scale(context, 16)),
+        SizedBox(height: (16).w),
         Text(
           'Nilai minimum kelulusan: ',
           style: GoogleFonts.nunito(
             color: t.mutedText,
-            fontSize: S.font(context, 12),
+            fontSize: (12).sp,
             fontWeight: FontWeight.w500,
           ),
         ).animate().fadeIn(delay: 700.ms),
@@ -395,11 +394,11 @@ class IntroBodyState extends State<IntroBody> {
           '${preview.passingScore}%',
           style: GoogleFonts.nunito(
             color: t.textPrimary,
-            fontSize: S.font(context, 20),
+            fontSize: (20).sp,
             fontWeight: FontWeight.w900,
           ),
         ).animate().fadeIn(delay: 700.ms),
-        SizedBox(height: S.scale(context, 32)),
+        SizedBox(height: (32).w),
         LayoutBuilder(
           builder: (context, constraints) {
             if (_isInProgress) {
@@ -416,7 +415,7 @@ class IntroBodyState extends State<IntroBody> {
                       onTap: _hasLives ? () => _handleStart() : null,
                     ),
                   ),
-                  SizedBox(height: S.scale(context, 12)),
+                  SizedBox(height: (12).w),
                   Row(
                     children: [
                       Expanded(
@@ -434,7 +433,7 @@ class IntroBodyState extends State<IntroBody> {
                           ),
                         ),
                       ),
-                      SizedBox(width: S.scale(context, 12)),
+                      SizedBox(width: (12).w),
                       Expanded(
                         child: BuildSingleButton(
                           t: t,
@@ -468,7 +467,7 @@ class IntroBodyState extends State<IntroBody> {
                       onTap: _hasLives ? () => _handleStart() : null,
                     ),
                   ),
-                  SizedBox(height: S.scale(context, 12)),
+                  SizedBox(height: (12).w),
                   Row(
                     children: [
                       Expanded(
@@ -486,7 +485,7 @@ class IntroBodyState extends State<IntroBody> {
                           ),
                         ),
                       ),
-                      SizedBox(width: S.scale(context, 12)),
+                      SizedBox(width: (12).w),
                       Expanded(
                         child: BuildSingleButton(
                           t: t,
@@ -531,7 +530,7 @@ class IntroBodyState extends State<IntroBody> {
             );
           },
         ).animate().fadeIn(delay: 800.ms).slideY(begin: 0.15),
-        SizedBox(height: S.scale(context, 40)),
+        SizedBox(height: (40).w),
       ],
     );
   }

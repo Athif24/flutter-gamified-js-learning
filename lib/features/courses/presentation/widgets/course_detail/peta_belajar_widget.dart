@@ -3,12 +3,11 @@ import 'package:flutter_bounceable/flutter_bounceable.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import '../../../../../shared/themes/theme_provider.dart';
-
-import '../../../../../core/utils/responsive_utils.dart';
 import 'map_item.dart';
 import 'unit_header.dart';
 import 'lesson_bubble.dart';
 import 'peta_belajar_painter.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class PetaBelajar extends ConsumerWidget {
   final List<MapItem> items;
@@ -31,7 +30,7 @@ class PetaBelajar extends ConsumerWidget {
     return OrientationBuilder(
       builder: (context, orientation) {
         final isLandscape = orientation == Orientation.landscape;
-        final unitH = isLandscape ? S.scale(context, 48.0) : S.scale(context, 72.0);
+        final unitH = isLandscape ? (48.0).w : (72.0).w;
 
         return LayoutBuilder(
           builder: (ctx, constraints) {
@@ -43,11 +42,11 @@ class PetaBelajar extends ConsumerWidget {
               final item = items[i];
               if (item.isLesson) {
                 final h = isLandscape
-                    ? S.scale(ctx, 128.0)
-                    : (item.isFirstActive ? S.scale(ctx, 192.0) : S.scale(ctx, 152.0));
+                    ? (128.0).w
+                    : (item.isFirstActive ? (192.0).w : (152.0).w);
                 final offsetX = item.lessonMapIndex.isEven
-                    ? -S.scale(ctx, 70.0) * (S.isTablet(ctx) ? 1.5 : 1.0)
-                    : S.scale(ctx, 70.0) * (S.isTablet(ctx) ? 1.5 : 1.0);
+                    ? -(70.0).w * (MediaQuery.of(ctx).size.shortestSide >= 600 ? 1.5 : 1.0)
+                    : (70.0).w * (MediaQuery.of(ctx).size.shortestSide >= 600 ? 1.5 : 1.0);
                 positions.add(NodePos(x: centerX + offsetX, y: y + h / 2));
                 y += h;
               } else {
@@ -57,7 +56,7 @@ class PetaBelajar extends ConsumerWidget {
 
             return SingleChildScrollView(
               controller: scrollCtrl,
-              padding: EdgeInsets.only(bottom: S.scale(context, 24)),
+              padding: EdgeInsets.only(bottom: (24).w),
               child: Stack(
                 clipBehavior: Clip.none,
                 children: [
@@ -67,15 +66,15 @@ class PetaBelajar extends ConsumerWidget {
                         painter: PetaBelajarPainter(
                           positions: positions,
                           t: t,
-                          strokeWidth: S.scale(ctx, 4),
-                          dashWidth: S.scale(ctx, 10),
-                          dashSpace: S.scale(ctx, 8),
-                          curveOffset: S.scale(ctx, 40),
+                          strokeWidth: (4).w,
+                          dashWidth: (10).w,
+                          dashSpace: (8).w,
+                          curveOffset: (40).w,
                         ),
                       ),
                     ),
                   Padding(
-                    padding: EdgeInsets.only(top: S.scale(context, 8)),
+                    padding: EdgeInsets.only(top: (8).w),
                     child: Column(
                     children: List.generate(items.length, (i) {
                       final item = items[i];
@@ -102,8 +101,8 @@ class PetaBelajar extends ConsumerWidget {
                           child: Container(
                             key: itemKeys[i],
                             height: isLandscape
-                                ? S.scale(ctx, 128)
-                                : (item.isFirstActive ? S.scale(ctx, 192) : S.scale(ctx, 152)),
+                                ? (128).w
+                                : (item.isFirstActive ? (192).w : (152).w),
                             alignment: Alignment.center,
                             child: LessonBubble(
                               name: item.lessonName ?? '',
@@ -118,7 +117,7 @@ class PetaBelajar extends ConsumerWidget {
                       );
                       if (item.isFirstActive) {
                         return Padding(
-                          padding: EdgeInsets.only(top: S.scale(context, 28)),
+                          padding: EdgeInsets.only(top: (28).w),
                           child: bubble,
                         );
                       }

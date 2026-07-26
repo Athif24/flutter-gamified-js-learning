@@ -1,9 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../../shared/themes/theme_provider.dart';
-import '../../../../../shared/widgets/game_3d_button.dart';
-import '../../../../../core/utils/responsive_utils.dart';
-import '../../providers/course_provider.dart';
+import '../../../../../shared/widgets/game_3d_button.dart';import '../../providers/course_provider.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class BottomBar extends ConsumerWidget {
   final QuizState quiz;
@@ -33,10 +32,10 @@ class BottomBar extends ConsumerWidget {
 
     return Container(
       padding: EdgeInsets.fromLTRB(
-        S.scale(context, 20),
-        S.scale(context, 12),
-        S.scale(context, 20),
-        S.scale(context, 28),
+        (20).w,
+        (12).w,
+        (20).w,
+        (28).w,
       ),
       decoration: BoxDecoration(
         color: t.bgSurface,

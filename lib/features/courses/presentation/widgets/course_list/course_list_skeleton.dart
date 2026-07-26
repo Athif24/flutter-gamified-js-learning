@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
-import '../../../../../core/utils/responsive_utils.dart';
 import '../../../../../shared/themes/theme_provider.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class HeaderBannerSkeleton extends StatelessWidget {
   final BloomTheme t;
@@ -12,66 +12,66 @@ class HeaderBannerSkeleton extends StatelessWidget {
     final shimmerColor = t.bgSurface3;
     return Padding(
       padding: EdgeInsets.fromLTRB(
-        S.scale(context, 20),
-        S.scale(context, 12),
-        S.scale(context, 20),
+        (20).w,
+        (12).w,
+        (20).w,
         0,
       ),
       child: Container(
         decoration: BoxDecoration(
           color: t.bgSurface2,
-          borderRadius: BorderRadius.circular(S.scale(context, 24)),
-          border: Border.all(color: t.textPrimary, width: S.scale(context, 2)),
+          borderRadius: BorderRadius.circular((24).w),
+          border: Border.all(color: t.textPrimary, width: (2).w),
           boxShadow: [
             BoxShadow(
               color: t.textPrimary,
-              offset: Offset(S.scale(context, 3), S.scale(context, 3)),
+              offset: Offset((3).w, (3).w),
               blurRadius: 0,
             ),
           ],
         ),
         child: Padding(
-          padding: EdgeInsets.all(S.scale(context, 24)),
+          padding: EdgeInsets.all((24).w),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Row(
                 children: [
                   Container(
-                    width: S.scale(context, 24),
-                    height: S.scale(context, 24),
+                    width: (24).w,
+                    height: (24).w,
                     decoration: BoxDecoration(
                       color: shimmerColor,
-                      borderRadius: BorderRadius.circular(S.scale(context, 6)),
+                      borderRadius: BorderRadius.circular((6).w),
                     ),
                   ),
-                  SizedBox(width: S.scale(context, 8)),
+                  SizedBox(width: (8).w),
                   Container(
-                    width: S.scale(context, 140),
-                    height: S.scale(context, 14),
+                    width: (140).w,
+                    height: (14).w,
                     decoration: BoxDecoration(
                       color: shimmerColor,
-                      borderRadius: BorderRadius.circular(S.scale(context, 4)),
+                      borderRadius: BorderRadius.circular((4).w),
                     ),
                   ),
                 ],
               ),
-              SizedBox(height: S.scale(context, 6)),
+              SizedBox(height: (6).w),
               Container(
-                width: S.scale(context, 220),
-                height: S.scale(context, 12),
+                width: (220).w,
+                height: (12).w,
                 decoration: BoxDecoration(
                   color: shimmerColor,
-                  borderRadius: BorderRadius.circular(S.scale(context, 4)),
+                  borderRadius: BorderRadius.circular((4).w),
                 ),
               ),
-              SizedBox(height: S.scale(context, 14)),
+              SizedBox(height: (14).w),
               Container(
-                width: S.scale(context, 130),
-                height: S.scale(context, 26),
+                width: (130).w,
+                height: (26).w,
                 decoration: BoxDecoration(
                   color: shimmerColor,
-                  borderRadius: BorderRadius.circular(S.scale(context, 50)),
+                  borderRadius: BorderRadius.circular((50).w),
                 ),
               ),
             ],
@@ -92,15 +92,15 @@ class CourseCardSkeleton extends StatelessWidget {
   Widget build(BuildContext context) {
     final shimmerColor = t.bgSurface3;
     return Container(
-      margin: EdgeInsets.only(bottom: S.scale(context, 16)),
+      margin: EdgeInsets.only(bottom: (16).w),
       decoration: BoxDecoration(
         color: t.bgSurface,
-        borderRadius: BorderRadius.circular(S.scale(context, 24)),
-        border: Border.all(color: t.textPrimary, width: S.scale(context, 2)),
+        borderRadius: BorderRadius.circular((24).w),
+        border: Border.all(color: t.textPrimary, width: (2).w),
         boxShadow: [
           BoxShadow(
             color: t.textPrimary,
-            offset: Offset(S.scale(context, 3), S.scale(context, 3)),
+            offset: Offset((3).w, (3).w),
             blurRadius: 0,
           ),
         ],
@@ -109,61 +109,61 @@ class CourseCardSkeleton extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Container(
-            height: S.scale(context, 144),
+            height: (144).w,
             decoration: BoxDecoration(
               color: shimmerColor,
               borderRadius: BorderRadius.vertical(
-                top: Radius.circular(S.scale(context, 23)),
+                top: Radius.circular((23).w),
               ),
             ),
           ),
           Padding(
-            padding: EdgeInsets.all(S.scale(context, 16)),
+            padding: EdgeInsets.all((16).w),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Container(
-                  width: S.scale(context, 180),
-                  height: S.scale(context, 14),
+                  width: (180).w,
+                  height: (14).w,
                   decoration: BoxDecoration(
                     color: shimmerColor,
-                    borderRadius: BorderRadius.circular(S.scale(context, 4)),
+                    borderRadius: BorderRadius.circular((4).w),
                   ),
                 ),
-                SizedBox(height: S.scale(context, 6)),
+                SizedBox(height: (6).w),
                 Container(
-                  width: S.scale(context, 250),
-                  height: S.scale(context, 12),
+                  width: (250).w,
+                  height: (12).w,
                   decoration: BoxDecoration(
                     color: shimmerColor,
-                    borderRadius: BorderRadius.circular(S.scale(context, 4)),
+                    borderRadius: BorderRadius.circular((4).w),
                   ),
                 ),
-                SizedBox(height: S.scale(context, 4)),
+                SizedBox(height: (4).w),
                 Container(
-                  width: S.scale(context, 200),
-                  height: S.scale(context, 12),
+                  width: (200).w,
+                  height: (12).w,
                   decoration: BoxDecoration(
                     color: shimmerColor,
-                    borderRadius: BorderRadius.circular(S.scale(context, 4)),
+                    borderRadius: BorderRadius.circular((4).w),
                   ),
                 ),
-                SizedBox(height: S.scale(context, 10)),
+                SizedBox(height: (10).w),
                 Container(
-                  width: S.scale(context, 80),
-                  height: S.scale(context, 12),
+                  width: (80).w,
+                  height: (12).w,
                   decoration: BoxDecoration(
                     color: shimmerColor,
-                    borderRadius: BorderRadius.circular(S.scale(context, 4)),
+                    borderRadius: BorderRadius.circular((4).w),
                   ),
                 ),
-                SizedBox(height: S.scale(context, 12)),
+                SizedBox(height: (12).w),
                 Container(
                   width: double.infinity,
-                  height: S.scale(context, 48),
+                  height: (48).w,
                   decoration: BoxDecoration(
                     color: shimmerColor,
-                    borderRadius: BorderRadius.circular(S.scale(context, 14)),
+                    borderRadius: BorderRadius.circular((14).w),
                   ),
                 ),
               ],

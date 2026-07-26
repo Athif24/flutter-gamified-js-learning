@@ -2,8 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../../../../../shared/themes/theme_provider.dart';
-import '../../../../../core/utils/responsive_utils.dart';
-
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 enum StatBadgeVariant { standard, neoBru }
 
 class StatBadge extends StatelessWidget {
@@ -35,26 +34,26 @@ class StatBadge extends StatelessWidget {
             Row(
               mainAxisSize: MainAxisSize.min,
               children: [
-                Text(emoji, style: TextStyle(fontSize: S.scale(context, 18))),
-                SizedBox(width: S.scale(context, 4)),
+                Text(emoji, style: TextStyle(fontSize: (18).sp)),
+                SizedBox(width: (4).w),
                 Text(
                   value,
                   style: GoogleFonts.nunito(
                     color: color,
-                    fontSize: S.font(context, 18),
+                    fontSize: (18).sp,
                     fontWeight: FontWeight.w900,
                   ),
                 ),
               ],
             ),
-            SizedBox(height: S.scale(context, 4)),
+            SizedBox(height: (4).w),
             Text(
               label.toUpperCase(),
               style: GoogleFonts.nunito(
                 color: t.mutedText,
-                fontSize: S.font(context, 10),
+                fontSize: (10).sp,
                 fontWeight: FontWeight.w900,
-                letterSpacing: S.scale(context, 1.5),
+                letterSpacing: (1.5).w,
               ),
             ),
           ],
@@ -66,19 +65,19 @@ class StatBadge extends StatelessWidget {
 
   Widget _buildNeoBru(BuildContext context) {
     return Container(
-      margin: EdgeInsets.symmetric(horizontal: S.scale(context, 5)),
+      margin: EdgeInsets.symmetric(horizontal: (5).w),
       padding: EdgeInsets.symmetric(
-        horizontal: S.scale(context, 14),
-        vertical: S.scale(context, 10),
+        horizontal: (14).w,
+        vertical: (10).w,
       ),
       decoration: BoxDecoration(
         color: color.withValues(alpha: 0.1),
-        borderRadius: BorderRadius.circular(S.scale(context, 10)),
+        borderRadius: BorderRadius.circular((10).w),
         border: Border.all(color: t.textPrimary.withValues(alpha: 0.75), width: 2),
         boxShadow: [
           BoxShadow(
             color: t.textPrimary.withValues(alpha: 0.7),
-            offset: Offset(S.scale(context, 3), S.scale(context, 3)),
+            offset: Offset((3).w, (3).w),
             blurRadius: 0,
           ),
         ],
@@ -86,13 +85,13 @@ class StatBadge extends StatelessWidget {
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Text(emoji, style: TextStyle(fontSize: S.scale(context, 18))),
-          SizedBox(height: S.scale(context, 3)),
+          Text(emoji, style: TextStyle(fontSize: (18).sp)),
+          SizedBox(height: (3).w),
           Text(
             value,
             style: GoogleFonts.nunito(
               color: color,
-              fontSize: S.font(context, 19),
+              fontSize: (19).sp,
               fontWeight: FontWeight.w900,
             ),
           ),
@@ -100,9 +99,9 @@ class StatBadge extends StatelessWidget {
             label,
             style: GoogleFonts.nunito(
               color: t.textSecondary,
-              fontSize: S.font(context, 9),
+              fontSize: (9).sp,
               fontWeight: FontWeight.w700,
-              letterSpacing: S.scale(context, 0.6),
+              letterSpacing: (0.6).w,
             ),
           ),
         ],

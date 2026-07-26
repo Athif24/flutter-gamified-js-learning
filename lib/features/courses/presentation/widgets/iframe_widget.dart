@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:webview_flutter/webview_flutter.dart';
 import 'package:google_fonts/google_fonts.dart';
-import '../../../../core/utils/responsive_utils.dart';
 import '../../../../shared/themes/theme_provider.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class IframeWidget extends StatefulWidget {
   final String src;
@@ -42,18 +42,18 @@ class _IframeWidgetState extends State<IframeWidget> {
     if (_hasError) {
       return Center(
         child: Padding(
-          padding: EdgeInsets.all(S.scale(context, 24)),
+          padding: EdgeInsets.all((24).w),
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Icon(Icons.videocam_off_rounded, size: S.scale(context, 48), color: widget.t.mutedText),
-              SizedBox(height: S.scale(context, 12)),
+              Icon(Icons.videocam_off_rounded, size: (48).w, color: widget.t.mutedText),
+              SizedBox(height: (12).w),
               Text(
                 'Konten tidak dapat dimuat',
                 style: GoogleFonts.nunito(
                   color: widget.t.mutedText,
                   fontWeight: FontWeight.w600,
-                  fontSize: S.font(context, 14),
+                  fontSize: (14).sp,
                 ),
                 textAlign: TextAlign.center,
               ),

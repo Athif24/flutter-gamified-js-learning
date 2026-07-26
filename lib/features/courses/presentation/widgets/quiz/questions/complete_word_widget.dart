@@ -2,8 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bounceable/flutter_bounceable.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../../../../../../shared/themes/theme_provider.dart';
-import '../../../../../../core/utils/responsive_utils.dart';
 import '../../../../data/models/course_model.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class CompleteWordWidget extends StatefulWidget {
   final List<QuizOption> options;
@@ -107,15 +107,15 @@ class CompleteWordWidgetState extends State<CompleteWordWidget> {
       children: [
         Container(
           width: double.infinity,
-          padding: EdgeInsets.all(S.scale(context, 16)),
+          padding: EdgeInsets.all((16).w),
           decoration: BoxDecoration(
             color: widget.t.bgSurface2,
-            borderRadius: BorderRadius.circular(S.scale(context, 16)),
+            borderRadius: BorderRadius.circular((16).w),
             border: Border.all(color: widget.t.info.withValues(alpha: 0.3)),
           ),
           child: _buildCodeWithBlanks(),
         ),
-        SizedBox(height: S.scale(context, 16)),
+        SizedBox(height: (16).w),
         if (blankCount > 0) ...[
           Row(
             children: [
@@ -123,17 +123,17 @@ class CompleteWordWidgetState extends State<CompleteWordWidget> {
                 '$remaining TERSISA',
                 style: GoogleFonts.nunito(
                   color: widget.t.warning,
-                  fontSize: S.font(context, 12),
+                  fontSize: (12).sp,
                   fontWeight: FontWeight.w800,
                 ),
               ),
             ],
           ),
-          SizedBox(height: S.scale(context, 10)),
+          SizedBox(height: (10).w),
         ],
         Wrap(
-          spacing: S.scale(context, 8),
-          runSpacing: S.scale(context, 8),
+          spacing: (8).w,
+          runSpacing: (8).w,
           children: widget.options.map((opt) {
             final filledCount = _filledBlanks.values
                 .where((id) => id == opt.id)
@@ -154,14 +154,14 @@ class CompleteWordWidgetState extends State<CompleteWordWidget> {
                   child: AnimatedContainer(
                     duration: const Duration(milliseconds: 200),
                     padding: EdgeInsets.symmetric(
-                      horizontal: S.scale(context, 14),
-                      vertical: S.scale(context, 8),
+                      horizontal: (14).w,
+                      vertical: (8).w,
                     ),
                     decoration: BoxDecoration(
                       color: isUsed
                           ? widget.t.success.withValues(alpha: 0.1)
                           : widget.t.info.withValues(alpha: 0.15),
-                      borderRadius: BorderRadius.circular(S.scale(context, 8)),
+                      borderRadius: BorderRadius.circular((8).w),
                       border: Border.all(
                         color: isUsed
                             ? widget.t.success.withValues(alpha: 0.5)
@@ -172,7 +172,7 @@ class CompleteWordWidgetState extends State<CompleteWordWidget> {
                       opt.text,
                       style: GoogleFonts.firaCode(
                         color: isUsed ? widget.t.success : widget.t.info,
-                        fontSize: S.font(context, 13),
+                        fontSize: (13).sp,
                         fontWeight: FontWeight.w600,
                       ),
                     ),
@@ -183,15 +183,15 @@ class CompleteWordWidgetState extends State<CompleteWordWidget> {
           }).toList(),
         ),
         if (remaining <= 0 && blankCount > 0) ...[
-          SizedBox(height: S.scale(context, 10)),
+          SizedBox(height: (10).w),
           Container(
             padding: EdgeInsets.symmetric(
-              horizontal: S.scale(context, 14),
-              vertical: S.scale(context, 10),
+              horizontal: (14).w,
+              vertical: (10).w,
             ),
             decoration: BoxDecoration(
               color: widget.t.success.withValues(alpha: 0.1),
-              borderRadius: BorderRadius.circular(S.scale(context, 12)),
+              borderRadius: BorderRadius.circular((12).w),
             ),
             child: Row(
               mainAxisSize: MainAxisSize.min,
@@ -199,21 +199,21 @@ class CompleteWordWidgetState extends State<CompleteWordWidget> {
                 Icon(
                   Icons.check_circle_rounded,
                   color: widget.t.success,
-                  size: S.scale(context, 16),
+                  size: (16).w,
                 ),
-                SizedBox(width: S.scale(context, 8)),
+                SizedBox(width: (8).w),
                 Text(
                   'Semua bagian sudah terisi',
                   style: GoogleFonts.nunito(
                     color: widget.t.success,
-                    fontSize: S.font(context, 12),
+                    fontSize: (12).sp,
                     fontWeight: FontWeight.w800,
                   ),
                 ),
               ],
             ),
           ),
-          SizedBox(height: S.scale(context, 10)),
+          SizedBox(height: (10).w),
         ],
       ],
     );
@@ -229,7 +229,7 @@ class CompleteWordWidgetState extends State<CompleteWordWidget> {
         text,
         style: GoogleFonts.firaCode(
           color: widget.t.info,
-          fontSize: S.font(context, 13),
+          fontSize: (13).sp,
           height: 1.6,
         ),
       );
@@ -257,12 +257,12 @@ class CompleteWordWidgetState extends State<CompleteWordWidget> {
               onTap: () => _onBlankTap(capturedBlankIndex),
               child: Container(
                 margin: EdgeInsets.symmetric(
-                  vertical: S.scale(context, 4),
-                  horizontal: S.scale(context, 4),
+                  vertical: (4).w,
+                  horizontal: (4).w,
                 ),
                 padding: EdgeInsets.symmetric(
-                  horizontal: S.scale(context, 16),
-                  vertical: S.scale(context, 8),
+                  horizontal: (16).w,
+                  vertical: (8).w,
                 ),
                 decoration: BoxDecoration(
                   color: isFilled
@@ -274,7 +274,7 @@ class CompleteWordWidgetState extends State<CompleteWordWidget> {
                         : widget.t.textPrimary.withValues(alpha: 0.3),
                     style: BorderStyle.solid,
                   ),
-                  borderRadius: BorderRadius.circular(S.scale(context, 8)),
+                  borderRadius: BorderRadius.circular((8).w),
                 ),
                 child: Text(
                   isFilled ? filledText : '___',
@@ -282,7 +282,7 @@ class CompleteWordWidgetState extends State<CompleteWordWidget> {
                     color: isFilled
                         ? widget.t.info
                         : widget.t.textPrimary.withValues(alpha: 0.3),
-                    fontSize: S.font(context, 13),
+                    fontSize: (13).sp,
                     fontWeight: isFilled ? FontWeight.w600 : FontWeight.w400,
                   ),
                 ),
@@ -297,7 +297,7 @@ class CompleteWordWidgetState extends State<CompleteWordWidget> {
             block,
             style: GoogleFonts.firaCode(
               color: widget.t.info,
-              fontSize: S.font(context, 13),
+              fontSize: (13).sp,
               height: 1.6,
             ),
           ),

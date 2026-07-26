@@ -1,8 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../../../../../../shared/themes/theme_provider.dart';
-import '../../../../../../core/utils/responsive_utils.dart';
-
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 class EssayQuestion extends StatefulWidget {
   final BloomTheme t;
   final Function(String) onChanged;
@@ -30,23 +29,23 @@ class _EssayQuestionState extends State<EssayQuestion> {
     children: [
       Container(
         padding: EdgeInsets.symmetric(
-          horizontal: S.scale(context, 14),
-          vertical: S.scale(context, 8),
+          horizontal: (14).w,
+          vertical: (8).w,
         ),
         decoration: BoxDecoration(
           color: widget.t.info.withValues(alpha: 0.1),
-          borderRadius: BorderRadius.circular(S.scale(context, 12)),
+          borderRadius: BorderRadius.circular((12).w),
         ),
         child: Row(
           children: [
-            Icon(Icons.edit_rounded, color: widget.t.info, size: S.scale(context, 16)),
-            SizedBox(width: S.scale(context, 8)),
+            Icon(Icons.edit_rounded, color: widget.t.info, size: (16).w),
+            SizedBox(width: (8).w),
             Expanded(
               child: Text(
                 'Tulis jawabanmu dengan jelas dan lengkap',
                 style: GoogleFonts.nunito(
                   color: widget.t.info,
-                  fontSize: S.font(context, 12),
+                  fontSize: (12).sp,
                   fontWeight: FontWeight.w600,
                 ),
               ),
@@ -54,11 +53,11 @@ class _EssayQuestionState extends State<EssayQuestion> {
           ],
         ),
       ),
-      SizedBox(height: S.scale(context, 12)),
+      SizedBox(height: (12).w),
       Container(
         decoration: BoxDecoration(
           color: widget.t.bgSurface,
-          borderRadius: BorderRadius.circular(S.scale(context, 16)),
+          borderRadius: BorderRadius.circular((16).w),
           border: Border.all(color: widget.t.border),
         ),
         child: TextField(
@@ -78,7 +77,7 @@ class _EssayQuestionState extends State<EssayQuestion> {
             widget.onChanged(v);
           },
           style: GoogleFonts.nunito(
-            fontSize: S.font(context, 14),
+            fontSize: (14).sp,
             color: widget.t.textPrimary,
             height: 1.6,
           ),
@@ -87,19 +86,19 @@ class _EssayQuestionState extends State<EssayQuestion> {
                 'Tulis jawaban essay di sini...\n\nContoh: var dapat di-reassign dan di-redeclare, sedangkan let hanya bisa di-reassign...',
             hintStyle: GoogleFonts.nunito(
               color: widget.t.mutedText,
-              fontSize: S.font(context, 13),
+              fontSize: (13).sp,
               height: 1.6,
             ),
             border: InputBorder.none,
-            contentPadding: EdgeInsets.all(S.scale(context, 16)),
+            contentPadding: EdgeInsets.all((16).w),
             counterText: '',
           ),
         ),
       ),
       Padding(
         padding: EdgeInsets.only(
-          top: S.scale(context, 8),
-          left: S.scale(context, 4),
+          top: (8).w,
+          left: (4).w,
         ),
         child: Text(
           '$_charCount/$_maxChars',
@@ -107,7 +106,7 @@ class _EssayQuestionState extends State<EssayQuestion> {
             color: _charCount > _maxChars * 0.9
                 ? widget.t.error
                 : widget.t.mutedText,
-            fontSize: S.font(context, 11),
+            fontSize: (11).sp,
           ),
         ),
       ),

@@ -3,12 +3,11 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../shared/themes/theme_provider.dart';
 import '../../../../shared/widgets/error_body.dart';
 import '../../../../core/utils/error_helper.dart';
-import '../../../../core/constants/app_strings.dart';
-import '../../../../core/utils/responsive_utils.dart';
-import '../providers/course_provider.dart';
+import '../../../../core/constants/app_strings.dart';import '../providers/course_provider.dart';
 import '../../../achievement/presentation/providers/achievement_provider.dart';
 import '../widgets/quiz/intro/intro_body.dart';
 import '../widgets/quiz/intro/intro_skeleton.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class QuizIntroScreen extends ConsumerStatefulWidget {
   final String quizId;
@@ -57,15 +56,15 @@ class _QuizIntroScreenState extends ConsumerState<QuizIntroScreen> {
       body: SafeArea(
         child: Column(
           children: [
-            SizedBox(height: S.scale(context, 8)),
+            SizedBox(height: (8).w),
             Expanded(
               child: Center(
                 child: ConstrainedBox(
                   constraints: BoxConstraints(
-                    maxWidth: S.isTablet(context) ? 500 : double.infinity,
+                    maxWidth: MediaQuery.of(context).size.shortestSide >= 600 ? 500 : double.infinity,
                   ),
                   child: SingleChildScrollView(
-                    padding: EdgeInsets.all(S.scale(context, 28)),
+                    padding: EdgeInsets.all((28).w),
                     child: previewAsync.when(
                       loading: () => IntroSkeleton(t: t),
                       error: (e, _) => ErrorBody(

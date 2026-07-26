@@ -15,11 +15,9 @@ import '../../../../shared/providers/gamification_providers.dart';
 import '../../../../core/utils/silent_refresh_mixin.dart';
 import '../../../../core/utils/error_helper.dart';
 import '../../../../core/constants/app_strings.dart';
-import '../../../shared/presentation/providers/fetch_state_providers.dart';
-import '../providers/course_provider.dart';
-import '../../../../core/utils/responsive_utils.dart';
-
-import '../widgets/prose_mirror_renderer.dart';
+import '../../../../shared/providers/fetch_state_providers.dart';
+import '../providers/course_provider.dart';import '../widgets/prose_mirror_renderer.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class LessonScreen extends ConsumerStatefulWidget {
   final String lessonId;
@@ -73,9 +71,9 @@ class _LessonScreenState extends ConsumerState<LessonScreen>
                 SlowLoadingIndicator(visible: showSlowIndicator, t: t),
                 Padding(
                   padding: EdgeInsets.fromLTRB(
-                    S.scale(context, 12),
-                    S.scale(context, isLandscape ? 4 : 8),
-                    S.scale(context, 12),
+                    (12).w,
+                    (isLandscape ? 4 : 8).w,
+                    (12).w,
                     0,
                   ),
                   child: Row(
@@ -94,19 +92,19 @@ class _LessonScreenState extends ConsumerState<LessonScreen>
                             }
                           },
                           child: Container(
-                            width: S.scale(context, 38),
-                            height: S.scale(context, 38),
+                            width: (38).w,
+                            height: (38).w,
                             decoration: BoxDecoration(
                               color: t.bgSurface2,
                               shape: BoxShape.circle,
                               border: Border.all(
                                 color: t.textPrimary,
-                                width: S.scale(context, 2),
+                                width: (2).w,
                               ),
                               boxShadow: [
                                 BoxShadow(
                                   color: t.textPrimary,
-                                  offset: Offset(S.scale(context, 3), S.scale(context, 3)),
+                                  offset: Offset((3).w, (3).w),
                                   blurRadius: 0,
                                 ),
                               ],
@@ -114,7 +112,7 @@ class _LessonScreenState extends ConsumerState<LessonScreen>
                             child: Icon(
                               Icons.arrow_back_ios_rounded,
                               color: t.textPrimary,
-                              size: S.scale(context, 15),
+                              size: (15).w,
                             ),
                           ),
                         ),
@@ -123,14 +121,14 @@ class _LessonScreenState extends ConsumerState<LessonScreen>
                             data: (lesson) => Expanded(
                               child: Row(
                                 children: [
-                                  SizedBox(width: S.scale(context, 12)),
+                                  SizedBox(width: (12).w),
                                   Semantics(
                                     label: '${lesson.title}, ${lesson.type}',
                                     child: Text(
                                       lesson.title,
                                       style: GoogleFonts.nunito(
                                         color: t.textPrimary,
-                                        fontSize: S.font(context, 15),
+                                        fontSize: (15).sp,
                                         fontWeight: FontWeight.w800,
                                       ),
                                       overflow: TextOverflow.ellipsis,
@@ -138,25 +136,25 @@ class _LessonScreenState extends ConsumerState<LessonScreen>
                                   ),
                                   const Spacer(),
                                   VolumeButton(t: t),
-                                  SizedBox(width: S.scale(context, 8)),
+                                  SizedBox(width: (8).w),
                                   Container(
                                     padding: EdgeInsets.symmetric(
-                                      horizontal: S.scale(context, 10),
-                                      vertical: S.scale(context, 5),
+                                      horizontal: (10).w,
+                                      vertical: (5).w,
                                     ),
                                     decoration: BoxDecoration(
                                       color: t.primary.withValues(alpha: 0.12),
-                                      borderRadius: BorderRadius.circular(S.scale(context, 50)),
+                                      borderRadius: BorderRadius.circular((50).w),
                                       border: Border.all(
                                         color: t.textPrimary,
-                                        width: S.scale(context, 2),
+                                        width: (2).w,
                                       ),
                                     ),
                                     child: Text(
                                       lesson.type.toUpperCase(),
                                       style: GoogleFonts.nunito(
                                         color: t.primary,
-                                        fontSize: S.font(context, 10),
+                                        fontSize: (10).sp,
                                         fontWeight: FontWeight.w800,
                                       ),
                                     ),
@@ -205,15 +203,15 @@ class _LessonScreenState extends ConsumerState<LessonScreen>
                                       physics:
                                           const AlwaysScrollableScrollPhysics(),
                                       padding: EdgeInsets.fromLTRB(
-                                        S.scale(context, 20),
-                                        S.scale(context, 16),
-                                        S.scale(context, 20),
-                                        S.scale(context, 20),
+                                        (20).w,
+                                        (16).w,
+                                        (20).w,
+                                        (20).w,
                                       ),
                                       child: Center(
                                         child: ConstrainedBox(
                                           constraints: BoxConstraints(
-                                            maxWidth: S.isTablet(context)
+                                            maxWidth: MediaQuery.of(context).size.shortestSide >= 600
                                                 ? 600
                                                 : double.infinity,
                                             minHeight: constraints.maxHeight,
@@ -231,7 +229,7 @@ class _LessonScreenState extends ConsumerState<LessonScreen>
                                                 )
                                               else
                                                 _buildEmptyContent(t),
-                                              SizedBox(height: S.scale(context, 32)),
+                                              SizedBox(height: (32).w),
                                             ],
                                           ),
                                         ),
@@ -244,20 +242,20 @@ class _LessonScreenState extends ConsumerState<LessonScreen>
                           // ── Bottom button ─────────────────────────────────────────────
                           Container(
                             padding: EdgeInsets.fromLTRB(
-                              S.scale(context, 20),
-                              S.scale(context, 12),
-                              S.scale(context, 20),
-                              S.scale(context, 28),
+                              (20).w,
+                              (12).w,
+                              (20).w,
+                              (28).w,
                             ),
                             decoration: BoxDecoration(
                               color: t.bgSurface,
                               border: Border(
-                                top: BorderSide(color: t.textPrimary, width: S.scale(context, 2)),
+                                top: BorderSide(color: t.textPrimary, width: (2).w),
                               ),
                               boxShadow: [
                                 BoxShadow(
                                   color: t.textPrimary,
-                                  offset: Offset(0, S.scale(context, -3)),
+                                  offset: Offset(0, (-3).w),
                                   blurRadius: 0,
                                 ),
                               ],
@@ -285,25 +283,25 @@ class _LessonScreenState extends ConsumerState<LessonScreen>
                                   child: Container(
                                     width: double.infinity,
                                     padding: EdgeInsets.symmetric(
-                                      vertical: S.scale(context, 15),
+                                      vertical: (15).w,
                                     ),
                                     decoration: BoxDecoration(
                                       color: isCompleted
                                           ? t.success.withValues(alpha: 0.2)
                                           : t.primary,
-                                      borderRadius: BorderRadius.circular(S.scale(context, 10)),
+                                      borderRadius: BorderRadius.circular((10).w),
                                       border: Border.all(
                                         color: isCompleted
                                             ? t.success.withValues(alpha: 0.4)
                                             : t.textPrimary,
-                                        width: S.scale(context, 2),
+                                        width: (2).w,
                                       ),
                                       boxShadow: isCompleted
                                           ? []
                                           : [
                                               BoxShadow(
                                                 color: t.textPrimary,
-                                                offset: Offset(S.scale(context, 3), S.scale(context, 3)),
+                                                offset: Offset((3).w, (3).w),
                                                 blurRadius: 0,
                                               ),
                                             ],
@@ -314,10 +312,10 @@ class _LessonScreenState extends ConsumerState<LessonScreen>
                                       children: [
                                         if (_isProcessing)
                                           SizedBox(
-                                            width: S.scale(context, 18),
-                                            height: S.scale(context, 18),
+                                            width: (18).w,
+                                            height: (18).w,
                                             child: CircularProgressIndicator(
-                                              strokeWidth: S.scale(context, 2),
+                                              strokeWidth: (2).w,
                                               color: t.primaryContent,
                                             ),
                                           )
@@ -331,9 +329,9 @@ class _LessonScreenState extends ConsumerState<LessonScreen>
                                             color: isCompleted
                                                 ? t.success
                                                 : t.primaryContent,
-                                            size: S.scale(context, 18),
+                                            size: (18).w,
                                           ),
-                                          SizedBox(width: S.scale(context, 8)),
+                                          SizedBox(width: (8).w),
                                           Text(
                                             isCompleted
                                                 ? 'Selesai!'
@@ -342,7 +340,7 @@ class _LessonScreenState extends ConsumerState<LessonScreen>
                                                 : AppStrings.markComplete,
                                             style: GoogleFonts.nunito(
                                               fontWeight: FontWeight.w800,
-                                              fontSize: S.font(context, 15),
+                                              fontSize: (15).sp,
                                               color: isCompleted
                                                   ? t.success
                                                   : t.primaryContent,
@@ -376,8 +374,8 @@ class _LessonScreenState extends ConsumerState<LessonScreen>
 
     return Padding(
       padding: EdgeInsets.symmetric(
-        horizontal: S.scale(context, 20),
-        vertical: S.scale(context, 8),
+        horizontal: (20).w,
+        vertical: (8).w,
       ),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.end,
@@ -390,7 +388,7 @@ class _LessonScreenState extends ConsumerState<LessonScreen>
               'XP',
               t.warning,
             ),
-          if (hasXp && hasJewel) SizedBox(width: S.scale(context, 8)),
+          if (hasXp && hasJewel) SizedBox(width: (8).w),
           if (hasJewel)
             _badgeChip(
               t,
@@ -413,24 +411,24 @@ class _LessonScreenState extends ConsumerState<LessonScreen>
   ) {
     return Container(
       padding: EdgeInsets.symmetric(
-        horizontal: S.scale(context, 10),
-        vertical: S.scale(context, 5),
+        horizontal: (10).w,
+        vertical: (5).w,
       ),
       decoration: BoxDecoration(
         color: color.withValues(alpha: 0.12),
-        borderRadius: BorderRadius.circular(S.scale(context, 50)),
-        border: Border.all(color: color.withValues(alpha: 0.3), width: S.scale(context, 1.5)),
+        borderRadius: BorderRadius.circular((50).w),
+        border: Border.all(color: color.withValues(alpha: 0.3), width: (1.5).w),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Icon(icon, size: S.font(context, 14), color: color),
-          SizedBox(width: S.scale(context, 4)),
+          Icon(icon, size: (14).sp, color: color),
+          SizedBox(width: (4).w),
           Text(
             '$value $label',
             style: GoogleFonts.nunito(
               fontWeight: FontWeight.w800,
-              fontSize: S.font(context, 11),
+              fontSize: (11).sp,
               color: color,
             ),
           ),
@@ -442,21 +440,21 @@ class _LessonScreenState extends ConsumerState<LessonScreen>
   Widget _buildEmptyContent(BloomTheme t) {
     return Center(
       child: Padding(
-        padding: EdgeInsets.symmetric(vertical: S.scale(context, 48)),
+        padding: EdgeInsets.symmetric(vertical: (48).w),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
             Icon(
               Icons.menu_book_rounded,
-              size: S.scale(context, 48),
+              size: (48).w,
               color: t.mutedText.withValues(alpha: 0.2),
             ),
-            SizedBox(height: S.scale(context, 16)),
+            SizedBox(height: (16).w),
             Text(
               'Konten materi belum tersedia.',
               style: GoogleFonts.nunito(
                 color: t.mutedText,
-                fontSize: S.font(context, 14),
+                fontSize: (14).sp,
                 fontWeight: FontWeight.w500,
               ),
               textAlign: TextAlign.center,
@@ -534,7 +532,7 @@ class _LessonScreenState extends ConsumerState<LessonScreen>
             backgroundColor: t.error,
             behavior: SnackBarBehavior.floating,
             shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(S.scale(context, 12)),
+              borderRadius: BorderRadius.circular((12).w),
             ),
           ),
         );

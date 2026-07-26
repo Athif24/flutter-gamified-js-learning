@@ -6,10 +6,10 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../../../../shared/themes/theme_provider.dart';
 import '../../../../core/constants/app_strings.dart';
-import '../../../../core/utils/responsive_utils.dart';
 import 'iframe_widget.dart';
 import 'video_node_widget.dart';
 import 'youtube_player_widget.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class ProseMirrorRenderer extends StatelessWidget {
   final String content;
@@ -24,7 +24,7 @@ class ProseMirrorRenderer extends StatelessWidget {
     } catch (e) {
       if (!kReleaseMode) debugPrint('[ProseMirrorRenderer] jsonDecode failed: $e');
       return Text(content, style: GoogleFonts.nunito(
-          color: t.textPrimary, fontSize: S.font(context, 14), height: 1.7));
+          color: t.textPrimary, fontSize: (14).sp, height: 1.7));
     }
     final nodes = doc['content'] as List? ?? [];
     final children = <Widget>[];
@@ -51,9 +51,9 @@ class ProseMirrorRenderer extends StatelessWidget {
     switch (type) {
       case 'heading':
         final level = (attrs['level'] ?? 1) as int;
-        final size = switch (level) { 1 => S.font(context, 20), 2 => S.font(context, 17), _ => S.font(context, 15) };
+        final size = switch (level) { 1 => (20).sp, 2 => (17).sp, _ => (15).sp };
         return Padding(
-          padding: EdgeInsets.only(top: S.scale(context, 20), bottom: S.scale(context, 8)),
+          padding: EdgeInsets.only(top: (20).w, bottom: (8).w),
           child: Text(_extractText(content),
               style: GoogleFonts.nunito(
                   color: t.textPrimary, fontSize: size,
@@ -61,15 +61,15 @@ class ProseMirrorRenderer extends StatelessWidget {
         );
 
       case 'paragraph':
-        if (content.isEmpty) return SizedBox(height: S.scale(context, 8));
+        if (content.isEmpty) return SizedBox(height: (8).w);
         return Padding(
-          padding: EdgeInsets.only(bottom: S.scale(context, 10)),
+          padding: EdgeInsets.only(bottom: (10).w),
           child: _buildRichText(content, context),
         );
 
       case 'bulletList':
         return Padding(
-          padding: EdgeInsets.only(bottom: S.scale(context, 10)),
+          padding: EdgeInsets.only(bottom: (10).w),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: content.map<Widget>((item) {
@@ -81,11 +81,11 @@ class ProseMirrorRenderer extends StatelessWidget {
                 if (i == 0) {
                   itemChildren.add(
                     Padding(
-                      padding: EdgeInsets.only(bottom: S.scale(context, 4)),
+                      padding: EdgeInsets.only(bottom: (4).w),
                       child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
                         Container(
-                          margin: EdgeInsets.only(top: S.scale(context, 7), right: S.scale(context, 10)),
-                          width: S.scale(context, 6), height: S.scale(context, 6),
+                          margin: EdgeInsets.only(top: (7).w, right: (10).w),
+                          width: (6).w, height: (6).w,
                           decoration: BoxDecoration(
                               color: t.primary, shape: BoxShape.circle),
                         ),
@@ -100,7 +100,7 @@ class ProseMirrorRenderer extends StatelessWidget {
                 } else {
                   itemChildren.add(
                     Padding(
-                      padding: EdgeInsets.only(left: S.scale(context, 16), bottom: S.scale(context, 4)),
+                      padding: EdgeInsets.only(left: (16).w, bottom: (4).w),
                       child: _buildNode(child, context),
                     ),
                   );
@@ -113,7 +113,7 @@ class ProseMirrorRenderer extends StatelessWidget {
 
       case 'orderedList':
         return Padding(
-          padding: EdgeInsets.only(bottom: S.scale(context, 10)),
+          padding: EdgeInsets.only(bottom: (10).w),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: content.asMap().entries.map<Widget>((e) {
@@ -125,17 +125,17 @@ class ProseMirrorRenderer extends StatelessWidget {
                 if (i == 0) {
                   itemChildren.add(
                     Padding(
-                      padding: EdgeInsets.only(bottom: S.scale(context, 4)),
+                      padding: EdgeInsets.only(bottom: (4).w),
                       child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
                         Container(
-                          margin: EdgeInsets.only(top: S.scale(context, 2), right: S.scale(context, 10)),
-                          width: S.scale(context, 22), height: S.scale(context, 22),
+                          margin: EdgeInsets.only(top: (2).w, right: (10).w),
+                          width: (22).w, height: (22).w,
                           decoration: BoxDecoration(
                               color: t.primary.withValues(alpha: 0.15),
                               shape: BoxShape.circle),
                           child: Center(child: Text('${e.key + 1}',
                               style: GoogleFonts.nunito(
-                                  color: t.primary, fontSize: S.font(context, 11),
+                                  color: t.primary, fontSize: (11).sp,
                                   fontWeight: FontWeight.w800))),
                         ),
                         Expanded(
@@ -149,7 +149,7 @@ class ProseMirrorRenderer extends StatelessWidget {
                 } else {
                   itemChildren.add(
                     Padding(
-                      padding: EdgeInsets.only(left: S.scale(context, 26), bottom: S.scale(context, 4)),
+                      padding: EdgeInsets.only(left: (26).w, bottom: (4).w),
                       child: _buildNode(child, context),
                     ),
                   );
@@ -162,7 +162,7 @@ class ProseMirrorRenderer extends StatelessWidget {
 
       case 'taskList':
         return Padding(
-          padding: EdgeInsets.only(bottom: S.scale(context, 10)),
+          padding: EdgeInsets.only(bottom: (10).w),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: content.map<Widget>((item) {
@@ -176,16 +176,16 @@ class ProseMirrorRenderer extends StatelessWidget {
                 if (i == 0) {
                   itemChildren.add(
                     Padding(
-                      padding: EdgeInsets.only(bottom: S.scale(context, 4)),
+                      padding: EdgeInsets.only(bottom: (4).w),
                       child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
                         Padding(
-                          padding: EdgeInsets.only(top: S.scale(context, 2), right: S.scale(context, 10)),
+                          padding: EdgeInsets.only(top: (2).w, right: (10).w),
                           child: Icon(
                             checked
                                 ? Icons.check_box_rounded
                                 : Icons.check_box_outline_blank_rounded,
                             color: checked ? t.primary : t.mutedText,
-                            size: S.scale(context, 22),
+                            size: (22).w,
                           ),
                         ),
                         Expanded(
@@ -199,7 +199,7 @@ class ProseMirrorRenderer extends StatelessWidget {
                 } else {
                   itemChildren.add(
                     Padding(
-                      padding: EdgeInsets.only(left: S.scale(context, 32), bottom: S.scale(context, 4)),
+                      padding: EdgeInsets.only(left: (32).w, bottom: (4).w),
                       child: _buildNode(child, context),
                     ),
                   );
@@ -217,23 +217,23 @@ class ProseMirrorRenderer extends StatelessWidget {
 
       case 'horizontalRule':
         return Padding(
-          padding: EdgeInsets.symmetric(vertical: S.scale(context, 16)),
-          child: Divider(color: t.border, thickness: S.scale(context, 1)),
+          padding: EdgeInsets.symmetric(vertical: (16).w),
+          child: Divider(color: t.border, thickness: (1).w),
         );
 
       case 'blockquote':
         return Container(
-          margin: EdgeInsets.only(bottom: S.scale(context, 12)),
-          padding: EdgeInsets.fromLTRB(S.scale(context, 14), S.scale(context, 10), S.scale(context, 14), S.scale(context, 10)),
+          margin: EdgeInsets.only(bottom: (12).w),
+          padding: EdgeInsets.fromLTRB((14).w, (10).w, (14).w, (10).w),
           decoration: BoxDecoration(
             color: t.primary.withValues(alpha: 0.06),
-            borderRadius: BorderRadius.circular(S.scale(context, 8)),
-            border: Border(left: BorderSide(color: t.primary, width: S.scale(context, 3))),
+            borderRadius: BorderRadius.circular((8).w),
+            border: Border(left: BorderSide(color: t.primary, width: (3).w)),
           ),
           child: RichText(
             text: TextSpan(
               style: GoogleFonts.nunito(
-                  color: t.mutedText, fontSize: S.font(context, 14),
+                  color: t.mutedText, fontSize: (14).sp,
                   fontStyle: FontStyle.italic, height: 1.6),
               children: content.isNotEmpty
                   ? _buildSpans((content[0] as Map)['content'] as List? ?? [], context)
@@ -247,39 +247,39 @@ class ProseMirrorRenderer extends StatelessWidget {
         final alt = attrs['alt'] as String? ?? '';
         if (src.isEmpty) return const SizedBox.shrink();
         return Padding(
-          padding: EdgeInsets.symmetric(vertical: S.scale(context, 10)),
+          padding: EdgeInsets.symmetric(vertical: (10).w),
           child: Column(crossAxisAlignment: CrossAxisAlignment.start,
               children: [
             ClipRRect(
-              borderRadius: BorderRadius.circular(S.scale(context, 12)),
+              borderRadius: BorderRadius.circular((12).w),
               child: CachedNetworkImage(
                 imageUrl: src,
                 fit: BoxFit.contain,
                 width: double.infinity,
                 placeholder: (_, __) => Container(
-                    height: S.scale(context, 200),
+                    height: (200).w,
                     decoration: BoxDecoration(
                       color: t.bgSurface2,
-                      borderRadius: BorderRadius.circular(S.scale(context, 12)),
+                      borderRadius: BorderRadius.circular((12).w),
                     ),
                     child: Center(
                         child: CircularProgressIndicator(
                             color: t.primary))),
                 errorWidget: (_, __, ___) => Container(
-                  height: S.scale(context, 150),
+                  height: (150).w,
                   decoration: BoxDecoration(
                     color: t.bgSurface2,
-                    borderRadius: BorderRadius.circular(S.scale(context, 12)),
+                    borderRadius: BorderRadius.circular((12).w),
                   ),
                   child: Center(child: Column(
                     mainAxisSize: MainAxisSize.min,
                     children: [
                       Icon(Icons.broken_image_rounded,
-                          color: t.mutedText, size: S.scale(context, 32)),
-                      SizedBox(height: S.scale(context, 6)),
+                          color: t.mutedText, size: (32).w),
+                      SizedBox(height: (6).w),
                       Text(AppStrings.errLoadImage,
                           style: GoogleFonts.nunito(
-                              color: t.mutedText, fontSize: S.font(context, 12))),
+                              color: t.mutedText, fontSize: (12).sp)),
                     ],
                   )),
                 ),
@@ -287,9 +287,9 @@ class ProseMirrorRenderer extends StatelessWidget {
             ),
             if (alt.isNotEmpty)
               Padding(
-                padding: EdgeInsets.only(top: S.scale(context, 6)),
+                padding: EdgeInsets.only(top: (6).w),
                 child: Text(alt, style: GoogleFonts.nunito(
-                    color: t.mutedText, fontSize: S.font(context, 12),
+                    color: t.mutedText, fontSize: (12).sp,
                     fontStyle: FontStyle.italic)),
               ),
           ]),
@@ -300,14 +300,14 @@ class ProseMirrorRenderer extends StatelessWidget {
         if (src.isEmpty) return const SizedBox.shrink();
         final isYoutube = src.contains('youtube.com') || src.contains('youtu.be');
         return Padding(
-          padding: EdgeInsets.symmetric(vertical: S.scale(context, 10)),
+          padding: EdgeInsets.symmetric(vertical: (10).w),
           child: ClipRRect(
-            borderRadius: BorderRadius.circular(S.scale(context, 12)),
+            borderRadius: BorderRadius.circular((12).w),
             child: isYoutube
                 ? YoutubePlayerWidget(src: src, t: t,
                     title: attrs['title'] as String?)
                 : SizedBox(
-                    height: (attrs['height'] as num?)?.toDouble() ?? S.scale(context, 200),
+                    height: (attrs['height'] as num?)?.toDouble() ?? (200).w,
                     child: IframeWidget(src: src, t: t),
                   ),
           ),
@@ -318,9 +318,9 @@ class ProseMirrorRenderer extends StatelessWidget {
         if (src.isEmpty) return const SizedBox.shrink();
         final isYoutube = src.contains('youtube.com') || src.contains('youtu.be');
         return Padding(
-          padding: EdgeInsets.symmetric(vertical: S.scale(context, 10)),
+          padding: EdgeInsets.symmetric(vertical: (10).w),
           child: ClipRRect(
-            borderRadius: BorderRadius.circular(S.scale(context, 12)),
+            borderRadius: BorderRadius.circular((12).w),
             child: isYoutube
                 ? YoutubePlayerWidget(src: src, t: t,
                     title: attrs['title'] as String?)
@@ -333,12 +333,12 @@ class ProseMirrorRenderer extends StatelessWidget {
           final cells = (row as Map)['content'] as List? ?? [];
           return TableRow(
             decoration: BoxDecoration(
-              border: Border(bottom: BorderSide(color: t.border, width: S.scale(context, 1))),
+              border: Border(bottom: BorderSide(color: t.border, width: (1).w)),
             ),
             children: cells.map((cell) {
               final cellContent = (cell as Map)['content'] as List? ?? [];
               return Padding(
-                padding: EdgeInsets.all(S.scale(context, 10)),
+                padding: EdgeInsets.all((10).w),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: cellContent.map((child) {
@@ -361,15 +361,15 @@ class ProseMirrorRenderer extends StatelessWidget {
         return SingleChildScrollView(
           scrollDirection: Axis.horizontal,
           child: Container(
-            margin: EdgeInsets.symmetric(vertical: S.scale(context, 10)),
+            margin: EdgeInsets.symmetric(vertical: (10).w),
             decoration: BoxDecoration(
               border: Border.all(color: t.border),
-              borderRadius: BorderRadius.circular(S.scale(context, 8)),
+              borderRadius: BorderRadius.circular((8).w),
             ),
             child: Table(
               border: TableBorder(
-                horizontalInside: BorderSide(color: t.border, width: S.scale(context, 1)),
-                verticalInside: BorderSide(color: t.border, width: S.scale(context, 1)),
+                horizontalInside: BorderSide(color: t.border, width: (1).w),
+                verticalInside: BorderSide(color: t.border, width: (1).w),
               ),
               defaultColumnWidth: const IntrinsicColumnWidth(),
               children: rows,
@@ -386,12 +386,12 @@ class ProseMirrorRenderer extends StatelessWidget {
           _         => t.primary,
         };
         return Container(
-          margin: EdgeInsets.only(bottom: S.scale(context, 12)),
-          padding: EdgeInsets.all(S.scale(context, 14)),
+          margin: EdgeInsets.only(bottom: (12).w),
+          padding: EdgeInsets.all((14).w),
           decoration: BoxDecoration(
             color: calloutColor.withValues(alpha: 0.1),
-            borderRadius: BorderRadius.circular(S.scale(context, 10)),
-            border: Border(left: BorderSide(color: calloutColor, width: S.scale(context, 4))),
+            borderRadius: BorderRadius.circular((10).w),
+            border: Border(left: BorderSide(color: calloutColor, width: (4).w)),
           ),
           child: Row(crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -402,9 +402,9 @@ class ProseMirrorRenderer extends StatelessWidget {
                 'success' => Icons.check_circle_rounded,
                 _         => Icons.info_rounded,
               },
-              color: calloutColor, size: S.scale(context, 20),
+              color: calloutColor, size: (20).w,
             ),
-            SizedBox(width: S.scale(context, 10)),
+            SizedBox(width: (10).w),
             Expanded(child: _buildRichText(content, context)),
           ]),
         );
@@ -446,20 +446,20 @@ class ProseMirrorRenderer extends StatelessWidget {
           baseline: TextBaseline.alphabetic,
           alignment: PlaceholderAlignment.baseline,
           child: Container(
-            padding: EdgeInsets.symmetric(horizontal: S.scale(context, 6), vertical: S.scale(context, 1)),
+            padding: EdgeInsets.symmetric(horizontal: (6).w, vertical: (1).w),
             decoration: BoxDecoration(
               color: t.primary.withValues(alpha: 0.12),
-              borderRadius: BorderRadius.circular(S.scale(context, 4)),
+              borderRadius: BorderRadius.circular((4).w),
               border: Border.all(color: t.primary.withValues(alpha: 0.2)),
             ),
             child: Text(text, style: GoogleFonts.firaCode(
-                color: t.textPrimary, fontSize: S.font(context, 12))),
+                color: t.textPrimary, fontSize: (12).sp)),
           ),
         ));
       } else {
         final style = GoogleFonts.nunito(
           color: linkHref != null ? Colors.blue : t.textPrimary,
-          fontSize: S.font(context, 14),
+          fontSize: (14).sp,
           height: 1.7,
           fontWeight: bold ? FontWeight.w700 : FontWeight.w400,
           fontStyle: italic ? FontStyle.italic : FontStyle.normal,
@@ -581,33 +581,33 @@ class CodeBlock extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Container(
     width: double.infinity,
-    margin: EdgeInsets.symmetric(vertical: S.scale(context, 10)),
+    margin: EdgeInsets.symmetric(vertical: (10).w),
     decoration: BoxDecoration(
       color: const Color(0xFF1A1D23),
-      borderRadius: BorderRadius.circular(S.scale(context, 14)),
+      borderRadius: BorderRadius.circular((14).w),
       border: Border.all(color: t.primary.withValues(alpha: 0.2)),
     ),
     child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
       Padding(
-        padding: EdgeInsets.fromLTRB(S.scale(context, 14), S.scale(context, 10), S.scale(context, 14), S.scale(context, 6)),
+        padding: EdgeInsets.fromLTRB((14).w, (10).w, (14).w, (6).w),
         child: Row(children: [
-          _Dot(t.error), SizedBox(width: S.scale(context, 5)),
-          _Dot(t.primary), SizedBox(width: S.scale(context, 5)),
+          _Dot(t.error), SizedBox(width: (5).w),
+          _Dot(t.primary), SizedBox(width: (5).w),
           _Dot(t.success),
           const Spacer(),
           Text(language.toUpperCase(), style: GoogleFonts.firaCode(
-              color: Colors.white30, fontSize: S.font(context, 10))),
+              color: Colors.white30, fontSize: (10).sp)),
         ]),
       ),
-      Divider(color: Colors.white12, height: S.scale(context, 1)),
+      Divider(color: Colors.white12, height: (1).w),
       Padding(
-        padding: EdgeInsets.all(S.scale(context, 14)),
+        padding: EdgeInsets.all((14).w),
         child: SingleChildScrollView(
           scrollDirection: Axis.horizontal,
           child: SelectableText.rich(
             TextSpan(
-              style: GoogleFonts.firaCode(fontSize: S.font(context, 13), height: 1.6),
-              children: ProseMirrorRenderer._highlightSyntax(code, fontSize: S.font(context, 13)),
+              style: GoogleFonts.firaCode(fontSize: (13).sp, height: 1.6),
+              children: ProseMirrorRenderer._highlightSyntax(code, fontSize: (13).sp),
             ),
           ),
         ),
@@ -623,6 +623,6 @@ class _Dot extends StatelessWidget {
   const _Dot(this.color);
   @override
   Widget build(BuildContext context) => Container(
-      width: S.scale(context, 10), height: S.scale(context, 10),
+      width: (10).w, height: (10).w,
       decoration: BoxDecoration(color: color, shape: BoxShape.circle));
 }

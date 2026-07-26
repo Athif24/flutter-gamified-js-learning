@@ -2,8 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../../../../../../shared/themes/theme_provider.dart';
 import '../../../../../../shared/widgets/game_3d_button.dart';
-import '../../../../../../core/utils/responsive_utils.dart';
 import 'action_btn_data.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class BuildSingleButton extends StatelessWidget {
   final BloomTheme t;
@@ -24,8 +24,8 @@ class BuildSingleButton extends StatelessWidget {
         color: btn.color,
         shadowColor: btn.shadowColor,
         textColor: btn.textColor,
-        horizontalPadding: S.scale(context, 16),
-        verticalPadding: S.scale(context, 15),
+        horizontalPadding: (16).w,
+        verticalPadding: (15).w,
         isLoading: btn.isLoading,
         onTap: btn.onTap,
         child: noLives
@@ -34,16 +34,16 @@ class BuildSingleButton extends StatelessWidget {
                 children: [
                   Icon(
                     Icons.lock_rounded,
-                    size: S.scale(context, 14),
+                    size: (14).w,
                     color: t.mutedText,
                   ),
-                  SizedBox(width: S.scale(context, 6)),
+                  SizedBox(width: (6).w),
                   Text(
                     'Nyawa Habis',
                     style: GoogleFonts.nunito(
                       color: t.mutedText,
                       fontWeight: FontWeight.w800,
-                      fontSize: S.font(context, 14),
+                      fontSize: (14).sp,
                     ),
                   ),
                 ],
