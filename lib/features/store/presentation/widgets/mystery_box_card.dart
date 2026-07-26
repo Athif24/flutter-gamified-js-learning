@@ -6,9 +6,8 @@ import '../../../../shared/themes/theme_provider.dart';
 import '../../../../shared/widgets/game_3d_button.dart';
 import '../../../../core/utils/accessibility.dart';
 import '../../../../core/utils/color_parser.dart';
-import '../../../../core/utils/number_formatter.dart';
-import '../../../../core/utils/responsive_utils.dart';
-import '../../data/models/reward_pool_model.dart';
+import '../../../../core/utils/number_formatter.dart';import '../../data/models/reward_pool_model.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class MysteryBoxCard extends StatelessWidget {
   final RewardPool pool;
@@ -51,12 +50,12 @@ class MysteryBoxCard extends StatelessWidget {
 
     return Container(
       decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(S.scale(context, 18)),
-        border: Border.all(color: t.textPrimary, width: S.scale(context, 2)),
+        borderRadius: BorderRadius.circular((18).w),
+        border: Border.all(color: t.textPrimary, width: (2).w),
         boxShadow: [
           BoxShadow(
             color: t.textPrimary,
-            offset: Offset(S.scale(context, 3), S.scale(context, 3)),
+            offset: Offset((3).w, (3).w),
             blurRadius: 0,
           ),
         ],
@@ -82,7 +81,7 @@ class MysteryBoxCard extends StatelessWidget {
               ),
       ),
       child: ClipRRect(
-        borderRadius: BorderRadius.circular(S.scale(context, 16)),
+        borderRadius: BorderRadius.circular((16).w),
         child: Stack(
           children: [
             // Shimmer overlay
@@ -115,10 +114,10 @@ class MysteryBoxCard extends StatelessWidget {
             // Content
             Padding(
               padding: EdgeInsets.fromLTRB(
-                S.scale(context, 16),
-                S.scale(context, 16),
-                S.scale(context, 16),
-                S.scale(context, 16),
+                (16).w,
+                (16).w,
+                (16).w,
+                (16).w,
               ),
               child: Column(
                 mainAxisSize: MainAxisSize.max,
@@ -135,30 +134,30 @@ class MysteryBoxCard extends StatelessWidget {
                         children: [
                           // Icon
                           Container(
-                                width: S.scale(context, 40),
-                                height: S.scale(context, 40),
+                                width: (40).w,
+                                height: (40).w,
                                 decoration: BoxDecoration(
                                   color: t.bgSurface.withValues(alpha: 0.8),
                                   borderRadius: BorderRadius.circular(
-                                    S.scale(context, 10),
+                                    (10).w,
                                   ),
                                   border: Border.all(
                                     color: t.textPrimary,
-                                    width: S.scale(context, 1.5),
+                                    width: (1.5).w,
                                   ),
                                 ),
                                 child: Center(
                                   child: _icon.startsWith('http')
                                       ? CachedNetworkImage(
                                           imageUrl: _icon,
-                                          width: S.scale(context, 24),
-                                          height: S.scale(context, 24),
+                                          width: (24).w,
+                                          height: (24).w,
                                           fit: BoxFit.contain,
                                           placeholder: (_, __) =>
                                               ExcludeSemantics(
                                                 child: Icon(
                                                   Icons.card_giftcard,
-                                                  size: S.scale(context, 24),
+                                                  size: (24).w,
                                                   color: t.mutedText,
                                                 ),
                                               ),
@@ -166,19 +165,19 @@ class MysteryBoxCard extends StatelessWidget {
                                               ExcludeSemantics(
                                                 child: Icon(
                                                   Icons.card_giftcard,
-                                                  size: S.scale(context, 24),
+                                                  size: (24).w,
                                                   color: t.mutedText,
                                                 ),
                                               ),
                                         )
                                       : SizedBox(
-                                          width: S.scale(context, 24),
-                                          height: S.scale(context, 24),
+                                          width: (24).w,
+                                          height: (24).w,
                                           child: Center(
                                             child: Text(
                                               _icon,
                                               style: TextStyle(
-                                                fontSize: S.scale(context, 20),
+                                                fontSize: (20).sp,
                                               ),
                                             ),
                                           ),
@@ -210,13 +209,13 @@ class MysteryBoxCard extends StatelessWidget {
                               pool.badgeLabel!.isNotEmpty)
                             Container(
                               padding: EdgeInsets.symmetric(
-                                horizontal: S.scale(context, 7),
-                                vertical: S.scale(context, 2),
+                                horizontal: (7).w,
+                                vertical: (2).w,
                               ),
                               decoration: BoxDecoration(
                                 color: t.bgSurface.withValues(alpha: 0.3),
                                 borderRadius: BorderRadius.circular(
-                                  S.scale(context, 5),
+                                  (5).w,
                                 ),
                                 border: Border.all(
                                   color: t.textPrimary.withValues(alpha: 0.35),
@@ -228,7 +227,7 @@ class MysteryBoxCard extends StatelessWidget {
                                   pool.badgeLabel!,
                                   style: GoogleFonts.nunito(
                                     color: t.textPrimary,
-                                    fontSize: S.scale(context, 10),
+                                    fontSize: (10).sp,
                                     fontWeight: FontWeight.w800,
                                   ),
                                 ),
@@ -236,7 +235,7 @@ class MysteryBoxCard extends StatelessWidget {
                             ),
                         ],
                       ),
-                      SizedBox(height: S.scale(context, 8)),
+                      SizedBox(height: (8).w),
                       // Name + description
                       FittedBox(
                         fit: BoxFit.scaleDown,
@@ -245,20 +244,20 @@ class MysteryBoxCard extends StatelessWidget {
                           style: GoogleFonts.nunito(
                             color: t.textPrimary,
                             fontWeight: FontWeight.w800,
-                            fontSize: S.scale(context, 14),
+                            fontSize: (14).sp,
                           ),
                           maxLines: 2,
                           overflow: TextOverflow.ellipsis,
                         ),
                       ),
-                      SizedBox(height: S.scale(context, 3)),
+                      SizedBox(height: (3).w),
                       FittedBox(
                         fit: BoxFit.scaleDown,
                         child: Text(
                           'Buka untuk mendapatkan hadiah acak!',
                           style: GoogleFonts.nunito(
                             color: t.mutedText,
-                            fontSize: S.scale(context, 11),
+                            fontSize: (11).sp,
                           ),
                           maxLines: 2,
                           overflow: TextOverflow.ellipsis,
@@ -278,29 +277,29 @@ class MysteryBoxCard extends StatelessWidget {
                             'Kemungkinan Hadiah',
                             style: GoogleFonts.nunito(
                               color: t.mutedText,
-                              fontSize: S.scale(context, 9),
+                              fontSize: (9).sp,
                               fontWeight: FontWeight.w800,
-                              letterSpacing: S.scale(context, 1),
+                              letterSpacing: (1).w,
                             ),
                           ),
                         ),
-                        SizedBox(height: S.scale(context, 4)),
+                        SizedBox(height: (4).w),
                         Wrap(
-                          spacing: S.scale(context, 4),
-                          runSpacing: S.scale(context, 4),
+                          spacing: (4).w,
+                          runSpacing: (4).w,
                           children: pool.rewards.map((reward) {
                             final color = _parseColor(reward.color);
                             return Container(
                               padding: EdgeInsets.symmetric(
-                                horizontal: S.scale(context, 6),
-                                vertical: S.scale(context, 2),
+                                horizontal: (6).w,
+                                vertical: (2).w,
                               ),
                               decoration: BoxDecoration(
                                 color: color != null
                                     ? color.withValues(alpha: 0.15)
                                     : t.bgSurface2,
                                 borderRadius: BorderRadius.circular(
-                                  S.scale(context, 4),
+                                  (4).w,
                                 ),
                                 border: Border.all(
                                   color: color != null
@@ -314,7 +313,7 @@ class MysteryBoxCard extends StatelessWidget {
                                   '${reward.displayLabel} ${reward.percentage}%',
                                   style: GoogleFonts.nunito(
                                     color: color ?? t.textPrimary,
-                                    fontSize: S.scale(context, 9),
+                                    fontSize: (9).sp,
                                     fontWeight: FontWeight.w700,
                                   ),
                                 ),
@@ -331,10 +330,10 @@ class MysteryBoxCard extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Divider(
-                        height: S.scale(context, 1),
+                        height: (1).w,
                         color: t.textPrimary.withValues(alpha: 0.1),
                       ),
-                      SizedBox(height: S.scale(context, 6)),
+                      SizedBox(height: (6).w),
                       // Footer: Price + Buy button
                       Row(
                         children: [
@@ -344,11 +343,11 @@ class MysteryBoxCard extends StatelessWidget {
                               ExcludeSemantics(
                                 child: Icon(
                                   Icons.diamond,
-                                  size: S.scale(context, 16),
+                                  size: (16).w,
                                   color: t.info,
                                 ),
                               ),
-                              SizedBox(width: S.scale(context, 4)),
+                              SizedBox(width: (4).w),
                               FittedBox(
                                 fit: BoxFit.scaleDown,
                                 child: Text(
@@ -356,7 +355,7 @@ class MysteryBoxCard extends StatelessWidget {
                                   style: GoogleFonts.nunito(
                                     color: t.textPrimary,
                                     fontWeight: FontWeight.w800,
-                                    fontSize: S.scale(context, 14),
+                                    fontSize: (14).sp,
                                   ),
                                 ),
                               ),
@@ -412,8 +411,8 @@ class _BuyButton extends StatelessWidget {
         color: t.primary,
         shadowColor: t.textPrimary,
         textColor: t.primaryContent,
-        horizontalPadding: S.scale(context, 14),
-        verticalPadding: S.scale(context, 6),
+        horizontalPadding: (14).w,
+        verticalPadding: (6).w,
         isLoading: isLoading,
         onTap: canAfford && !isPending ? onTap : null,
         child: isLoading
@@ -423,16 +422,16 @@ class _BuyButton extends StatelessWidget {
                 children: [
                   Icon(
                     Icons.card_giftcard,
-                    size: S.scale(context, 14),
+                    size: (14).w,
                     color: canAfford ? t.primaryContent : t.mutedText,
                   ),
-                  SizedBox(width: S.scale(context, 4)),
+                  SizedBox(width: (4).w),
                   Text(
                     'Beli',
                     style: GoogleFonts.nunito(
                       color: t.primaryContent,
                       fontWeight: FontWeight.w800,
-                      fontSize: S.scale(context, 12),
+                      fontSize: (12).sp,
                     ),
                   ),
                 ],

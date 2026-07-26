@@ -5,9 +5,8 @@ import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_bounceable/flutter_bounceable.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../../../../shared/themes/theme_provider.dart';
-import '../../../../core/utils/accessibility.dart';
-import '../../../../core/utils/responsive_utils.dart';
-import '../../data/models/reward_pool_model.dart';
+import '../../../../core/utils/accessibility.dart';import '../../data/models/reward_pool_model.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 enum _RevealPhase { box, reveal }
 
@@ -144,7 +143,7 @@ class _MysteryBoxRevealOverlayState extends State<MysteryBoxRevealOverlay>
             // Main content
             Center(
               child: SingleChildScrollView(
-                padding: EdgeInsets.symmetric(horizontal: S.scale(context, 24)),
+                padding: EdgeInsets.symmetric(horizontal: (24).w),
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   children: [
@@ -155,26 +154,26 @@ class _MysteryBoxRevealOverlayState extends State<MysteryBoxRevealOverlay>
                           _boxIcon.startsWith('http')
                               ? CachedNetworkImage(
                                   imageUrl: _boxIcon,
-                                  width: S.scale(context, 128),
-                                  height: S.scale(context, 128),
+                                  width: (128).w,
+                                  height: (128).w,
                                   fit: BoxFit.contain,
                                   placeholder: (_, __) => Text(
                                     _boxIcon,
                                     style: TextStyle(
-                                      fontSize: S.scale(context, 128),
+                                      fontSize: (128).sp,
                                     ),
                                   ),
                                   errorWidget: (_, __, ___) => Text(
                                     _boxIcon,
                                     style: TextStyle(
-                                      fontSize: S.scale(context, 128),
+                                      fontSize: (128).sp,
                                     ),
                                   ),
                                 )
                               : Text(
                                       _boxIcon,
                                       style: TextStyle(
-                                        fontSize: S.scale(context, 128),
+                                        fontSize: (128).sp,
                                       ),
                                     )
                                     .animate(
@@ -190,14 +189,14 @@ class _MysteryBoxRevealOverlayState extends State<MysteryBoxRevealOverlay>
                                       rotation: 0.15,
                                       curve: Curves.easeInOut,
                                     ),
-                          SizedBox(height: S.scale(context, 16)),
+                          SizedBox(height: (16).w),
                           Text(
                             widget.poolName,
                             style: GoogleFonts.nunito(
                               color: widget.t.textPrimary.withValues(
                                 alpha: 0.8,
                               ),
-                              fontSize: S.scale(context, 18),
+                              fontSize: (18).sp,
                               fontWeight: FontWeight.w800,
                             ),
                           ).animate().fadeIn(delay: 300.ms),
@@ -295,22 +294,22 @@ class _RewardRevealState extends State<_RewardReveal> {
   bool get _isGoodReward => widget.result.isGoodReward;
 
   Widget _buildRewardIcon() {
-    final size = S.scale(context, _isGoodReward ? 96 : 78);
+    final size = (_isGoodReward ? 96 : 78).w;
     final icon = widget.result.rewardType == 'item' && widget.result.itemIcon != null
         ? CachedNetworkImage(
             imageUrl: widget.result.itemIcon!,
-            width: S.scale(context, _isGoodReward ? 60 : 50),
-            height: S.scale(context, _isGoodReward ? 60 : 50),
+            width: (_isGoodReward ? 60 : 50).w,
+            height: (_isGoodReward ? 60 : 50).w,
             fit: BoxFit.contain,
             placeholder: (_, __) => ExcludeSemantics(
-              child: Icon(widget.rewardIcon, size: S.scale(context, _isGoodReward ? 46 : 38), color: widget.rewardColor),
+              child: Icon(widget.rewardIcon, size: (_isGoodReward ? 46 : 38).w, color: widget.rewardColor),
             ),
             errorWidget: (_, __, ___) => ExcludeSemantics(
-              child: Icon(widget.rewardIcon, size: S.scale(context, _isGoodReward ? 46 : 38), color: widget.rewardColor),
+              child: Icon(widget.rewardIcon, size: (_isGoodReward ? 46 : 38).w, color: widget.rewardColor),
             ),
           )
         : ExcludeSemantics(
-            child: Icon(widget.rewardIcon, size: S.scale(context, _isGoodReward ? 46 : 38), color: widget.rewardColor),
+            child: Icon(widget.rewardIcon, size: (_isGoodReward ? 46 : 38).w, color: widget.rewardColor),
           );
 
     final container = Container(
@@ -321,25 +320,25 @@ class _RewardRevealState extends State<_RewardReveal> {
         shape: BoxShape.circle,
         border: Border.all(
           color: _isGoodReward ? widget.t.textPrimary : widget.rewardColor,
-          width: S.scale(context, _isGoodReward ? 3 : 2),
+          width: (_isGoodReward ? 3 : 2).w,
         ),
         boxShadow: _isGoodReward
             ? [
                 BoxShadow(
                   color: widget.t.textPrimary,
-                  offset: Offset(S.scale(context, 5), S.scale(context, 5)),
+                  offset: Offset((5).w, (5).w),
                   blurRadius: 0,
                 ),
                 BoxShadow(
                   color: widget.rewardColor.withValues(alpha: 0.35),
-                  blurRadius: S.scale(context, 28),
-                  spreadRadius: S.scale(context, 6),
+                  blurRadius: (28).w,
+                  spreadRadius: (6).w,
                 ),
               ]
             : [
                 BoxShadow(
                   color: widget.rewardColor.withValues(alpha: 0.25),
-                  blurRadius: S.scale(context, 16),
+                  blurRadius: (16).w,
                 ),
               ],
       ),
@@ -369,41 +368,41 @@ class _RewardRevealState extends State<_RewardReveal> {
       mainAxisSize: MainAxisSize.min,
       children: [
         // Emoji
-        Text('🎉', style: TextStyle(fontSize: S.scale(context, 48)))
+        Text('🎉', style: TextStyle(fontSize: (48).sp))
             .animate()
             .scale(delay: 200.ms, duration: 600.ms, curve: Curves.elasticOut),
-        SizedBox(height: S.scale(context, 24)),
+        SizedBox(height: (24).w),
 
         // Reward icon circle
         _buildRewardIcon(),
 
-        SizedBox(height: S.scale(context, 16)),
+        SizedBox(height: (16).w),
 
         // "Kamu mendapatkan"
         Text(
           'Kamu mendapatkan',
           style: GoogleFonts.nunito(
             color: widget.t.mutedText,
-            fontSize: S.scale(context, 12),
+            fontSize: (12).sp,
             fontWeight: FontWeight.w700,
-            letterSpacing: S.scale(context, 1),
+            letterSpacing: (1).w,
           ),
         ).animate().fadeIn(delay: 500.ms).slideY(begin: 0.2),
 
-        SizedBox(height: S.scale(context, 4)),
+        SizedBox(height: (4).w),
 
         // Reward display label
         Text(
           widget.result.displayLabel,
           style: GoogleFonts.nunito(
             color: widget.rewardColor,
-            fontSize: S.scale(context, 28),
+            fontSize: (28).sp,
             fontWeight: FontWeight.w900,
           ),
           textAlign: TextAlign.center,
         ).animate().fadeIn(delay: 600.ms).slideY(begin: 0.2),
 
-        SizedBox(height: S.scale(context, 8)),
+        SizedBox(height: (8).w),
 
         // Animated counter
         if (_isGoodReward && _counterDone)
@@ -411,7 +410,7 @@ class _RewardRevealState extends State<_RewardReveal> {
             '+$_displayAmount ${widget.result.rewardLabel}',
             style: GoogleFonts.nunito(
               color: widget.rewardColor,
-              fontSize: S.scale(context, 22),
+              fontSize: (22).sp,
               fontWeight: FontWeight.w800,
             ),
           ).animate().scale(
@@ -424,12 +423,12 @@ class _RewardRevealState extends State<_RewardReveal> {
             '+$_displayAmount ${widget.result.rewardLabel}',
             style: GoogleFonts.nunito(
               color: widget.t.textSecondary,
-              fontSize: S.scale(context, 18),
+              fontSize: (18).sp,
               fontWeight: FontWeight.w800,
             ),
           ).animate().fadeIn(delay: 800.ms),
 
-        SizedBox(height: S.scale(context, 32)),
+        SizedBox(height: (32).w),
 
         // Buttons
         if (widget.canOpenAgain) ...[
@@ -440,20 +439,20 @@ class _RewardRevealState extends State<_RewardReveal> {
             },
             child: Container(
               width: double.infinity,
-              padding: EdgeInsets.symmetric(vertical: S.scale(context, 16)),
+              padding: EdgeInsets.symmetric(vertical: (16).w),
               decoration: BoxDecoration(
                 color: widget.t.primary,
-                borderRadius: BorderRadius.circular(S.scale(context, 10)),
+                borderRadius: BorderRadius.circular((10).w),
                 border: Border.all(
                   color: widget.t.primary.withValues(alpha: 0.5),
-                  width: S.scale(context, 2),
+                  width: (2).w,
                 ),
                 boxShadow: [
                   BoxShadow(
                     color: widget.t.textPrimary.withValues(alpha: 0.3),
                     offset: Offset(
-                      S.scale(context, 2),
-                      S.scale(context, 2),
+                      (2).w,
+                      (2).w,
                     ),
                     blurRadius: 0,
                   ),
@@ -464,13 +463,13 @@ class _RewardRevealState extends State<_RewardReveal> {
                 textAlign: TextAlign.center,
                 style: GoogleFonts.nunito(
                   color: widget.t.primaryContent,
-                  fontSize: S.scale(context, 16),
+                  fontSize: (16).sp,
                   fontWeight: FontWeight.w900,
                 ),
               ),
             ),
           ).animate().fadeIn(delay: 1000.ms).slideY(begin: 0.3),
-          SizedBox(height: S.scale(context, 12)),
+          SizedBox(height: (12).w),
         ],
 
         // Button TUTUP
@@ -480,20 +479,20 @@ class _RewardRevealState extends State<_RewardReveal> {
               },
               child: Container(
                 width: double.infinity,
-                padding: EdgeInsets.symmetric(vertical: S.scale(context, 16)),
+                padding: EdgeInsets.symmetric(vertical: (16).w),
                 decoration: BoxDecoration(
                   color: widget.t.bgSurface2,
-                  borderRadius: BorderRadius.circular(S.scale(context, 10)),
+                  borderRadius: BorderRadius.circular((10).w),
                 border: Border.all(
                   color: widget.t.primary.withValues(alpha: 0.5),
-                  width: S.scale(context, 2),
+                  width: (2).w,
                 ),
                 boxShadow: [
                   BoxShadow(
                     color: widget.t.textPrimary.withValues(alpha: 0.3),
                     offset: Offset(
-                      S.scale(context, 2),
-                      S.scale(context, 2),
+                      (2).w,
+                      (2).w,
                     ),
                     blurRadius: 0,
                   ),
@@ -504,7 +503,7 @@ class _RewardRevealState extends State<_RewardReveal> {
                   textAlign: TextAlign.center,
                   style: GoogleFonts.nunito(
                     color: widget.t.primaryContent,
-                    fontSize: S.scale(context, 14),
+                    fontSize: (14).sp,
                     fontWeight: FontWeight.w800,
                   ),
                 ),
@@ -514,7 +513,7 @@ class _RewardRevealState extends State<_RewardReveal> {
             .fadeIn(delay: widget.canOpenAgain ? 1100.ms : 1000.ms)
             .slideY(begin: 0.3),
 
-        SizedBox(height: S.scale(context, 24)),
+        SizedBox(height: (24).w),
       ],
     );
   }
@@ -540,8 +539,8 @@ class _ConfettiParticle extends StatelessWidget {
     final random = Random(index * 7);
     final startX = random.nextDouble() * MediaQuery.of(context).size.width;
     final size = isGoodReward
-        ? S.scale(context, 9 + (index % 3) * 3.0)
-        : S.scale(context, 6.0);
+        ? (9 + (index % 3) * 3.0).w
+        : (6.0).w;
     final isCircle = isGoodReward ? index.isEven : random.nextBool();
 
     return AnimatedBuilder(
@@ -568,7 +567,7 @@ class _ConfettiParticle extends StatelessWidget {
                 decoration: BoxDecoration(
                   color: color,
                   shape: isCircle ? BoxShape.circle : BoxShape.rectangle,
-                  borderRadius: isCircle ? null : BorderRadius.circular(S.scale(context, 2)),
+                  borderRadius: isCircle ? null : BorderRadius.circular((2).w),
                   border: isGoodReward
                       ? Border.all(color: color.withValues(alpha: 0.6), width: 1)
                       : null,

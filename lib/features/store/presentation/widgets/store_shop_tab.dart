@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:google_fonts/google_fonts.dart';
-import '../../../../core/utils/responsive_utils.dart';
 import '../../../../shared/themes/theme_provider.dart';
 import '../../../../shared/widgets/error_body.dart';
 import '../../../../core/utils/error_helper.dart';
@@ -16,6 +15,7 @@ import '../widgets/store_skeleton.dart';
 import '../widgets/store_empty_state.dart';
 import '../widgets/store_compact_card.dart';
 import '../widgets/store_dialogs.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class StoreShopTab extends ConsumerStatefulWidget {
   const StoreShopTab({super.key});
@@ -106,36 +106,36 @@ class _StoreShopTabState extends ConsumerState<StoreShopTab> {
                 ExcludeSemantics(
                   child: Icon(
                     Icons.card_giftcard_rounded,
-                    size: S.scale(context, 20),
+                    size: (20).w,
                     color: t.accent,
                   ),
                 ),
-                SizedBox(width: S.scale(context, 8)),
+                SizedBox(width: (8).w),
                 Text(
                   'Special Items',
                   style: GoogleFonts.nunito(
                     color: t.textPrimary,
                     fontWeight: FontWeight.w900,
-                    fontSize: S.scale(context, 16),
+                    fontSize: (16).sp,
                   ),
                 ).animate().fadeIn(),
               ],
             ),
-            SizedBox(height: S.scale(context, 12)),
+            SizedBox(height: (12).w),
             LayoutBuilder(
               builder: (_, constraints) {
-                final cardWidth = constraints.maxWidth > 600 ? S.scale(context, 280) : S.scale(context, 240);
+                final cardWidth = constraints.maxWidth > 600 ? (280).w : (240).w;
                 return SizedBox(
-                  height: S.scale(context, 300),
+                  height: (300).w,
                   child: ListView.separated(
                     scrollDirection: Axis.horizontal,
                     clipBehavior: Clip.none,
                     itemCount: pools.length,
                     separatorBuilder: (_, __) =>
-                        SizedBox(width: S.scale(context, 14)),
+                        SizedBox(width: (14).w),
                     itemBuilder: (_, i) => SizedBox(
                       width: cardWidth,
-                      height: S.scale(context, 300),
+                      height: (300).w,
                       child: MysteryBoxCard(
                         pool: pools[i],
                         balance: balance,
@@ -148,7 +148,7 @@ class _StoreShopTabState extends ConsumerState<StoreShopTab> {
                 );
               },
             ),
-            SizedBox(height: S.scale(context, 24)),
+            SizedBox(height: (24).w),
           ]);
         }
 
@@ -159,11 +159,11 @@ class _StoreShopTabState extends ConsumerState<StoreShopTab> {
                 ExcludeSemantics(
                   child: Icon(
                     Icons.shopping_cart_rounded,
-                    size: S.scale(context, 16),
+                    size: (16).w,
                     color: t.accent,
                   ),
                 ),
-                SizedBox(width: S.scale(context, 8)),
+                SizedBox(width: (8).w),
                 FittedBox(
                   fit: BoxFit.scaleDown,
                   child: Text(
@@ -171,13 +171,13 @@ class _StoreShopTabState extends ConsumerState<StoreShopTab> {
                     style: GoogleFonts.nunito(
                       color: t.textPrimary,
                       fontWeight: FontWeight.w900,
-                      fontSize: S.scale(context, 16),
+                      fontSize: (16).sp,
                     ),
                   ),
                 ),
               ],
             ).animate().fadeIn(),
-            SizedBox(height: S.scale(context, 12)),
+            SizedBox(height: (12).w),
             LayoutBuilder(
               builder: (_, constraints) {
                 final crossAxisCount = constraints.maxWidth > 600
@@ -188,8 +188,8 @@ class _StoreShopTabState extends ConsumerState<StoreShopTab> {
                   physics: const NeverScrollableScrollPhysics(),
                   gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                     crossAxisCount: crossAxisCount,
-                    mainAxisSpacing: S.scale(context, 14),
-                    crossAxisSpacing: S.scale(context, 14),
+                    mainAxisSpacing: (14).w,
+                    crossAxisSpacing: (14).w,
                     childAspectRatio: _cardAspectRatio,
                   ),
                   itemCount: regularItems.length,
@@ -207,7 +207,7 @@ class _StoreShopTabState extends ConsumerState<StoreShopTab> {
         }
 
         return ListView.builder(
-          padding: EdgeInsets.all(S.scale(context, 20)),
+          padding: EdgeInsets.all((20).w),
           itemCount: childWidgets.length,
           itemBuilder: (_, i) => childWidgets[i],
         );

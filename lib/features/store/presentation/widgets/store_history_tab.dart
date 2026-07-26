@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:google_fonts/google_fonts.dart';
-import '../../../../core/utils/responsive_utils.dart';
 import '../../../../core/utils/date_formatter.dart';
 import '../../../../shared/themes/theme_provider.dart';
 import '../../../../shared/widgets/error_body.dart';
@@ -12,6 +11,7 @@ import '../../data/models/store_model.dart';
 import '../providers/store_provider.dart';
 import '../widgets/store_skeleton.dart';
 import '../widgets/store_empty_state.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 const _sourceBadgeColors = <String, Color>{
   'lesson': Color(0xFF22C55E),
@@ -49,9 +49,9 @@ class _StoreHistoryTabState extends ConsumerState<StoreHistoryTab> {
 
     return Padding(
       padding: EdgeInsets.fromLTRB(
-        S.scale(context, 20),
-        S.scale(context, 20),
-        S.scale(context, 20),
+        (20).w,
+        (20).w,
+        (20).w,
         0,
       ),
       child: Column(
@@ -62,28 +62,28 @@ class _StoreHistoryTabState extends ConsumerState<StoreHistoryTab> {
               ExcludeSemantics(
                 child: Icon(
                   Icons.filter_alt_rounded,
-                  size: S.scale(context, 16),
+                  size: (16).w,
                   color: t.mutedText,
                 ),
               ),
-              SizedBox(width: S.scale(context, 6)),
+              SizedBox(width: (6).w),
               Text(
                 'Filter:',
                 style: GoogleFonts.nunito(
                   color: t.mutedText,
                   fontWeight: FontWeight.w600,
-                  fontSize: S.scale(context, 13),
+                  fontSize: (13).sp,
                 ),
               ),
-              SizedBox(width: S.scale(context, 8)),
+              SizedBox(width: (8).w),
               Container(
-                padding: EdgeInsets.symmetric(horizontal: S.scale(context, 12)),
+                padding: EdgeInsets.symmetric(horizontal: (12).w),
                 decoration: BoxDecoration(
                   color: t.bgSurface,
-                  borderRadius: BorderRadius.circular(S.scale(context, 12)),
+                  borderRadius: BorderRadius.circular((12).w),
                   border: Border.all(
                     color: t.textPrimary,
-                    width: S.scale(context, 1.5),
+                    width: (1.5).w,
                   ),
                 ),
                 child: DropdownButtonHideUnderline(
@@ -94,7 +94,7 @@ class _StoreHistoryTabState extends ConsumerState<StoreHistoryTab> {
                     style: GoogleFonts.nunito(
                       color: t.textPrimary,
                       fontWeight: FontWeight.w700,
-                      fontSize: S.scale(context, 13),
+                      fontSize: (13).sp,
                     ),
                     items: [
                       const DropdownMenuItem(
@@ -116,7 +116,7 @@ class _StoreHistoryTabState extends ConsumerState<StoreHistoryTab> {
               ),
             ],
           ),
-          SizedBox(height: S.scale(context, 16)),
+          SizedBox(height: (16).w),
 
           // Table
           Expanded(
@@ -153,18 +153,18 @@ class _StoreHistoryTabState extends ConsumerState<StoreHistoryTab> {
                       decoration: BoxDecoration(
                         color: t.bgSurface,
                         borderRadius: BorderRadius.circular(
-                          S.scale(context, 16),
+                          (16).w,
                         ),
                         border: Border.all(
                           color: t.textPrimary,
-                          width: S.scale(context, 2),
+                          width: (2).w,
                         ),
                         boxShadow: [
                           BoxShadow(
                             color: t.textPrimary,
                             offset: Offset(
-                              S.scale(context, 3),
-                              S.scale(context, 3),
+                              (3).w,
+                              (3).w,
                             ),
                             blurRadius: 0,
                           ),
@@ -172,9 +172,9 @@ class _StoreHistoryTabState extends ConsumerState<StoreHistoryTab> {
                       ),
                       child: DataTable(
                         headingRowColor: WidgetStatePropertyAll(t.bgSurface2),
-                        columnSpacing: S.scale(context, 24),
-                        dataRowMinHeight: S.scale(context, 44),
-                        dataRowMaxHeight: S.scale(context, 56),
+                        columnSpacing: (24).w,
+                        dataRowMinHeight: (44).w,
+                        dataRowMaxHeight: (56).w,
                         columns: [
                           DataColumn(
                             label: Text(
@@ -182,7 +182,7 @@ class _StoreHistoryTabState extends ConsumerState<StoreHistoryTab> {
                               style: GoogleFonts.nunito(
                                 color: t.mutedText,
                                 fontWeight: FontWeight.w700,
-                                fontSize: S.scale(context, 12),
+                                fontSize: (12).sp,
                               ),
                             ),
                           ),
@@ -192,7 +192,7 @@ class _StoreHistoryTabState extends ConsumerState<StoreHistoryTab> {
                               style: GoogleFonts.nunito(
                                 color: t.mutedText,
                                 fontWeight: FontWeight.w700,
-                                fontSize: S.scale(context, 12),
+                                fontSize: (12).sp,
                               ),
                             ),
                           ),
@@ -202,7 +202,7 @@ class _StoreHistoryTabState extends ConsumerState<StoreHistoryTab> {
                               style: GoogleFonts.nunito(
                                 color: t.mutedText,
                                 fontWeight: FontWeight.w700,
-                                fontSize: S.scale(context, 12),
+                                fontSize: (12).sp,
                               ),
                             ),
                             numeric: true,
@@ -213,7 +213,7 @@ class _StoreHistoryTabState extends ConsumerState<StoreHistoryTab> {
                               style: GoogleFonts.nunito(
                                 color: t.mutedText,
                                 fontWeight: FontWeight.w700,
-                                fontSize: S.scale(context, 12),
+                                fontSize: (12).sp,
                               ),
                             ),
                             numeric: true,
@@ -230,7 +230,7 @@ class _StoreHistoryTabState extends ConsumerState<StoreHistoryTab> {
                                     formatDate(tx.createdAt),
                                     style: GoogleFonts.nunito(
                                       color: t.textPrimary,
-                                      fontSize: S.scale(context, 12),
+                                      fontSize: (12).sp,
                                       fontWeight: FontWeight.w600,
                                     ),
                                   ),
@@ -239,8 +239,8 @@ class _StoreHistoryTabState extends ConsumerState<StoreHistoryTab> {
                               DataCell(
                                 Container(
                                   padding: EdgeInsets.symmetric(
-                                    horizontal: S.scale(context, 6),
-                                    vertical: S.scale(context, 2),
+                                    horizontal: (6).w,
+                                    vertical: (2).w,
                                   ),
                                   decoration: BoxDecoration(
                                     color:
@@ -248,7 +248,7 @@ class _StoreHistoryTabState extends ConsumerState<StoreHistoryTab> {
                                                 t.mutedText)
                                             .withValues(alpha: 0.2),
                                     borderRadius: BorderRadius.circular(
-                                      S.scale(context, 4),
+                                      (4).w,
                                     ),
                                   ),
                                   child: FittedBox(
@@ -259,7 +259,7 @@ class _StoreHistoryTabState extends ConsumerState<StoreHistoryTab> {
                                         color:
                                             _sourceBadgeColors[tx.source] ??
                                             t.mutedText,
-                                        fontSize: S.scale(context, 11),
+                                        fontSize: (11).sp,
                                         fontWeight: FontWeight.w800,
                                       ),
                                     ),
@@ -274,7 +274,7 @@ class _StoreHistoryTabState extends ConsumerState<StoreHistoryTab> {
                                     style: GoogleFonts.nunito(
                                       color: isEarn ? t.success : t.error,
                                       fontWeight: FontWeight.w900,
-                                      fontSize: S.scale(context, 13),
+                                      fontSize: (13).sp,
                                     ),
                                     textAlign: TextAlign.right,
                                   ),
@@ -288,11 +288,11 @@ class _StoreHistoryTabState extends ConsumerState<StoreHistoryTab> {
                                     ExcludeSemantics(
                                       child: Icon(
                                         Icons.diamond,
-                                        size: S.scale(context, 14),
+                                        size: (14).w,
                                         color: t.info,
                                       ),
                                     ),
-                                    SizedBox(width: S.scale(context, 4)),
+                                    SizedBox(width: (4).w),
                                     FittedBox(
                                       fit: BoxFit.scaleDown,
                                       child: Text(
@@ -300,7 +300,7 @@ class _StoreHistoryTabState extends ConsumerState<StoreHistoryTab> {
                                         style: GoogleFonts.nunito(
                                           color: t.textPrimary,
                                           fontWeight: FontWeight.w800,
-                                          fontSize: S.scale(context, 13),
+                                          fontSize: (13).sp,
                                         ),
                                       ),
                                     ),

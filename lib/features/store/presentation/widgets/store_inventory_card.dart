@@ -2,11 +2,11 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:google_fonts/google_fonts.dart';
-import '../../../../core/utils/responsive_utils.dart';
 import '../../../../core/utils/date_formatter.dart';
 import '../../../../shared/themes/theme_provider.dart';
 import '../../../../shared/widgets/game_3d_button.dart';
 import '../../data/models/store_model.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 const _typeBadgeColors = <String, Color>{
   'life_refill': Color(0xFFEF4444),
@@ -55,7 +55,7 @@ class StoreInventoryCard extends ConsumerWidget {
     final typeColor = _typeBadgeColors[storeItem.type] ?? t.mutedText;
 
     return Container(
-      padding: EdgeInsets.all(S.scale(context, 20)),
+      padding: EdgeInsets.all((20).w),
       decoration: BoxDecoration(
         color: isMysteryBox ? null : t.bgSurface,
         gradient: isMysteryBox
@@ -74,17 +74,17 @@ class StoreInventoryCard extends ConsumerWidget {
                 ],
               )
             : null,
-        borderRadius: BorderRadius.circular(S.scale(context, 18)),
+        borderRadius: BorderRadius.circular((18).w),
         border: Border.all(
           color: t.textPrimary,
-          width: S.scale(context, 2),
+          width: (2).w,
         ),
         boxShadow: [
           BoxShadow(
             color: t.textPrimary,
             offset: Offset(
-              S.scale(context, 3),
-              S.scale(context, 3),
+              (3).w,
+              (3).w,
             ),
             blurRadius: 0,
           ),
@@ -97,42 +97,42 @@ class StoreInventoryCard extends ConsumerWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Container(
-                width: S.scale(context, 56),
-                height: S.scale(context, 56),
+                width: (56).w,
+                height: (56).w,
                 decoration: BoxDecoration(
                   color: t.bgSurface2,
                   borderRadius:
-                      BorderRadius.circular(S.scale(context, 12)),
+                      BorderRadius.circular((12).w),
                   border: Border.all(
                     color: t.textPrimary,
-                    width: S.scale(context, 1.5),
+                    width: (1.5).w,
                   ),
                 ),
                 child: Center(
                   child: storeItem.icon.startsWith('http')
                       ? CachedNetworkImage(
                           imageUrl: storeItem.icon,
-                          width: S.scale(context, 32),
-                          height: S.scale(context, 32),
+                          width: (32).w,
+                          height: (32).w,
                           fit: BoxFit.contain,
                           placeholder: (_, __) => ExcludeSemantics(
                             child: Icon(
                               Icons.inventory_2_rounded,
-                              size: S.scale(context, 28),
+                              size: (28).w,
                               color: t.mutedText,
                             ),
                           ),
                           errorWidget: (_, __, ___) => ExcludeSemantics(
                             child: Icon(
                               Icons.inventory_2_rounded,
-                              size: S.scale(context, 28),
+                              size: (28).w,
                               color: t.mutedText,
                             ),
                           ),
                         )
                       : Text(
                           storeItem.icon,
-                          style: TextStyle(fontSize: S.scale(context, 28)),
+                          style: TextStyle(fontSize: (28).sp),
                         ),
                 ),
               ),
@@ -142,13 +142,13 @@ class StoreInventoryCard extends ConsumerWidget {
                 children: [
                   Container(
                     padding: EdgeInsets.symmetric(
-                      horizontal: S.scale(context, 8),
-                      vertical: S.scale(context, 3),
+                      horizontal: (8).w,
+                      vertical: (3).w,
                     ),
                     decoration: BoxDecoration(
                       color: typeColor.withValues(alpha: 0.15),
                       borderRadius:
-                          BorderRadius.circular(S.scale(context, 6)),
+                          BorderRadius.circular((6).w),
                       border: Border.all(
                         color: typeColor.withValues(alpha: 0.5),
                       ),
@@ -159,21 +159,21 @@ class StoreInventoryCard extends ConsumerWidget {
                         itemTypeLabels[storeItem.type] ?? storeItem.type,
                         style: GoogleFonts.nunito(
                           color: typeColor,
-                          fontSize: S.scale(context, 11),
+                          fontSize: (11).sp,
                           fontWeight: FontWeight.w800,
                         ),
                       ),
                     ),
                   ),
-                  SizedBox(height: S.scale(context, 6)),
+                  SizedBox(height: (6).w),
                   Container(
                     padding: EdgeInsets.symmetric(
-                      horizontal: S.scale(context, 8),
-                      vertical: S.scale(context, 2),
+                      horizontal: (8).w,
+                      vertical: (2).w,
                     ),
                     decoration: BoxDecoration(
                       borderRadius:
-                          BorderRadius.circular(S.scale(context, 6)),
+                          BorderRadius.circular((6).w),
                       border: Border.all(
                         color: t.textPrimary.withValues(alpha: 0.5),
                       ),
@@ -183,7 +183,7 @@ class StoreInventoryCard extends ConsumerWidget {
                       style: GoogleFonts.nunito(
                         color: t.textPrimary,
                         fontWeight: FontWeight.w800,
-                        fontSize: S.scale(context, 13),
+                        fontSize: (13).sp,
                       ),
                     ),
                   ),
@@ -191,7 +191,7 @@ class StoreInventoryCard extends ConsumerWidget {
               ),
             ],
           ),
-          SizedBox(height: S.scale(context, 12)),
+          SizedBox(height: (12).w),
           FittedBox(
             fit: BoxFit.scaleDown,
             child: Text(
@@ -199,29 +199,29 @@ class StoreInventoryCard extends ConsumerWidget {
               style: GoogleFonts.nunito(
                 color: t.textPrimary,
                 fontWeight: FontWeight.w800,
-                fontSize: S.scale(context, 16),
+                fontSize: (16).sp,
               ),
             ),
           ),
-          SizedBox(height: S.scale(context, 4)),
+          SizedBox(height: (4).w),
           FittedBox(
             fit: BoxFit.scaleDown,
             child: Text(
               _itemEffectDesc(storeItem),
               style: GoogleFonts.nunito(
                 color: t.mutedText,
-                fontSize: S.scale(context, 12),
+                fontSize: (12).sp,
               ),
               maxLines: 2,
               overflow: TextOverflow.ellipsis,
             ),
           ),
-          SizedBox(height: S.scale(context, 12)),
+          SizedBox(height: (12).w),
           Divider(
-            height: S.scale(context, 1),
+            height: (1).w,
             color: t.textPrimary.withValues(alpha: 0.1),
           ),
-          SizedBox(height: S.scale(context, 10)),
+          SizedBox(height: (10).w),
           Row(
             children: [
               FittedBox(
@@ -230,7 +230,7 @@ class StoreInventoryCard extends ConsumerWidget {
                   'Diperoleh: ${formatDate(item.acquiredAt ?? '')}',
                   style: GoogleFonts.nunito(
                     color: t.mutedText,
-                    fontSize: S.scale(context, 10),
+                    fontSize: (10).sp,
                     fontWeight: FontWeight.w500,
                   ),
                 ),
@@ -246,8 +246,8 @@ class StoreInventoryCard extends ConsumerWidget {
                     color: t.primary,
                     shadowColor: t.textPrimary,
                     textColor: t.primaryContent,
-                    horizontalPadding: S.scale(context, 14),
-                    verticalPadding: S.scale(context, 6),
+                    horizontalPadding: (14).w,
+                    verticalPadding: (6).w,
                     onTap: () => isMysteryBox
                         ? _onOpenMysteryBox(context)
                         : _onUse(context),
@@ -256,16 +256,16 @@ class StoreInventoryCard extends ConsumerWidget {
               else
                 Container(
                   padding: EdgeInsets.symmetric(
-                    horizontal: S.scale(context, 14),
-                    vertical: S.scale(context, 7),
+                    horizontal: (14).w,
+                    vertical: (7).w,
                   ),
                   decoration: BoxDecoration(
                     color: t.bgSurface2,
                     borderRadius:
-                        BorderRadius.circular(S.scale(context, 10)),
+                        BorderRadius.circular((10).w),
                     border: Border.all(
                       color: t.textPrimary,
-                      width: S.scale(context, 2),
+                      width: (2).w,
                     ),
                   ),
                   child: Row(
@@ -274,11 +274,11 @@ class StoreInventoryCard extends ConsumerWidget {
                       ExcludeSemantics(
                         child: Icon(
                           Icons.block_rounded,
-                          size: S.scale(context, 14),
+                          size: (14).w,
                           color: t.mutedText,
                         ),
                       ),
-                      SizedBox(width: S.scale(context, 4)),
+                      SizedBox(width: (4).w),
                       Text(
                         storeItem.isConsumable
                             ? 'Habis'
@@ -286,7 +286,7 @@ class StoreInventoryCard extends ConsumerWidget {
                         style: GoogleFonts.nunito(
                           color: t.mutedText,
                           fontWeight: FontWeight.w800,
-                          fontSize: S.scale(context, 11),
+                          fontSize: (11).sp,
                         ),
                       ),
                     ],

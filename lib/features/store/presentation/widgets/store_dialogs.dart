@@ -11,12 +11,12 @@ import '../../../../core/utils/accessibility.dart';
 import '../../../../core/utils/color_parser.dart';
 import '../../../../core/utils/error_helper.dart';
 import '../../../../core/utils/number_formatter.dart';
-import '../../../../core/utils/responsive_utils.dart';
 import '../../../../core/constants/app_strings.dart';
 import '../../data/models/store_model.dart';
 import '../../data/models/reward_pool_model.dart';
 import '../providers/store_provider.dart';
 import '../providers/reward_pool_provider.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class StoreBuyDialog extends ConsumerStatefulWidget {
   final StoreItem item;
@@ -57,20 +57,20 @@ class _StoreBuyDialogState extends ConsumerState<StoreBuyDialog> {
       builder: (_, setLocalState) => Dialog(
         backgroundColor: Colors.transparent,
         child: Container(
-          constraints: BoxConstraints(maxWidth: S.scale(context, 400)),
+          constraints: BoxConstraints(maxWidth: (400).w),
           decoration: BoxDecoration(
             color: t.bgSurface,
-            borderRadius: BorderRadius.circular(S.scale(context, 20)),
+            borderRadius: BorderRadius.circular((20).w),
             border: Border.all(
               color: t.textPrimary,
-              width: S.scale(context, 2),
+              width: (2).w,
             ),
             boxShadow: [
               BoxShadow(
                 color: t.textPrimary,
                 offset: Offset(
-                  S.scale(context, 3),
-                  S.scale(context, 3),
+                  (3).w,
+                  (3).w,
                 ),
                 blurRadius: 0,
               ),
@@ -81,10 +81,10 @@ class _StoreBuyDialogState extends ConsumerState<StoreBuyDialog> {
             children: [
               Padding(
                 padding: EdgeInsets.fromLTRB(
-                  S.scale(context, 24),
-                  S.scale(context, 24),
-                  S.scale(context, 24),
-                  S.scale(context, 16),
+                  (24).w,
+                  (24).w,
+                  (24).w,
+                  (16).w,
                 ),
                 child: FittedBox(
                   fit: BoxFit.scaleDown,
@@ -93,7 +93,7 @@ class _StoreBuyDialogState extends ConsumerState<StoreBuyDialog> {
                     style: GoogleFonts.nunito(
                       color: t.textPrimary,
                       fontWeight: FontWeight.w900,
-                      fontSize: S.scale(context, 18),
+                      fontSize: (18).sp,
                     ),
                   ),
                 ),
@@ -101,7 +101,7 @@ class _StoreBuyDialogState extends ConsumerState<StoreBuyDialog> {
               Flexible(
                 child: SingleChildScrollView(
                   padding: EdgeInsets.symmetric(
-                    horizontal: S.scale(context, 24),
+                    horizontal: (24).w,
                   ),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -110,27 +110,27 @@ class _StoreBuyDialogState extends ConsumerState<StoreBuyDialog> {
                         'Pastikan kamu yakin dengan pembelian ini. Jewels tidak bisa dikembalikan.',
                         style: GoogleFonts.nunito(
                           color: t.mutedText,
-                          fontSize: S.scale(context, 13),
+                          fontSize: (13).sp,
                         ),
                       ),
-                      SizedBox(height: S.scale(context, 16)),
+                      SizedBox(height: (16).w),
                       Container(
                         width: double.infinity,
-                        padding: EdgeInsets.all(S.scale(context, 16)),
+                        padding: EdgeInsets.all((16).w),
                         decoration: BoxDecoration(
                           color: t.bgPrimary,
                           borderRadius:
-                              BorderRadius.circular(S.scale(context, 12)),
+                              BorderRadius.circular((12).w),
                           border: Border.all(
                             color: t.textPrimary,
-                            width: S.scale(context, 1.5),
+                            width: (1.5).w,
                           ),
                           boxShadow: [
                             BoxShadow(
                               color: t.textPrimary,
                               offset: Offset(
-                                S.scale(context, 2),
-                                S.scale(context, 2),
+                                (2).w,
+                                (2).w,
                               ),
                               blurRadius: 0,
                             ),
@@ -141,35 +141,35 @@ class _StoreBuyDialogState extends ConsumerState<StoreBuyDialog> {
                             Row(
                               children: [
                                 Container(
-                                  width: S.scale(context, 48),
-                                  height: S.scale(context, 48),
+                                  width: (48).w,
+                                  height: (48).w,
                                   decoration: BoxDecoration(
                                     color: t.bgSurface,
                                     borderRadius:
-                                        BorderRadius.circular(S.scale(context, 10)),
+                                        BorderRadius.circular((10).w),
                                     border: Border.all(
                                       color: t.textPrimary,
-                                      width: S.scale(context, 1.5),
+                                      width: (1.5).w,
                                     ),
                                   ),
                                   child: Center(
                                     child: item.icon.startsWith('http')
                                         ? CachedNetworkImage(
                                             imageUrl: item.icon,
-                                            width: S.scale(context, 28),
-                                            height: S.scale(context, 28),
+                                            width: (28).w,
+                                            height: (28).w,
                                             fit: BoxFit.contain,
                                             placeholder: (_, __) => ExcludeSemantics(
                                               child: Icon(
                                                 Icons.inventory_2_rounded,
-                                                size: S.scale(context, 24),
+                                                size: (24).w,
                                                 color: t.mutedText,
                                               ),
                                             ),
                                             errorWidget: (_, __, ___) => ExcludeSemantics(
                                               child: Icon(
                                                 Icons.inventory_2_rounded,
-                                                size: S.scale(context, 24),
+                                                size: (24).w,
                                                 color: t.mutedText,
                                               ),
                                             ),
@@ -177,12 +177,12 @@ class _StoreBuyDialogState extends ConsumerState<StoreBuyDialog> {
                                         : Text(
                                             item.icon,
                                             style: TextStyle(
-                                              fontSize: S.scale(context, 24),
+                                              fontSize: (24).sp,
                                             ),
                                           ),
                                   ),
                                 ),
-                                SizedBox(width: S.scale(context, 12)),
+                                SizedBox(width: (12).w),
                                 Expanded(
                                   child: Column(
                                     crossAxisAlignment:
@@ -193,15 +193,15 @@ class _StoreBuyDialogState extends ConsumerState<StoreBuyDialog> {
                                         style: GoogleFonts.nunito(
                                           color: t.textPrimary,
                                           fontWeight: FontWeight.w800,
-                                          fontSize: S.scale(context, 14),
+                                          fontSize: (14).sp,
                                         ),
                                       ),
-                                      SizedBox(height: S.scale(context, 2)),
+                                      SizedBox(height: (2).w),
                                       Text(
                                         itemTypeLabels[item.type] ?? item.type,
                                         style: GoogleFonts.nunito(
                                           color: t.mutedText,
-                                          fontSize: S.scale(context, 12),
+                                          fontSize: (12).sp,
                                         ),
                                       ),
                                     ],
@@ -209,7 +209,7 @@ class _StoreBuyDialogState extends ConsumerState<StoreBuyDialog> {
                                 ),
                               ],
                             ),
-                            SizedBox(height: S.scale(context, 14)),
+                            SizedBox(height: (14).w),
                             _infoRow(
                               'Harga',
                               Row(
@@ -218,24 +218,24 @@ class _StoreBuyDialogState extends ConsumerState<StoreBuyDialog> {
                                     ExcludeSemantics(
                                       child: Icon(
                                         Icons.diamond,
-                                        size: S.scale(context, 14),
+                                        size: (14).w,
                                         color: t.info,
                                       ),
                                     ),
-                                    SizedBox(width: S.scale(context, 4)),
+                                    SizedBox(width: (4).w),
                                     Text(
                                       '-${formatNumber(item.price)}',
                                     style: GoogleFonts.nunito(
                                       color: t.textPrimary,
                                       fontWeight: FontWeight.w800,
-                                      fontSize: S.scale(context, 13),
+                                      fontSize: (13).sp,
                                     ),
                                   ),
                                 ],
                               ),
                               context,
                             ),
-                            SizedBox(height: S.scale(context, 8)),
+                            SizedBox(height: (8).w),
                             _infoRow(
                               'Balance saat ini',
                               Text(
@@ -243,13 +243,13 @@ class _StoreBuyDialogState extends ConsumerState<StoreBuyDialog> {
                                 style: GoogleFonts.nunito(
                                   color: t.textPrimary,
                                   fontWeight: FontWeight.w800,
-                                  fontSize: S.scale(context, 13),
+                                  fontSize: (13).sp,
                                 ),
                               ),
                               context,
                             ),
                             Divider(
-                              height: S.scale(context, 20),
+                              height: (20).w,
                               color: t.textPrimary.withValues(alpha: 0.1),
                             ),
                             _infoRow(
@@ -259,7 +259,7 @@ class _StoreBuyDialogState extends ConsumerState<StoreBuyDialog> {
                                 style: GoogleFonts.nunito(
                                   color: remaining >= 0 ? t.info : t.error,
                                   fontWeight: FontWeight.w800,
-                                  fontSize: S.scale(context, 14),
+                                  fontSize: (14).sp,
                                 ),
                               ),
                               context,
@@ -269,12 +269,12 @@ class _StoreBuyDialogState extends ConsumerState<StoreBuyDialog> {
                       ),
                       if (item.description != null &&
                           item.description!.isNotEmpty) ...[
-                        SizedBox(height: S.scale(context, 10)),
+                        SizedBox(height: (10).w),
                         Text(
                           item.description!,
                           style: GoogleFonts.nunito(
                             color: t.mutedText,
-                            fontSize: S.scale(context, 13),
+                            fontSize: (13).sp,
                           ),
                         ),
                       ],
@@ -282,13 +282,13 @@ class _StoreBuyDialogState extends ConsumerState<StoreBuyDialog> {
                   ),
                 ),
               ),
-              SizedBox(height: S.scale(context, 16)),
+              SizedBox(height: (16).w),
               Padding(
                 padding: EdgeInsets.fromLTRB(
-                  S.scale(context, 24),
+                  (24).w,
                   0,
-                  S.scale(context, 24),
-                  S.scale(context, 24),
+                  (24).w,
+                  (24).w,
                 ),
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.center,
@@ -299,12 +299,12 @@ class _StoreBuyDialogState extends ConsumerState<StoreBuyDialog> {
                         color: t.bgSurface2,
                         shadowColor: t.textPrimary,
                         textColor: t.textPrimary,
-                        horizontalPadding: S.scale(context, 14),
-                        verticalPadding: S.scale(context, 10),
+                        horizontalPadding: (14).w,
+                        verticalPadding: (10).w,
                         onTap: onDismiss,
                       ),
                     ),
-                    SizedBox(width: S.scale(context, 12)),
+                    SizedBox(width: (12).w),
                     Expanded(
                       child: Game3DButton(
                         label: remaining >= 0
@@ -315,8 +315,8 @@ class _StoreBuyDialogState extends ConsumerState<StoreBuyDialog> {
                         textColor: remaining >= 0
                             ? t.primaryContent
                             : t.mutedText,
-                        horizontalPadding: S.scale(context, 14),
-                        verticalPadding: S.scale(context, 10),
+                        horizontalPadding: (14).w,
+                        verticalPadding: (10).w,
                         isLoading: _isBuying.value,
                         onTap: remaining < 0 || _isBuying.value
                             ? null
@@ -348,7 +348,7 @@ class _StoreBuyDialogState extends ConsumerState<StoreBuyDialog> {
                                         behavior: SnackBarBehavior.floating,
                                         shape: RoundedRectangleBorder(
                                           borderRadius: BorderRadius.circular(
-                                            S.scale(context, 12),
+                                            (12).w,
                                           ),
                                         ),
                                       ),
@@ -372,7 +372,7 @@ class _StoreBuyDialogState extends ConsumerState<StoreBuyDialog> {
                                         behavior: SnackBarBehavior.floating,
                                         shape: RoundedRectangleBorder(
                                           borderRadius: BorderRadius.circular(
-                                            S.scale(context, 12),
+                                            (12).w,
                                           ),
                                         ),
                                       ),
@@ -405,11 +405,11 @@ class _StoreBuyDialogState extends ConsumerState<StoreBuyDialog> {
             style: GoogleFonts.nunito(
               color: widget.t.mutedText,
               fontWeight: FontWeight.w600,
-              fontSize: S.scale(c, 13),
+              fontSize: (13).sp,
             ),
           ),
         ),
-        SizedBox(width: S.scale(c, 8)),
+        SizedBox(width: (8).w),
         Flexible(child: value),
       ],
     );
@@ -454,20 +454,20 @@ class _StoreUseDialogState extends ConsumerState<StoreUseDialog> {
       builder: (_, setLocalState) => Dialog(
         backgroundColor: Colors.transparent,
         child: Container(
-          constraints: BoxConstraints(maxWidth: S.scale(context, 400)),
+          constraints: BoxConstraints(maxWidth: (400).w),
           decoration: BoxDecoration(
             color: t.bgSurface,
-            borderRadius: BorderRadius.circular(S.scale(context, 20)),
+            borderRadius: BorderRadius.circular((20).w),
             border: Border.all(
               color: t.textPrimary,
-              width: S.scale(context, 2),
+              width: (2).w,
             ),
             boxShadow: [
               BoxShadow(
                 color: t.textPrimary,
                 offset: Offset(
-                  S.scale(context, 3),
-                  S.scale(context, 3),
+                  (3).w,
+                  (3).w,
                 ),
                 blurRadius: 0,
               ),
@@ -478,10 +478,10 @@ class _StoreUseDialogState extends ConsumerState<StoreUseDialog> {
             children: [
               Padding(
                 padding: EdgeInsets.fromLTRB(
-                  S.scale(context, 24),
-                  S.scale(context, 24),
-                  S.scale(context, 24),
-                  S.scale(context, 16),
+                  (24).w,
+                  (24).w,
+                  (24).w,
+                  (16).w,
                 ),
                 child: FittedBox(
                   fit: BoxFit.scaleDown,
@@ -490,7 +490,7 @@ class _StoreUseDialogState extends ConsumerState<StoreUseDialog> {
                     style: GoogleFonts.nunito(
                       color: t.textPrimary,
                       fontWeight: FontWeight.w900,
-                      fontSize: S.scale(context, 18),
+                      fontSize: (18).sp,
                     ),
                   ),
                 ),
@@ -498,7 +498,7 @@ class _StoreUseDialogState extends ConsumerState<StoreUseDialog> {
               Flexible(
                 child: SingleChildScrollView(
                   padding: EdgeInsets.symmetric(
-                    horizontal: S.scale(context, 24),
+                    horizontal: (24).w,
                   ),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -507,27 +507,27 @@ class _StoreUseDialogState extends ConsumerState<StoreUseDialog> {
                         'Item ini akan digunakan dan quantity akan berkurang 1.',
                         style: GoogleFonts.nunito(
                           color: t.mutedText,
-                          fontSize: S.scale(context, 13),
+                          fontSize: (13).sp,
                         ),
                       ),
-                      SizedBox(height: S.scale(context, 16)),
+                      SizedBox(height: (16).w),
                       Container(
                         width: double.infinity,
-                        padding: EdgeInsets.all(S.scale(context, 16)),
+                        padding: EdgeInsets.all((16).w),
                         decoration: BoxDecoration(
                           color: t.bgPrimary,
                           borderRadius:
-                              BorderRadius.circular(S.scale(context, 12)),
+                              BorderRadius.circular((12).w),
                           border: Border.all(
                             color: t.textPrimary,
-                            width: S.scale(context, 1.5),
+                            width: (1.5).w,
                           ),
                           boxShadow: [
                             BoxShadow(
                               color: t.textPrimary,
                               offset: Offset(
-                                S.scale(context, 2),
-                                S.scale(context, 2),
+                                (2).w,
+                                (2).w,
                               ),
                               blurRadius: 0,
                             ),
@@ -538,35 +538,35 @@ class _StoreUseDialogState extends ConsumerState<StoreUseDialog> {
                             Row(
                               children: [
                                 Container(
-                                  width: S.scale(context, 48),
-                                  height: S.scale(context, 48),
+                                  width: (48).w,
+                                  height: (48).w,
                                   decoration: BoxDecoration(
                                     color: t.bgSurface,
                                     borderRadius:
-                                        BorderRadius.circular(S.scale(context, 10)),
+                                        BorderRadius.circular((10).w),
                                     border: Border.all(
                                       color: t.textPrimary,
-                                      width: S.scale(context, 1.5),
+                                      width: (1.5).w,
                                     ),
                                   ),
                                   child: Center(
                                     child: storeItem.icon.startsWith('http')
                                         ? CachedNetworkImage(
                                             imageUrl: storeItem.icon,
-                                            width: S.scale(context, 28),
-                                            height: S.scale(context, 28),
+                                            width: (28).w,
+                                            height: (28).w,
                                             fit: BoxFit.contain,
                                             placeholder: (_, __) => ExcludeSemantics(
                                               child: Icon(
                                                 Icons.inventory_2_rounded,
-                                                size: S.scale(context, 24),
+                                                size: (24).w,
                                                 color: t.mutedText,
                                               ),
                                             ),
                                             errorWidget: (_, __, ___) => ExcludeSemantics(
                                               child: Icon(
                                                 Icons.inventory_2_rounded,
-                                                size: S.scale(context, 24),
+                                                size: (24).w,
                                                 color: t.mutedText,
                                               ),
                                             ),
@@ -574,12 +574,12 @@ class _StoreUseDialogState extends ConsumerState<StoreUseDialog> {
                                         : Text(
                                             storeItem.icon,
                                             style: TextStyle(
-                                              fontSize: S.scale(context, 24),
+                                              fontSize: (24).sp,
                                             ),
                                           ),
                                   ),
                                 ),
-                                SizedBox(width: S.scale(context, 12)),
+                                SizedBox(width: (12).w),
                                 Expanded(
                                   child: Column(
                                     crossAxisAlignment:
@@ -590,16 +590,16 @@ class _StoreUseDialogState extends ConsumerState<StoreUseDialog> {
                                         style: GoogleFonts.nunito(
                                           color: t.textPrimary,
                                           fontWeight: FontWeight.w800,
-                                          fontSize: S.scale(context, 14),
+                                          fontSize: (14).sp,
                                         ),
                                       ),
-                                      SizedBox(height: S.scale(context, 2)),
+                                      SizedBox(height: (2).w),
                                       Text(
                                         itemTypeLabels[storeItem.type] ??
                                             storeItem.type,
                                         style: GoogleFonts.nunito(
                                           color: t.mutedText,
-                                          fontSize: S.scale(context, 12),
+                                          fontSize: (12).sp,
                                         ),
                                       ),
                                     ],
@@ -607,7 +607,7 @@ class _StoreUseDialogState extends ConsumerState<StoreUseDialog> {
                                 ),
                               ],
                             ),
-                            SizedBox(height: S.scale(context, 14)),
+                            SizedBox(height: (14).w),
                             _infoRow(
                               'Efek',
                               Text(
@@ -616,13 +616,13 @@ class _StoreUseDialogState extends ConsumerState<StoreUseDialog> {
                                 style: GoogleFonts.nunito(
                                   color: t.textPrimary,
                                   fontWeight: FontWeight.w600,
-                                  fontSize: S.scale(context, 13),
+                                  fontSize: (13).sp,
                                 ),
                               ),
                               context,
                             ),
                             Divider(
-                              height: S.scale(context, 20),
+                              height: (20).w,
                               color: t.textPrimary.withValues(alpha: 0.1),
                             ),
                             _infoRow(
@@ -634,7 +634,7 @@ class _StoreUseDialogState extends ConsumerState<StoreUseDialog> {
                                       ? t.textPrimary
                                       : t.error,
                                   fontWeight: FontWeight.w800,
-                                  fontSize: S.scale(context, 14),
+                                  fontSize: (14).sp,
                                 ),
                               ),
                               context,
@@ -644,12 +644,12 @@ class _StoreUseDialogState extends ConsumerState<StoreUseDialog> {
                       ),
                       if (storeItem.description != null &&
                           storeItem.description!.isNotEmpty) ...[
-                        SizedBox(height: S.scale(context, 10)),
+                        SizedBox(height: (10).w),
                         Text(
                           storeItem.description!,
                           style: GoogleFonts.nunito(
                             color: t.mutedText,
-                            fontSize: S.scale(context, 13),
+                            fontSize: (13).sp,
                           ),
                         ),
                       ],
@@ -657,13 +657,13 @@ class _StoreUseDialogState extends ConsumerState<StoreUseDialog> {
                   ),
                 ),
               ),
-              SizedBox(height: S.scale(context, 16)),
+              SizedBox(height: (16).w),
               Padding(
                 padding: EdgeInsets.fromLTRB(
-                  S.scale(context, 24),
+                  (24).w,
                   0,
-                  S.scale(context, 24),
-                  S.scale(context, 24),
+                  (24).w,
+                  (24).w,
                 ),
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.center,
@@ -674,14 +674,14 @@ class _StoreUseDialogState extends ConsumerState<StoreUseDialog> {
                         color: t.bgSurface2,
                         shadowColor: t.textPrimary,
                         textColor: t.textPrimary,
-                        horizontalPadding: S.scale(context, 14),
-                        verticalPadding: S.scale(context, 10),
+                        horizontalPadding: (14).w,
+                        verticalPadding: (10).w,
                         onTap: _isUsing.value
                             ? null
                             : () => Navigator.of(context).pop(),
                       ),
                     ),
-                    SizedBox(width: S.scale(context, 12)),
+                    SizedBox(width: (12).w),
                     if (remaining >= 0)
                       Expanded(
                         child: Game3DButton(
@@ -689,8 +689,8 @@ class _StoreUseDialogState extends ConsumerState<StoreUseDialog> {
                           color: t.primary,
                           shadowColor: t.textPrimary,
                           textColor: t.primaryContent,
-                          horizontalPadding: S.scale(context, 14),
-                          verticalPadding: S.scale(context, 10),
+                          horizontalPadding: (14).w,
+                          verticalPadding: (10).w,
                           isLoading: _isUsing.value,
                           onTap: _isUsing.value
                               ? null
@@ -720,7 +720,7 @@ class _StoreUseDialogState extends ConsumerState<StoreUseDialog> {
                                           behavior: SnackBarBehavior.floating,
                                           shape: RoundedRectangleBorder(
                                             borderRadius: BorderRadius.circular(
-                                              S.scale(context, 12),
+                                              (12).w,
                                             ),
                                           ),
                                         ),
@@ -744,7 +744,7 @@ class _StoreUseDialogState extends ConsumerState<StoreUseDialog> {
                                           behavior: SnackBarBehavior.floating,
                                           shape: RoundedRectangleBorder(
                                             borderRadius: BorderRadius.circular(
-                                              S.scale(context, 12),
+                                              (12).w,
                                             ),
                                           ),
                                         ),
@@ -787,11 +787,11 @@ class _StoreUseDialogState extends ConsumerState<StoreUseDialog> {
             style: GoogleFonts.nunito(
               color: widget.t.mutedText,
               fontWeight: FontWeight.w600,
-              fontSize: S.scale(c, 13),
+              fontSize: (13).sp,
             ),
           ),
         ),
-        SizedBox(width: S.scale(c, 8)),
+        SizedBox(width: (8).w),
         Expanded(
           child: Align(alignment: Alignment.centerRight, child: value),
         ),
@@ -847,20 +847,20 @@ class _MysteryBoxBuyDialogState extends ConsumerState<MysteryBoxBuyDialog> {
       builder: (_, setLocalState) => Dialog(
         backgroundColor: Colors.transparent,
         child: Container(
-          constraints: BoxConstraints(maxWidth: S.scale(context, 400)),
+          constraints: BoxConstraints(maxWidth: (400).w),
           decoration: BoxDecoration(
             color: t.bgSurface,
-            borderRadius: BorderRadius.circular(S.scale(context, 20)),
+            borderRadius: BorderRadius.circular((20).w),
             border: Border.all(
               color: t.textPrimary,
-              width: S.scale(context, 2),
+              width: (2).w,
             ),
             boxShadow: [
               BoxShadow(
                 color: t.textPrimary,
                 offset: Offset(
-                  S.scale(context, 3),
-                  S.scale(context, 3),
+                  (3).w,
+                  (3).w,
                 ),
                 blurRadius: 0,
               ),
@@ -871,41 +871,41 @@ class _MysteryBoxBuyDialogState extends ConsumerState<MysteryBoxBuyDialog> {
             children: [
               Padding(
                 padding: EdgeInsets.fromLTRB(
-                  S.scale(context, 24),
-                  S.scale(context, 24),
-                  S.scale(context, 24),
-                  S.scale(context, 16),
+                  (24).w,
+                  (24).w,
+                  (24).w,
+                  (16).w,
                 ),
                 child: Row(
                   children: [
                     Container(
-                          width: S.scale(context, 36),
-                          height: S.scale(context, 36),
+                          width: (36).w,
+                          height: (36).w,
                           decoration: BoxDecoration(
                             borderRadius: BorderRadius.circular(
-                              S.scale(context, 8),
+                              (8).w,
                             ),
                             border: Border.all(
                               color: t.textPrimary,
-                              width: S.scale(context, 1.5),
+                              width: (1.5).w,
                             ),
                           ),
                           child: ClipRRect(
                             borderRadius: BorderRadius.circular(
-                              S.scale(context, 6),
+                              (6).w,
                             ),
                             child: _icon.startsWith('http')
                                 ? CachedNetworkImage(
                                     imageUrl: _icon,
-                                    width: S.scale(context, 36),
-                                    height: S.scale(context, 36),
+                                    width: (36).w,
+                                    height: (36).w,
                                     fit: BoxFit.contain,
                                     placeholder: (_, __) => Container(
                                       color: t.bgSurface2,
                                       child: ExcludeSemantics(
                                         child: Icon(
                                           Icons.card_giftcard,
-                                          size: S.scale(context, 20),
+                                          size: (20).w,
                                           color: t.mutedText,
                                         ),
                                       ),
@@ -915,7 +915,7 @@ class _MysteryBoxBuyDialogState extends ConsumerState<MysteryBoxBuyDialog> {
                                       child: ExcludeSemantics(
                                         child: Icon(
                                           Icons.card_giftcard,
-                                          size: S.scale(context, 20),
+                                          size: (20).w,
                                           color: t.mutedText,
                                         ),
                                       ),
@@ -927,7 +927,7 @@ class _MysteryBoxBuyDialogState extends ConsumerState<MysteryBoxBuyDialog> {
                                     child: Text(
                                       _icon,
                                       style: TextStyle(
-                                        fontSize: S.scale(context, 20),
+                                        fontSize: (20).sp,
                                       ),
                                     ),
                                   ),
@@ -955,14 +955,14 @@ class _MysteryBoxBuyDialogState extends ConsumerState<MysteryBoxBuyDialog> {
                           duration: 1200.ms,
                           curve: Curves.easeInOut,
                         ),
-                    SizedBox(width: S.scale(context, 8)),
+                    SizedBox(width: (8).w),
                     Expanded(
                       child: Text(
                         'Beli ${pool.name}?',
                         style: GoogleFonts.nunito(
                           color: t.textPrimary,
                           fontWeight: FontWeight.w900,
-                          fontSize: S.scale(context, 18),
+                          fontSize: (18).sp,
                         ),
                       ),
                     ),
@@ -972,7 +972,7 @@ class _MysteryBoxBuyDialogState extends ConsumerState<MysteryBoxBuyDialog> {
               Flexible(
                 child: SingleChildScrollView(
                   padding: EdgeInsets.symmetric(
-                    horizontal: S.scale(context, 24),
+                    horizontal: (24).w,
                   ),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -981,27 +981,27 @@ class _MysteryBoxBuyDialogState extends ConsumerState<MysteryBoxBuyDialog> {
                         'Hadiah yang didapat bersifat acak. Jewels tidak bisa dikembalikan setelah pembelian.',
                         style: GoogleFonts.nunito(
                           color: t.mutedText,
-                          fontSize: S.scale(context, 13),
+                          fontSize: (13).sp,
                         ),
                       ),
-                      SizedBox(height: S.scale(context, 16)),
+                      SizedBox(height: (16).w),
                       Container(
                         width: double.infinity,
-                        padding: EdgeInsets.all(S.scale(context, 16)),
+                        padding: EdgeInsets.all((16).w),
                         decoration: BoxDecoration(
                           color: t.bgPrimary,
                           borderRadius:
-                              BorderRadius.circular(S.scale(context, 12)),
+                              BorderRadius.circular((12).w),
                           border: Border.all(
                             color: t.textPrimary,
-                            width: S.scale(context, 1.5),
+                            width: (1.5).w,
                           ),
                           boxShadow: [
                             BoxShadow(
                               color: t.textPrimary,
                               offset: Offset(
-                                S.scale(context, 2),
-                                S.scale(context, 2),
+                                (2).w,
+                                (2).w,
                               ),
                               blurRadius: 0,
                             ),
@@ -1018,23 +1018,23 @@ class _MysteryBoxBuyDialogState extends ConsumerState<MysteryBoxBuyDialog> {
                                   ExcludeSemantics(
                                     child: Icon(
                                       Icons.diamond,
-                                      size: S.scale(context, 14),
+                                      size: (14).w,
                                       color: t.info,
                                     ),
                                   ),
-                                  SizedBox(width: S.scale(context, 4)),
+                                  SizedBox(width: (4).w),
                                   Text(
                                     '-${formatNumber(pool.jewelCost)}',
                                     style: GoogleFonts.nunito(
                                       color: t.textPrimary,
                                       fontWeight: FontWeight.w800,
-                                      fontSize: S.scale(context, 13),
+                                      fontSize: (13).sp,
                                     ),
                                   ),
                                 ],
                               ),
                             ),
-                            SizedBox(height: S.scale(context, 8)),
+                            SizedBox(height: (8).w),
                             InfoRow(
                               label: 'Balance saat ini',
                               t: t,
@@ -1043,12 +1043,12 @@ class _MysteryBoxBuyDialogState extends ConsumerState<MysteryBoxBuyDialog> {
                                 style: GoogleFonts.nunito(
                                   color: t.textPrimary,
                                   fontWeight: FontWeight.w800,
-                                  fontSize: S.scale(context, 13),
+                                  fontSize: (13).sp,
                                 ),
                               ),
                             ),
                             Divider(
-                              height: S.scale(context, 20),
+                              height: (20).w,
                               color: t.textPrimary.withValues(alpha: 0.1),
                             ),
                             InfoRow(
@@ -1059,46 +1059,46 @@ class _MysteryBoxBuyDialogState extends ConsumerState<MysteryBoxBuyDialog> {
                                 style: GoogleFonts.nunito(
                                   color: remaining >= 0 ? t.info : t.error,
                                   fontWeight: FontWeight.w800,
-                                  fontSize: S.scale(context, 14),
+                                  fontSize: (14).sp,
                                 ),
                               ),
                             ),
                           ],
                         ),
                       ),
-                      SizedBox(height: S.scale(context, 16)),
+                      SizedBox(height: (16).w),
                       Text(
                         'Kemungkinan Hadiah',
                         style: GoogleFonts.nunito(
                           color: t.mutedText,
-                          fontSize: S.scale(context, 10),
+                          fontSize: (10).sp,
                           fontWeight: FontWeight.w800,
-                          letterSpacing: S.scale(context, 1),
+                          letterSpacing: (1).w,
                         ),
                       ),
-                      SizedBox(height: S.scale(context, 8)),
+                      SizedBox(height: (8).w),
                       ...pool.rewards.map((reward) {
                         final color = _parseColor(reward.color);
                         return Padding(
-                          padding: EdgeInsets.only(bottom: S.scale(context, 6)),
+                          padding: EdgeInsets.only(bottom: (6).w),
                           child: Row(
                             children: [
                               Container(
-                                width: S.scale(context, 8),
-                                height: S.scale(context, 8),
+                                width: (8).w,
+                                height: (8).w,
                                 decoration: BoxDecoration(
                                   color: color ?? t.mutedText,
                                   shape: BoxShape.circle,
                                 ),
                               ),
-                              SizedBox(width: S.scale(context, 8)),
+                              SizedBox(width: (8).w),
                               Expanded(
                                 child: Text(
                                   reward.displayLabel,
                                   style: GoogleFonts.nunito(
                                     color: t.textPrimary,
                                     fontWeight: FontWeight.w600,
-                                    fontSize: S.scale(context, 13),
+                                    fontSize: (13).sp,
                                   ),
                                 ),
                               ),
@@ -1107,7 +1107,7 @@ class _MysteryBoxBuyDialogState extends ConsumerState<MysteryBoxBuyDialog> {
                                 style: GoogleFonts.nunito(
                                   color: t.mutedText,
                                   fontWeight: FontWeight.w700,
-                                  fontSize: S.scale(context, 12),
+                                  fontSize: (12).sp,
                                 ),
                               ),
                             ],
@@ -1118,13 +1118,13 @@ class _MysteryBoxBuyDialogState extends ConsumerState<MysteryBoxBuyDialog> {
                   ),
                 ),
               ),
-              SizedBox(height: S.scale(context, 16)),
+              SizedBox(height: (16).w),
               Padding(
                 padding: EdgeInsets.fromLTRB(
-                  S.scale(context, 24),
+                  (24).w,
                   0,
-                  S.scale(context, 24),
-                  S.scale(context, 24),
+                  (24).w,
+                  (24).w,
                 ),
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.center,
@@ -1135,14 +1135,14 @@ class _MysteryBoxBuyDialogState extends ConsumerState<MysteryBoxBuyDialog> {
                         color: t.bgSurface2,
                         shadowColor: t.textPrimary,
                         textColor: t.textPrimary,
-                        horizontalPadding: S.scale(context, 14),
-                        verticalPadding: S.scale(context, 10),
+                        horizontalPadding: (14).w,
+                        verticalPadding: (10).w,
                         onTap: isPending.value
                             ? null
                             : () => Navigator.of(context).pop(),
                       ),
                     ),
-                    SizedBox(width: S.scale(context, 12)),
+                    SizedBox(width: (12).w),
                     Expanded(
                       child: Game3DButton(
                         label: remaining >= 0
@@ -1153,8 +1153,8 @@ class _MysteryBoxBuyDialogState extends ConsumerState<MysteryBoxBuyDialog> {
                         textColor: remaining >= 0
                             ? t.primaryContent
                             : t.mutedText,
-                        horizontalPadding: S.scale(context, 14),
-                        verticalPadding: S.scale(context, 10),
+                        horizontalPadding: (14).w,
+                        verticalPadding: (10).w,
                         isLoading: isPending.value,
                         onTap: remaining < 0 || isPending.value
                             ? null
@@ -1184,7 +1184,7 @@ class _MysteryBoxBuyDialogState extends ConsumerState<MysteryBoxBuyDialog> {
                                         behavior: SnackBarBehavior.floating,
                                         shape: RoundedRectangleBorder(
                                           borderRadius: BorderRadius.circular(
-                                            S.scale(context, 12),
+                                            (12).w,
                                           ),
                                         ),
                                       ),
@@ -1207,7 +1207,7 @@ class _MysteryBoxBuyDialogState extends ConsumerState<MysteryBoxBuyDialog> {
                                         behavior: SnackBarBehavior.floating,
                                         shape: RoundedRectangleBorder(
                                           borderRadius: BorderRadius.circular(
-                                            S.scale(context, 12),
+                                            (12).w,
                                           ),
                                         ),
                                       ),

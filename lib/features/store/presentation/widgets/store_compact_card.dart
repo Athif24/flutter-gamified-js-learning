@@ -2,12 +2,12 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:google_fonts/google_fonts.dart';
-import '../../../../core/utils/responsive_utils.dart';
 import '../../../../shared/themes/theme_provider.dart';
 
 import '../../../../shared/widgets/game_3d_button.dart';
 import '../../../../core/utils/number_formatter.dart';
 import '../../data/models/store_model.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 const _typeBadgeColors = <String, Color>{
   'life_refill': Color(0xFFEF4444),
@@ -39,20 +39,20 @@ class StoreCompactCard extends ConsumerWidget {
     final canAfford = balance >= item.price;
 
     return Container(
-      padding: EdgeInsets.all(S.scale(context, 14)),
+      padding: EdgeInsets.all((14).w),
       decoration: BoxDecoration(
         color: t.bgSurface,
-        borderRadius: BorderRadius.circular(S.scale(context, 16)),
+        borderRadius: BorderRadius.circular((16).w),
         border: Border.all(
           color: t.textPrimary,
-          width: S.scale(context, 2),
+          width: (2).w,
         ),
         boxShadow: [
           BoxShadow(
             color: t.textPrimary,
             offset: Offset(
-              S.scale(context, 3),
-              S.scale(context, 3),
+              (3).w,
+              (3).w,
             ),
             blurRadius: 0,
           ),
@@ -65,55 +65,55 @@ class StoreCompactCard extends ConsumerWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Container(
-                width: S.scale(context, 44),
-                height: S.scale(context, 44),
+                width: (44).w,
+                height: (44).w,
                 decoration: BoxDecoration(
                   color: t.bgSurface2,
-                  borderRadius: BorderRadius.circular(S.scale(context, 10)),
+                  borderRadius: BorderRadius.circular((10).w),
                   border: Border.all(
                     color: t.textPrimary,
-                    width: S.scale(context, 1.5),
+                    width: (1.5).w,
                   ),
                 ),
                 child: Center(
                   child: item.icon.startsWith('http')
                       ? CachedNetworkImage(
                           imageUrl: item.icon,
-                          width: S.scale(context, 26),
-                          height: S.scale(context, 26),
+                          width: (26).w,
+                          height: (26).w,
                           fit: BoxFit.contain,
                           placeholder: (_, __) => ExcludeSemantics(
                             child: Icon(
                               Icons.inventory_2_rounded,
-                              size: S.scale(context, 22),
+                              size: (22).w,
                               color: t.mutedText,
                             ),
                           ),
                           errorWidget: (_, __, ___) => ExcludeSemantics(
                             child: Icon(
                               Icons.inventory_2_rounded,
-                              size: S.scale(context, 22),
+                              size: (22).w,
                               color: t.mutedText,
                             ),
                           ),
                         )
                       : Text(
                           item.icon,
-                          style: TextStyle(fontSize: S.scale(context, 22)),
+                          style: TextStyle(fontSize: (22).sp),
                         ),
                 ),
               ),
               const Spacer(),
               Container(
                 padding: EdgeInsets.symmetric(
-                  horizontal: S.scale(context, 5),
-                  vertical: S.scale(context, 2),
+                  horizontal: (5).w,
+                  vertical: (2).w,
                 ),
                 decoration: BoxDecoration(
                   color: (_typeBadgeColors[item.type] ?? t.mutedText)
                       .withValues(alpha: 0.15),
                   borderRadius:
-                      BorderRadius.circular(S.scale(context, 4)),
+                      BorderRadius.circular((4).w),
                   border: Border.all(
                     color: (_typeBadgeColors[item.type] ?? t.mutedText)
                         .withValues(alpha: 0.5),
@@ -125,7 +125,7 @@ class StoreCompactCard extends ConsumerWidget {
                     itemTypeLabels[item.type] ?? item.type,
                     style: GoogleFonts.nunito(
                       color: _typeBadgeColors[item.type] ?? t.mutedText,
-                      fontSize: S.scale(context, 9),
+                      fontSize: (9).sp,
                       fontWeight: FontWeight.w800,
                     ),
                   ),
@@ -133,7 +133,7 @@ class StoreCompactCard extends ConsumerWidget {
               ),
             ],
           ),
-          SizedBox(height: S.scale(context, 10)),
+          SizedBox(height: (10).w),
           FittedBox(
             fit: BoxFit.scaleDown,
             child: Text(
@@ -141,13 +141,13 @@ class StoreCompactCard extends ConsumerWidget {
               style: GoogleFonts.nunito(
                 color: t.textPrimary,
                 fontWeight: FontWeight.w800,
-                fontSize: S.scale(context, 13),
+                fontSize: (13).sp,
               ),
               maxLines: 2,
               overflow: TextOverflow.ellipsis,
             ),
           ),
-          SizedBox(height: S.scale(context, 3)),
+          SizedBox(height: (3).w),
           if (item.description != null && item.description!.isNotEmpty)
             FittedBox(
               fit: BoxFit.scaleDown,
@@ -155,7 +155,7 @@ class StoreCompactCard extends ConsumerWidget {
                 item.description!,
                 style: GoogleFonts.nunito(
                   color: t.mutedText,
-                  fontSize: S.scale(context, 10),
+                  fontSize: (10).sp,
                 ),
                 maxLines: 2,
                 overflow: TextOverflow.ellipsis,
@@ -168,7 +168,7 @@ class StoreCompactCard extends ConsumerWidget {
                 itemTypeDescriptions[item.type] ?? '',
                 style: GoogleFonts.nunito(
                   color: t.mutedText,
-                  fontSize: S.scale(context, 10),
+                  fontSize: (10).sp,
                 ),
                 maxLines: 2,
                 overflow: TextOverflow.ellipsis,
@@ -183,11 +183,11 @@ class StoreCompactCard extends ConsumerWidget {
                   ExcludeSemantics(
                     child: Icon(
                       Icons.diamond,
-                      size: S.scale(context, 12),
+                      size: (12).w,
                       color: t.info,
                     ),
                   ),
-                  SizedBox(width: S.scale(context, 3)),
+                  SizedBox(width: (3).w),
                   FittedBox(
                     fit: BoxFit.scaleDown,
                     child: Text(
@@ -195,7 +195,7 @@ class StoreCompactCard extends ConsumerWidget {
                       style: GoogleFonts.nunito(
                         color: t.textPrimary,
                         fontWeight: FontWeight.w800,
-                        fontSize: S.scale(context, 12),
+                        fontSize: (12).sp,
                       ),
                     ),
                   ),
@@ -209,8 +209,8 @@ class StoreCompactCard extends ConsumerWidget {
                   color: t.primary,
                   shadowColor: t.textPrimary,
                   textColor: t.primaryContent,
-                  horizontalPadding: S.scale(context, 10),
-                  verticalPadding: S.scale(context, 6),
+                  horizontalPadding: (10).w,
+                  verticalPadding: (6).w,
                   onTap: canAfford
                       ? () {
                           onBuy(item);

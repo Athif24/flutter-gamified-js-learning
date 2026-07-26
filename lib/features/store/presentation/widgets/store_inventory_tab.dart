@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:google_fonts/google_fonts.dart';
-import '../../../../core/utils/responsive_utils.dart';
 import '../../../../shared/themes/theme_provider.dart';
 import '../../../../shared/widgets/error_body.dart';
 import '../../../../core/utils/error_helper.dart';
@@ -17,6 +16,7 @@ import '../widgets/store_skeleton.dart';
 import '../widgets/store_empty_state.dart';
 import '../widgets/store_inventory_card.dart';
 import '../widgets/store_dialogs.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class StoreInventoryTab extends ConsumerStatefulWidget {
   const StoreInventoryTab({super.key});
@@ -48,7 +48,7 @@ class _StoreInventoryTabState extends ConsumerState<StoreInventoryTab> {
             backgroundColor: t.error,
             behavior: SnackBarBehavior.floating,
             shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(S.scale(context, 12)),
+              borderRadius: BorderRadius.circular((12).w),
             ),
           ),
         );
@@ -110,7 +110,7 @@ class _StoreInventoryTabState extends ConsumerState<StoreInventoryTab> {
             backgroundColor: t.error,
             behavior: SnackBarBehavior.floating,
             shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(S.scale(context, 12)),
+              borderRadius: BorderRadius.circular((12).w),
             ),
           ),
         );
@@ -163,10 +163,10 @@ class _StoreInventoryTabState extends ConsumerState<StoreInventoryTab> {
                     subtitle: 'Beli item di Shop untuk mulai mengumpulkan!',
                   )
                 : ListView.builder(
-                    padding: EdgeInsets.all(S.scale(context, 20)),
+                    padding: EdgeInsets.all((20).w),
                     itemCount: sorted.length,
                     itemBuilder: (_, i) => Padding(
-                      padding: EdgeInsets.only(bottom: S.scale(context, 14)),
+                      padding: EdgeInsets.only(bottom: (14).w),
                       child: StoreInventoryCard(
                         item: sorted[i],
                         t: t,

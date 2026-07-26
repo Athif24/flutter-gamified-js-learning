@@ -1,9 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:google_fonts/google_fonts.dart';
-import '../../../../core/utils/responsive_utils.dart';
-import '../../../../core/utils/number_formatter.dart';
+import 'package:google_fonts/google_fonts.dart';import '../../../../core/utils/number_formatter.dart';
 import '../../../../shared/themes/theme_provider.dart';
 import '../../../../shared/widgets/main_screen.dart';
 import '../../../profile/presentation/providers/profile_provider.dart';
@@ -14,6 +12,7 @@ import '../widgets/store_skeleton.dart';
 import '../widgets/store_shop_tab.dart';
 import '../widgets/store_inventory_tab.dart';
 import '../widgets/store_history_tab.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 // ════════════════════════════════════════════════════════════════════════════
 // MAIN STORE SCREEN
@@ -65,9 +64,9 @@ class _StoreScreenState extends ConsumerState<StoreScreen> {
             else
               Container(
                 padding: EdgeInsets.fromLTRB(
-                  S.scale(context, 20),
-                  S.scale(context, 16),
-                  S.scale(context, 20),
+                  (20).w,
+                  (16).w,
+                  (20).w,
                   0,
                 ),
                 color: t.bgPrimary,
@@ -75,22 +74,22 @@ class _StoreScreenState extends ConsumerState<StoreScreen> {
                   children: [
                     Container(
                       width: double.infinity,
-                      padding: EdgeInsets.all(S.scale(context, 24)),
+                      padding: EdgeInsets.all((24).w),
                       decoration: BoxDecoration(
                         color: t.primary,
                         borderRadius: BorderRadius.circular(
-                          S.scale(context, 24),
+                          (24).w,
                         ),
                         border: Border.all(
                           color: t.textPrimary,
-                          width: S.scale(context, 2),
+                          width: (2).w,
                         ),
                         boxShadow: [
                           BoxShadow(
                             color: t.textPrimary,
                             offset: Offset(
-                              S.scale(context, 3),
-                              S.scale(context, 3),
+                              (3).w,
+                              (3).w,
                             ),
                             blurRadius: 0,
                           ),
@@ -103,46 +102,46 @@ class _StoreScreenState extends ConsumerState<StoreScreen> {
                               ExcludeSemantics(
                                 child: Icon(
                                   Icons.shopping_cart_rounded,
-                                  size: S.scale(context, 24),
+                                  size: (24).w,
                                   color: t.primaryContent,
                                 ),
                               ),
-                              SizedBox(width: S.scale(context, 10)),
+                              SizedBox(width: (10).w),
                               FittedBox(
                                 fit: BoxFit.scaleDown,
                                 child: Text(
                                   'Store',
                                   style: GoogleFonts.nunito(
                                     color: t.primaryContent,
-                                    fontSize: S.scale(context, 24),
+                                    fontSize: (24).sp,
                                     fontWeight: FontWeight.w900,
                                   ),
                                 ).animate().fadeIn(),
                               ),
                             ],
                           ),
-                          SizedBox(height: S.scale(context, 4)),
+                          SizedBox(height: (4).w),
                           Align(
                             alignment: Alignment.centerLeft,
                             child: Text(
                               'Tukarkan jewels kamu dengan item-item berguna!',
                               style: GoogleFonts.nunito(
                                 color: t.primaryContent.withValues(alpha: 0.8),
-                                fontSize: S.scale(context, 14),
+                                fontSize: (14).sp,
                               ),
                             ).animate().fadeIn(delay: 150.ms),
                           ),
-                          SizedBox(height: S.scale(context, 14)),
+                          SizedBox(height: (14).w),
                           jewelsAsync.when(
                             loading: () => Container(
                               padding: EdgeInsets.symmetric(
-                                horizontal: S.scale(context, 20),
-                                vertical: S.scale(context, 12),
+                                horizontal: (20).w,
+                                vertical: (12).w,
                               ),
                               decoration: BoxDecoration(
                                 color: t.primaryContent.withValues(alpha: 0.15),
                                 borderRadius: BorderRadius.circular(
-                                  S.scale(context, 16),
+                                  (16).w,
                                 ),
                                 border: Border.all(
                                   color: t.primaryContent.withValues(
@@ -156,20 +155,20 @@ class _StoreScreenState extends ConsumerState<StoreScreen> {
                                   ExcludeSemantics(
                                     child: Icon(
                                       Icons.diamond,
-                                      size: S.scale(context, 24),
+                                      size: (24).w,
                                       color: t.info,
                                     ),
                                   ),
-                                  SizedBox(width: S.scale(context, 8)),
+                                  SizedBox(width: (8).w),
                                   Container(
-                                    width: S.scale(context, 60),
-                                    height: S.scale(context, 24),
+                                    width: (60).w,
+                                    height: (24).w,
                                     decoration: BoxDecoration(
                                       color: t.primaryContent.withValues(
                                         alpha: 0.3,
                                       ),
                                       borderRadius: BorderRadius.circular(
-                                        S.scale(context, 6),
+                                        (6).w,
                                       ),
                                     ),
                                   ),
@@ -178,13 +177,13 @@ class _StoreScreenState extends ConsumerState<StoreScreen> {
                             ),
                             error: (_, __) => Container(
                               padding: EdgeInsets.symmetric(
-                                horizontal: S.scale(context, 20),
-                                vertical: S.scale(context, 12),
+                                horizontal: (20).w,
+                                vertical: (12).w,
                               ),
                               decoration: BoxDecoration(
                                 color: t.primaryContent.withValues(alpha: 0.15),
                                 borderRadius: BorderRadius.circular(
-                                  S.scale(context, 16),
+                                  (16).w,
                                 ),
                                 border: Border.all(
                                   color: t.primaryContent.withValues(
@@ -198,17 +197,17 @@ class _StoreScreenState extends ConsumerState<StoreScreen> {
                                   ExcludeSemantics(
                                     child: Icon(
                                       Icons.diamond,
-                                      size: S.scale(context, 24),
+                                      size: (24).w,
                                       color: t.info,
                                     ),
                                   ),
-                                  SizedBox(width: S.scale(context, 8)),
+                                  SizedBox(width: (8).w),
                                   Text(
                                     '-',
                                     style: GoogleFonts.nunito(
                                       color: t.primaryContent,
                                       fontWeight: FontWeight.w900,
-                                      fontSize: S.scale(context, 24),
+                                      fontSize: (24).sp,
                                     ),
                                   ),
                                 ],
@@ -216,13 +215,13 @@ class _StoreScreenState extends ConsumerState<StoreScreen> {
                             ),
                             data: (j) => Container(
                               padding: EdgeInsets.symmetric(
-                                horizontal: S.scale(context, 20),
-                                vertical: S.scale(context, 12),
+                                horizontal: (20).w,
+                                vertical: (12).w,
                               ),
                               decoration: BoxDecoration(
                                 color: t.primaryContent.withValues(alpha: 0.15),
                                 borderRadius: BorderRadius.circular(
-                                  S.scale(context, 16),
+                                  (16).w,
                                 ),
                                 border: Border.all(
                                   color: t.primaryContent.withValues(
@@ -237,11 +236,11 @@ class _StoreScreenState extends ConsumerState<StoreScreen> {
                                   ExcludeSemantics(
                                     child: Icon(
                                       Icons.diamond,
-                                      size: S.scale(context, 24),
+                                      size: (24).w,
                                       color: t.info,
                                     ),
                                   ),
-                                  SizedBox(width: S.scale(context, 8)),
+                                  SizedBox(width: (8).w),
                                   Flexible(
                                     child: FittedBox(
                                       fit: BoxFit.scaleDown,
@@ -250,12 +249,12 @@ class _StoreScreenState extends ConsumerState<StoreScreen> {
                                         style: GoogleFonts.nunito(
                                           color: t.primaryContent,
                                           fontWeight: FontWeight.w900,
-                                          fontSize: S.scale(context, 24),
+                                          fontSize: (24).sp,
                                         ),
                                       ),
                                     ),
                                   ),
-                                  SizedBox(width: S.scale(context, 4)),
+                                  SizedBox(width: (4).w),
                                   if (maxJewels > 0) ...[
                                     Text(
                                       '/ ${formatNumber(maxJewels)}',
@@ -264,10 +263,10 @@ class _StoreScreenState extends ConsumerState<StoreScreen> {
                                           alpha: 0.7,
                                         ),
                                         fontWeight: FontWeight.w700,
-                                        fontSize: S.scale(context, 12),
+                                        fontSize: (12).sp,
                                       ),
                                     ),
-                                    SizedBox(width: S.scale(context, 8)),
+                                    SizedBox(width: (8).w),
                                   ],
                                   Text(
                                     'JEWELS',
@@ -276,8 +275,8 @@ class _StoreScreenState extends ConsumerState<StoreScreen> {
                                         alpha: 0.6,
                                       ),
                                       fontWeight: FontWeight.w800,
-                                      fontSize: S.scale(context, 12),
-                                      letterSpacing: S.scale(context, 1.2),
+                                      fontSize: (12).sp,
+                                      letterSpacing: (1.2).w,
                                     ),
                                   ),
                                 ],
@@ -287,16 +286,16 @@ class _StoreScreenState extends ConsumerState<StoreScreen> {
                         ],
                       ),
                     ),
-                    SizedBox(height: S.scale(context, 14)),
+                    SizedBox(height: (14).w),
 
                     // Tabs
                     SizedBox(
-                      height: S.scale(context, 40),
+                      height: (40).w,
                       child: ListView.separated(
                         scrollDirection: Axis.horizontal,
                         itemCount: 3,
                         separatorBuilder: (_, __) =>
-                            SizedBox(width: S.scale(context, 8)),
+                            SizedBox(width: (8).w),
                         itemBuilder: (_, i) {
                           final icons = [
                             Icons.shopping_cart_rounded,
@@ -315,24 +314,24 @@ class _StoreScreenState extends ConsumerState<StoreScreen> {
                         },
                       ),
                     ),
-                    SizedBox(height: S.scale(context, 10)),
+                    SizedBox(height: (10).w),
                     Container(
-                      height: S.scale(context, 2),
+                      height: (2).w,
                       decoration: BoxDecoration(
                         color: t.border.withValues(alpha: 80 / 255),
                         boxShadow: [
                           BoxShadow(
                             color: t.textPrimary,
                             offset: Offset(
-                              S.scale(context, 3),
-                              S.scale(context, 3),
+                              (3).w,
+                              (3).w,
                             ),
                             blurRadius: 0,
                           ),
                         ],
                       ),
                     ),
-                    SizedBox(height: S.scale(context, 14)),
+                    SizedBox(height: (14).w),
                   ],
                 ),
               ),

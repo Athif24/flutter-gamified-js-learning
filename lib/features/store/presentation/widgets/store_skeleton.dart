@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
-import '../../../../core/utils/responsive_utils.dart';
 import '../../../../shared/themes/theme_provider.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class StoreSkeleton extends StatelessWidget {
   final BloomTheme t;
@@ -20,7 +20,7 @@ class StoreSkeleton extends StatelessWidget {
       _ => <Widget>[],
     };
     return Padding(
-      padding: EdgeInsets.all(S.scale(context, 20)),
+      padding: EdgeInsets.all((20).w),
       child: SingleChildScrollView(child: Column(children: items)),
     );
   }
@@ -30,29 +30,29 @@ class StoreSkeleton extends StatelessWidget {
       Row(
             children: [
               _box(c: c, size: 20, color: shimmerColor),
-              SizedBox(width: S.scale(c, 8)),
+              SizedBox(width: (8).w),
               _box(c: c, width: 100, height: 16, color: shimmerColor),
             ],
           )
           .animate(onPlay: (p) => p.repeat())
           .shimmer(duration: 1200.ms, color: shimmerColor),
-      SizedBox(height: S.scale(c, 12)),
+      SizedBox(height: (12).w),
       SizedBox(
-        height: S.scale(c, 300),
+        height: (300).w,
         child: ListView.separated(
           scrollDirection: Axis.horizontal,
           itemCount: 2,
-          separatorBuilder: (_, __) => SizedBox(width: S.scale(c, 14)),
+          separatorBuilder: (_, __) => SizedBox(width: (14).w),
           itemBuilder: (_, __) =>
               Container(
-                    width: S.scale(c, 240),
-                    height: S.scale(c, 300),
+                    width: (240).w,
+                    height: (300).w,
                     decoration: BoxDecoration(
                       color: t.bgSurface,
-                      borderRadius: BorderRadius.circular(S.scale(c, 18)),
+                      borderRadius: BorderRadius.circular((18).w),
                       border: Border.all(
                         color: t.textPrimary,
-                        width: S.scale(c, 2),
+                        width: (2).w,
                       ),
                     ),
                   )
@@ -60,11 +60,11 @@ class StoreSkeleton extends StatelessWidget {
                   .shimmer(duration: 1200.ms, color: shimmerColor),
         ),
       ),
-      SizedBox(height: S.scale(c, 24)),
+      SizedBox(height: (24).w),
       _box(c: c, width: 60, height: 16, color: shimmerColor)
           .animate(onPlay: (p) => p.repeat())
           .shimmer(duration: 1200.ms, color: shimmerColor),
-      SizedBox(height: S.scale(c, 12)),
+      SizedBox(height: (12).w),
       LayoutBuilder(
         builder: (_, constraints) {
           final crossAxisCount = constraints.maxWidth > 600
@@ -75,8 +75,8 @@ class StoreSkeleton extends StatelessWidget {
             physics: const NeverScrollableScrollPhysics(),
             gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
               crossAxisCount: crossAxisCount,
-              mainAxisSpacing: S.scale(c, 14),
-              crossAxisSpacing: S.scale(c, 14),
+              mainAxisSpacing: (14).w,
+              crossAxisSpacing: (14).w,
               childAspectRatio: _cardAspectRatio,
             ),
             itemCount: 4,
@@ -84,10 +84,10 @@ class StoreSkeleton extends StatelessWidget {
                 Container(
                       decoration: BoxDecoration(
                         color: t.bgSurface,
-                        borderRadius: BorderRadius.circular(S.scale(ctx, 18)),
+                        borderRadius: BorderRadius.circular((18).w),
                         border: Border.all(
                           color: t.textPrimary,
-                          width: S.scale(ctx, 2),
+                          width: (2).w,
                         ),
                       ),
                     )
@@ -104,20 +104,20 @@ class StoreSkeleton extends StatelessWidget {
       _box(c: c, width: 100, height: 16, color: shimmerColor)
           .animate(onPlay: (p) => p.repeat())
           .shimmer(duration: 1200.ms, color: shimmerColor),
-      SizedBox(height: S.scale(c, 12)),
+      SizedBox(height: (12).w),
       ...List.generate(
         4,
         (i) => Padding(
-          padding: EdgeInsets.only(bottom: S.scale(c, 14)),
+          padding: EdgeInsets.only(bottom: (14).w),
           child:
               Container(
-                    height: S.scale(c, 120),
+                    height: (120).w,
                     decoration: BoxDecoration(
                       color: t.bgSurface,
-                      borderRadius: BorderRadius.circular(S.scale(c, 18)),
+                      borderRadius: BorderRadius.circular((18).w),
                       border: Border.all(
                         color: t.textPrimary,
-                        width: S.scale(c, 2),
+                        width: (2).w,
                       ),
                     ),
                   )
@@ -133,27 +133,27 @@ class StoreSkeleton extends StatelessWidget {
       Row(
             children: [
               _box(c: c, size: 16, color: shimmerColor),
-              SizedBox(width: S.scale(c, 6)),
+              SizedBox(width: (6).w),
               _box(c: c, width: 50, height: 14, color: shimmerColor),
-              SizedBox(width: S.scale(c, 8)),
+              SizedBox(width: (8).w),
               _box(c: c, width: 120, height: 36, color: shimmerColor),
             ],
           )
           .animate(onPlay: (p) => p.repeat())
           .shimmer(duration: 1200.ms, color: shimmerColor),
-      SizedBox(height: S.scale(c, 16)),
+      SizedBox(height: (16).w),
       Container(
             decoration: BoxDecoration(
               color: t.bgSurface,
-              borderRadius: BorderRadius.circular(S.scale(c, 16)),
-              border: Border.all(color: t.textPrimary, width: S.scale(c, 2)),
+              borderRadius: BorderRadius.circular((16).w),
+              border: Border.all(color: t.textPrimary, width: (2).w),
             ),
             child: Column(
               children: [
                 Container(
-                  height: S.scale(c, 40),
+                  height: (40).w,
                   color: t.bgSurface2,
-                  padding: EdgeInsets.symmetric(horizontal: S.scale(c, 16)),
+                  padding: EdgeInsets.symmetric(horizontal: (16).w),
                   child: Row(
                     children: [
                       Expanded(
@@ -174,8 +174,8 @@ class StoreSkeleton extends StatelessWidget {
                 ...List.generate(
                   5,
                   (i) => Container(
-                    height: S.scale(c, 48),
-                    padding: EdgeInsets.symmetric(horizontal: S.scale(c, 16)),
+                    height: (48).w,
+                    padding: EdgeInsets.symmetric(horizontal: (16).w),
                     decoration: BoxDecoration(
                       border: Border(
                         top: BorderSide(
@@ -219,11 +219,11 @@ class StoreSkeleton extends StatelessWidget {
     final w = size ?? width ?? 50;
     final h = size ?? height ?? 12;
     return Container(
-      height: S.scale(c, h),
-      width: S.scale(c, w),
+      height: (h).w,
+      width: (w).w,
       decoration: BoxDecoration(
         color: color,
-        borderRadius: BorderRadius.circular(S.scale(c, 4)),
+        borderRadius: BorderRadius.circular((4).w),
       ),
     );
   }
@@ -242,9 +242,9 @@ class StoreHeaderSkeleton extends StatelessWidget {
     final shimmerColor = t.bgSurface3;
     return Container(
       padding: EdgeInsets.fromLTRB(
-        S.scale(context, 20),
-        S.scale(context, 16),
-        S.scale(context, 20),
+        (20).w,
+        (16).w,
+        (20).w,
         0,
       ),
       color: t.bgPrimary,
@@ -252,18 +252,18 @@ class StoreHeaderSkeleton extends StatelessWidget {
         children: [
           Container(
             width: double.infinity,
-            padding: EdgeInsets.all(S.scale(context, 24)),
+            padding: EdgeInsets.all((24).w),
             decoration: BoxDecoration(
               color: t.bgSurface,
-              borderRadius: BorderRadius.circular(S.scale(context, 24)),
+              borderRadius: BorderRadius.circular((24).w),
               border: Border.all(
                 color: t.textPrimary,
-                width: S.scale(context, 2),
+                width: (2).w,
               ),
               boxShadow: [
                 BoxShadow(
                   color: t.textPrimary,
-                  offset: Offset(S.scale(context, 3), S.scale(context, 3)),
+                  offset: Offset((3).w, (3).w),
                   blurRadius: 0,
                 ),
               ],
@@ -274,7 +274,7 @@ class StoreHeaderSkeleton extends StatelessWidget {
                 Row(
                       children: [
                         _headerBox(c: context, s: 24, color: shimmerColor),
-                        SizedBox(width: S.scale(context, 10)),
+                        SizedBox(width: (10).w),
                         _headerBox(
                           c: context,
                           w: 80,
@@ -285,21 +285,21 @@ class StoreHeaderSkeleton extends StatelessWidget {
                     )
                     .animate(onPlay: (p) => p.repeat())
                     .shimmer(duration: 1200.ms, color: shimmerColor),
-                SizedBox(height: S.scale(context, 8)),
+                SizedBox(height: (8).w),
                 _headerBox(c: context, w: 200, h: 14, color: shimmerColor)
                     .animate(onPlay: (p) => p.repeat())
                     .shimmer(duration: 1200.ms, color: shimmerColor),
-                SizedBox(height: S.scale(context, 14)),
+                SizedBox(height: (14).w),
                 Container(
                       width: double.infinity,
                       padding: EdgeInsets.symmetric(
-                        horizontal: S.scale(context, 20),
-                        vertical: S.scale(context, 12),
+                        horizontal: (20).w,
+                        vertical: (12).w,
                       ),
                       decoration: BoxDecoration(
                         color: t.bgSurface2.withValues(alpha: 0.5),
                         borderRadius: BorderRadius.circular(
-                          S.scale(context, 16),
+                          (16).w,
                         ),
                         border: Border.all(
                           color: t.textPrimary.withValues(alpha: 0.3),
@@ -309,7 +309,7 @@ class StoreHeaderSkeleton extends StatelessWidget {
                         mainAxisSize: MainAxisSize.min,
                         children: [
                           _headerBox(c: context, s: 24, color: shimmerColor),
-                          SizedBox(width: S.scale(context, 8)),
+                          SizedBox(width: (8).w),
                           _headerBox(
                             c: context,
                             w: 80,
@@ -324,20 +324,20 @@ class StoreHeaderSkeleton extends StatelessWidget {
               ],
             ),
           ),
-          SizedBox(height: S.scale(context, 14)),
+          SizedBox(height: (14).w),
           SizedBox(
-                height: S.scale(context, 40),
+                height: (40).w,
                 child: Row(
                   children: [
                     for (int i = 0; i < 3; i++) ...[
-                      if (i > 0) SizedBox(width: S.scale(context, 8)),
+                      if (i > 0) SizedBox(width: (8).w),
                       Container(
-                        width: S.scale(context, 100),
-                        height: S.scale(context, 40),
+                        width: (100).w,
+                        height: (40).w,
                         decoration: BoxDecoration(
                           color: t.bgSurface2,
                           borderRadius: BorderRadius.circular(
-                            S.scale(context, 12),
+                            (12).w,
                           ),
                         ),
                       ),
@@ -347,12 +347,12 @@ class StoreHeaderSkeleton extends StatelessWidget {
               )
               .animate(onPlay: (p) => p.repeat())
               .shimmer(duration: 1200.ms, color: shimmerColor),
-          SizedBox(height: S.scale(context, 10)),
+          SizedBox(height: (10).w),
           Container(
-            height: S.scale(context, 2),
+            height: (2).w,
             decoration: BoxDecoration(color: t.bgSurface2),
           ),
-          SizedBox(height: S.scale(context, 14)),
+          SizedBox(height: (14).w),
         ],
       ),
     );
@@ -368,11 +368,11 @@ class StoreHeaderSkeleton extends StatelessWidget {
     final width = s ?? w ?? 50;
     final height = s ?? h ?? 12;
     return Container(
-      width: S.scale(c, width),
-      height: S.scale(c, height),
+      width: (width).w,
+      height: (height).w,
       decoration: BoxDecoration(
         color: color,
-        borderRadius: BorderRadius.circular(S.scale(c, 6)),
+        borderRadius: BorderRadius.circular((6).w),
       ),
     );
   }

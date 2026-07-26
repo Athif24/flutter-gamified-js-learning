@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
-import '../../../../core/utils/responsive_utils.dart';
 import '../../../../shared/themes/theme_provider.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class StoreEmptyState extends StatelessWidget {
   final BloomTheme t;
@@ -25,10 +25,10 @@ class StoreEmptyState extends StatelessWidget {
             fit: BoxFit.scaleDown,
             child: Text(
               emoji,
-              style: TextStyle(fontSize: S.scale(context, 56)),
+              style: TextStyle(fontSize: (56).sp),
             ),
           ),
-          SizedBox(height: S.scale(context, 14)),
+          SizedBox(height: (14).w),
           FittedBox(
             fit: BoxFit.scaleDown,
             child: Text(
@@ -36,19 +36,19 @@ class StoreEmptyState extends StatelessWidget {
               style: GoogleFonts.nunito(
                 color: t.textPrimary,
                 fontWeight: FontWeight.w700,
-                fontSize: S.scale(context, 16),
+                fontSize: (16).sp,
               ),
             ),
           ),
           if (subtitle.isNotEmpty) ...[
-            SizedBox(height: S.scale(context, 6)),
+            SizedBox(height: (6).w),
             FittedBox(
               fit: BoxFit.scaleDown,
               child: Text(
                 subtitle,
                 style: GoogleFonts.nunito(
                   color: t.mutedText,
-                  fontSize: S.scale(context, 13),
+                  fontSize: (13).sp,
                 ),
                 textAlign: TextAlign.center,
               ),
