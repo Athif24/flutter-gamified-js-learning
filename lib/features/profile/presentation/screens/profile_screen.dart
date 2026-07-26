@@ -1,7 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
-import '../../../../core/utils/responsive_utils.dart';
-import '../../../../shared/themes/theme_provider.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';import '../../../../shared/themes/theme_provider.dart';
 import '../../data/models/profile_model.dart';
 import '../widgets/profile_skeleton.dart';
 import '../../../../shared/widgets/main_screen.dart';
@@ -16,6 +14,7 @@ import '../widgets/profile_recent_activity.dart';
 import '../widgets/profile_account_section.dart';
 import '../widgets/profile_dialogs.dart';
 import '../widgets/profile_notification_section.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class ProfileScreen extends ConsumerStatefulWidget {
   const ProfileScreen({super.key});
@@ -41,10 +40,10 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
       child: SingleChildScrollView(
         physics: const AlwaysScrollableScrollPhysics(),
         padding: EdgeInsets.fromLTRB(
-          S.scale(context, 20),
-          S.scale(context, 20),
-          S.scale(context, 20),
-          S.scale(context, 40),
+          (20).w,
+          (20).w,
+          (20).w,
+          (40).w,
         ),
         child: Column(
           children: [
@@ -54,9 +53,9 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
               ref: ref,
               onEditProfile: () => showEditProfile(context, ref, t, profile),
             ),
-            SizedBox(height: S.scale(context, 16)),
+            SizedBox(height: (16).w),
             ProfileStatsGrid(t: t, profile: profile),
-            SizedBox(height: S.scale(context, 16)),
+            SizedBox(height: (16).w),
             LayoutBuilder(
               builder: (_, constraints) {
                 final isTablet = constraints.maxWidth > 600;
@@ -67,7 +66,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                       Expanded(
                         child: ProfileLearningSummary(t: t, profile: profile),
                       ),
-                      SizedBox(width: S.scale(context, 16)),
+                      SizedBox(width: (16).w),
                       Expanded(
                         child: ProfileRecentActivity(
                           t: t,
@@ -80,15 +79,15 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                 return Column(
                   children: [
                     ProfileLearningSummary(t: t, profile: profile),
-                    SizedBox(height: S.scale(context, 16)),
+                    SizedBox(height: (16).w),
                     ProfileRecentActivity(t: t, entries: profile.recentXp),
                   ],
                 );
               },
             ),
-            SizedBox(height: S.scale(context, 16)),
+            SizedBox(height: (16).w),
             ProfileNotificationSection(t: t),
-            SizedBox(height: S.scale(context, 16)),
+            SizedBox(height: (16).w),
             ProfileAccountSection(
               t: t,
               email: profile.email,

@@ -6,12 +6,11 @@ import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_bounceable/flutter_bounceable.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:google_fonts/google_fonts.dart';
-
-import '../../../../core/utils/responsive_utils.dart';
 import '../../../../shared/themes/theme_provider.dart';
 
 import '../../data/models/profile_model.dart';
 import 'theme_picker_sheet.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class ProfileHeroCard extends StatelessWidget {
   final BloomTheme t;
@@ -36,15 +35,15 @@ class ProfileHeroCard extends StatelessWidget {
       children: [
         Container(
           width: double.infinity,
-          padding: EdgeInsets.all(S.scale(context, 24)),
+          padding: EdgeInsets.all((24).w),
           decoration: BoxDecoration(
             color: t.primary,
-            borderRadius: BorderRadius.circular(S.scale(context, 24)),
-            border: Border.all(color: t.textPrimary, width: S.scale(context, 2)),
+            borderRadius: BorderRadius.circular((24).w),
+            border: Border.all(color: t.textPrimary, width: (2).w),
             boxShadow: [
               BoxShadow(
                 color: t.textPrimary,
-                offset: Offset(S.scale(context, 3), S.scale(context, 3)),
+                offset: Offset((3).w, (3).w),
                 blurRadius: 0,
               ),
             ],
@@ -55,18 +54,18 @@ class ProfileHeroCard extends StatelessWidget {
               Container(
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
-                  border: Border.all(color: t.textPrimary, width: S.scale(context, 3)),
+                  border: Border.all(color: t.textPrimary, width: (3).w),
                 ),
                 child: _ProfileAvatar(
                   avatarUrl: profile.avatar,
                   initials: initials,
-                  radius: S.scale(context, 40).roundToDouble(),
+                  radius: (40).w.roundToDouble(),
                   bgColor: t.bgSurface.withValues(alpha: 0.3),
                   textColor: t.primary,
-                  fontSize: S.font(context, 28),
+                  fontSize: (28).sp,
                 ),
               ),
-              SizedBox(height: S.scale(context, 20)),
+              SizedBox(height: (20).w),
               FittedBox(
                 fit: BoxFit.scaleDown,
                 alignment: Alignment.centerLeft,
@@ -74,12 +73,12 @@ class ProfileHeroCard extends StatelessWidget {
                   profile.name,
                   style: GoogleFonts.nunito(
                     color: t.primaryContent,
-                    fontSize: S.font(context, 24),
+                    fontSize: (24).sp,
                     fontWeight: FontWeight.w900,
                   ),
                 ),
               ),
-              SizedBox(height: S.scale(context, 6)),
+              SizedBox(height: (6).w),
               FittedBox(
                 fit: BoxFit.scaleDown,
                 alignment: Alignment.centerLeft,
@@ -87,57 +86,57 @@ class ProfileHeroCard extends StatelessWidget {
                   profile.email,
                   style: GoogleFonts.nunito(
                     color: t.primaryContent.withValues(alpha: 0.8),
-                    fontSize: S.font(context, 14),
+                    fontSize: (14).sp,
                   ),
                 ),
               ),
-              SizedBox(height: S.scale(context, 6)),
+              SizedBox(height: (6).w),
               Wrap(
-                spacing: S.scale(context, 8),
-                runSpacing: S.scale(context, 6),
+                spacing: (8).w,
+                runSpacing: (6).w,
                 children: [
                   if (profile.levelTitle.isNotEmpty)
                     Container(
                       padding: EdgeInsets.symmetric(
-                        horizontal: S.scale(context, 12),
-                        vertical: S.scale(context, 4),
+                        horizontal: (12).w,
+                        vertical: (4).w,
                       ),
                       decoration: BoxDecoration(
                         color: t.bgSurface.withValues(alpha: 0.2),
-                        borderRadius: BorderRadius.circular(S.scale(context, 50)),
+                        borderRadius: BorderRadius.circular((50).w),
                       ),
                       child: Text(
                         profile.levelTitle,
                         style: GoogleFonts.nunito(
                           color: t.primaryContent,
-                          fontSize: S.font(context, 12),
+                          fontSize: (12).sp,
                           fontWeight: FontWeight.w800,
                         ),
                       ),
                     ),
                   Container(
                     padding: EdgeInsets.symmetric(
-                      horizontal: S.scale(context, 12),
-                      vertical: S.scale(context, 4),
+                      horizontal: (12).w,
+                      vertical: (4).w,
                     ),
                     decoration: BoxDecoration(
                       color: t.bgSurface.withValues(alpha: 0.1),
-                      borderRadius: BorderRadius.circular(S.scale(context, 50)),
+                      borderRadius: BorderRadius.circular((50).w),
                     ),
                     child: Row(
                       mainAxisSize: MainAxisSize.min,
                       children: [
                         ExcludeSemantics(child: Icon(
                           Icons.calendar_today_rounded,
-                          size: S.scale(context, 12),
+                          size: (12).w,
                           color: t.primaryContent.withValues(alpha: 0.8),
                         )),
-                        SizedBox(width: S.scale(context, 4)),
+                        SizedBox(width: (4).w),
                         Text(
                           'Bergabung ${profile.daysSinceJoined} hari lalu',
                           style: GoogleFonts.nunito(
                             color: t.primaryContent.withValues(alpha: 0.8),
-                            fontSize: S.font(context, 12),
+                            fontSize: (12).sp,
                             fontWeight: FontWeight.w700,
                           ),
                         ),
@@ -146,7 +145,7 @@ class ProfileHeroCard extends StatelessWidget {
                   ),
                 ],
               ),
-              SizedBox(height: S.scale(context, 20)),
+              SizedBox(height: (20).w),
               Semantics(
                 button: true,
                 label: 'Edit profil',
@@ -158,17 +157,17 @@ class ProfileHeroCard extends StatelessWidget {
                 child: Container(
                   width: double.infinity,
                   padding: EdgeInsets.symmetric(
-                    horizontal: S.scale(context, 16),
-                    vertical: S.scale(context, 8),
+                    horizontal: (16).w,
+                    vertical: (8).w,
                   ),
                   decoration: BoxDecoration(
                     color: t.secondary,
-                    borderRadius: BorderRadius.circular(S.scale(context, 10)),
-                    border: Border.all(color: t.textPrimary, width: S.scale(context, 2)),
+                    borderRadius: BorderRadius.circular((10).w),
+                    border: Border.all(color: t.textPrimary, width: (2).w),
                     boxShadow: [
                       BoxShadow(
                         color: t.textPrimary,
-                        offset: Offset(S.scale(context, 2), S.scale(context, 2)),
+                        offset: Offset((2).w, (2).w),
                         blurRadius: 0,
                       ),
                     ],
@@ -179,14 +178,14 @@ class ProfileHeroCard extends StatelessWidget {
                       Icon(
                         Icons.edit_outlined,
                         color: t.secondaryContent,
-                        size: S.scale(context, 16),
+                        size: (16).w,
                       ),
-                      SizedBox(width: S.scale(context, 6)),
+                      SizedBox(width: (6).w),
                       Text(
                         'Edit Profile',
                         style: GoogleFonts.nunito(
                           color: t.secondaryContent,
-                          fontSize: S.font(context, 14),
+                          fontSize: (14).sp,
                           fontWeight: FontWeight.w800,
                         ),
                       ),
@@ -199,14 +198,14 @@ class ProfileHeroCard extends StatelessWidget {
           ),
         ),
         Positioned(
-          right: -S.scale(context, 48),
-          top: -S.scale(context, 48),
+          right: -(48).w,
+          top: -(48).w,
           child: IgnorePointer(
             child: ImageFiltered(
-              imageFilter: ImageFilter.blur(sigmaX: S.scale(context, 48), sigmaY: S.scale(context, 48)),
+              imageFilter: ImageFilter.blur(sigmaX: (48).w, sigmaY: (48).w),
               child: Container(
-                width: S.scale(context, 192),
-                height: S.scale(context, 192),
+                width: (192).w,
+                height: (192).w,
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
                   color: t.bgSurface.withValues(alpha: 0.08),
@@ -216,14 +215,14 @@ class ProfileHeroCard extends StatelessWidget {
           ),
         ),
         Positioned(
-          left: -S.scale(context, 32),
-          bottom: -S.scale(context, 32),
+          left: -(32).w,
+          bottom: -(32).w,
           child: IgnorePointer(
             child: ImageFiltered(
-              imageFilter: ImageFilter.blur(sigmaX: S.scale(context, 24), sigmaY: S.scale(context, 24)),
+              imageFilter: ImageFilter.blur(sigmaX: (24).w, sigmaY: (24).w),
               child: Container(
-                width: S.scale(context, 128),
-                height: S.scale(context, 128),
+                width: (128).w,
+                height: (128).w,
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
                   color: t.textHint.withValues(alpha: 0.08),
@@ -233,8 +232,8 @@ class ProfileHeroCard extends StatelessWidget {
           ),
         ),
         Positioned(
-          right: S.scale(context, 12),
-          top: S.scale(context, 12),
+          right: (12).w,
+          top: (12).w,
           child: Semantics(
             button: true,
             label: 'Pilih tema',
@@ -244,16 +243,16 @@ class ProfileHeroCard extends StatelessWidget {
             },
             hitTestBehavior: HitTestBehavior.opaque,
             child: Container(
-              width: S.scale(context, 36),
-              height: S.scale(context, 36),
+              width: (36).w,
+              height: (36).w,
               decoration: BoxDecoration(
                 color: t.bgSurface.withValues(alpha: 0.7),
-                borderRadius: BorderRadius.circular(S.scale(context, 10)),
-                border: Border.all(color: t.textPrimary, width: S.scale(context, 2)),
+                borderRadius: BorderRadius.circular((10).w),
+                border: Border.all(color: t.textPrimary, width: (2).w),
                 boxShadow: [
                   BoxShadow(
                     color: t.textPrimary,
-                    offset: Offset(S.scale(context, 2), S.scale(context, 2)),
+                    offset: Offset((2).w, (2).w),
                     blurRadius: 0,
                   ),
                 ],
@@ -261,7 +260,7 @@ class ProfileHeroCard extends StatelessWidget {
               child: Icon(
                 Icons.palette_rounded,
                 color: t.textPrimary,
-                size: S.scale(context, 18),
+                size: (18).w,
               ),
             ),
           ),

@@ -4,9 +4,9 @@ import 'dart:typed_data';
 import 'package:crop_your_image/crop_your_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import '../../../../core/utils/responsive_utils.dart';
 import '../../../../shared/themes/theme_provider.dart';
 import '../../../../shared/widgets/game_3d_button.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 
 class CropScreen extends ConsumerStatefulWidget {
@@ -62,13 +62,13 @@ class _CropScreenState extends ConsumerState<CropScreen> {
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    ExcludeSemantics(child: Icon(Icons.broken_image_rounded, color: t.mutedText, size: S.scale(context, 48))),
-                    SizedBox(height: S.scale(context, 16)),
+                    ExcludeSemantics(child: Icon(Icons.broken_image_rounded, color: t.mutedText, size: (48).w)),
+                    SizedBox(height: (16).w),
                     Text(
                       'Gagal memuat gambar',
-                      style: TextStyle(color: t.mutedText, fontSize: S.font(context, 14)),
+                      style: TextStyle(color: t.mutedText, fontSize: (14).sp),
                     ),
-                    SizedBox(height: S.scale(context, 16)),
+                    SizedBox(height: (16).w),
                     Game3DButton(
                       label: 'Kembali',
                       color: t.primary,
@@ -108,7 +108,7 @@ class _CropScreenState extends ConsumerState<CropScreen> {
                         ),
                       ),
                       Padding(
-                        padding: EdgeInsets.fromLTRB(S.scale(context, 24), S.scale(context, 16), S.scale(context, 24), S.scale(context, 24)),
+                        padding: EdgeInsets.fromLTRB((24).w, (16).w, (24).w, (24).w),
                         child: Row(
                           children: [
                             Expanded(
@@ -117,20 +117,20 @@ class _CropScreenState extends ConsumerState<CropScreen> {
                                 color: t.bgSurface,
                                 shadowColor: t.textPrimary,
                                 textColor: t.textPrimary,
-                                horizontalPadding: S.scale(context, 16),
-                                verticalPadding: S.scale(context, 13),
+                                horizontalPadding: (16).w,
+                                verticalPadding: (13).w,
                                 onTap: () => Navigator.pop(context),
                               ),
                             ),
-                            SizedBox(width: S.scale(context, 16)),
+                            SizedBox(width: (16).w),
                             Expanded(
                               child: Game3DButton(
                                 label: 'Simpan',
                                 color: t.primary,
                                 shadowColor: t.textPrimary,
                                 textColor: t.primaryContent,
-                                horizontalPadding: S.scale(context, 16),
-                                verticalPadding: S.scale(context, 13),
+                                horizontalPadding: (16).w,
+                                verticalPadding: (13).w,
                                 isLoading: _isCropping,
                                 onTap: _isCropping ? null : () {
                                   setState(() => _isCropping = true);

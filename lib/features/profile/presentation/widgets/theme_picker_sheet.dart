@@ -3,9 +3,7 @@ import 'package:flutter_bounceable/flutter_bounceable.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../../../../shared/themes/theme_provider.dart';
-
-import '../../../../core/utils/responsive_utils.dart';
-
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 void showThemePicker(BuildContext context, WidgetRef ref) {
   final t = ref.read(currentThemeProvider);
   final currentId = t.id;
@@ -53,45 +51,45 @@ class _ThemePickerSheetState extends ConsumerState<_ThemePickerSheet> {
         return Container(
           decoration: BoxDecoration(
             color: t.bgSurface,
-            borderRadius: BorderRadius.vertical(top: Radius.circular(S.scale(context, 24))),
-            border: Border.all(color: t.textPrimary, width: S.scale(context, 2)),
+            borderRadius: BorderRadius.vertical(top: Radius.circular((24).w)),
+            border: Border.all(color: t.textPrimary, width: (2).w),
           ),
           child: Column(
             children: [
               Container(
-                height: S.scale(context, 48),
+                height: (48).w,
                 alignment: Alignment.center,
                 child: Container(
-                  width: S.scale(context, 48),
-                  height: S.scale(context, 6),
+                  width: (48).w,
+                  height: (6).w,
                   decoration: BoxDecoration(
                     color: t.mutedText,
-                    borderRadius: BorderRadius.circular(S.scale(context, 3)),
+                    borderRadius: BorderRadius.circular((3).w),
                     boxShadow: [
                       BoxShadow(
                         color: t.mutedText.withValues(alpha: 0.3),
-                        blurRadius: S.scale(context, 4),
-                        offset: Offset(0, S.scale(context, 2)),
+                        blurRadius: (4).w,
+                        offset: Offset(0, (2).w),
                       ),
                     ],
                   ),
                 ),
               ),
-              SizedBox(height: S.scale(context, 8)),
+              SizedBox(height: (8).w),
               _TabBar(
                 isLight: _showLight,
                 onToggle: (v) => setState(() => _showLight = v),
               ),
-              SizedBox(height: S.scale(context, 12)),
+              SizedBox(height: (12).w),
               Expanded(
                 child: GridView.builder(
                   controller: scrollController,
-                  padding: EdgeInsets.fromLTRB(S.scale(context, 16), S.scale(context, 8), S.scale(context, 16), S.scale(context, 24)),
+                  padding: EdgeInsets.fromLTRB((16).w, (8).w, (16).w, (24).w),
                   gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                    crossAxisCount: S.isTablet(context) ? 5 : 4,
-                    mainAxisSpacing: S.scale(context, 12),
-                    crossAxisSpacing: S.scale(context, 12),
-                    childAspectRatio: S.isTablet(context) ? 0.9 : 0.85,
+                    crossAxisCount: MediaQuery.of(context).size.shortestSide >= 600 ? 5 : 4,
+                    mainAxisSpacing: (12).w,
+                    crossAxisSpacing: (12).w,
+                    childAspectRatio: MediaQuery.of(context).size.shortestSide >= 600 ? 0.9 : 0.85,
                   ),
                   itemCount: themes.length,
                   itemBuilder: (_, i) => _CirclePreview(
@@ -122,11 +120,11 @@ class _TabBar extends ConsumerWidget {
     final t = ref.watch(currentThemeProvider);
 
     return Container(
-      margin: EdgeInsets.symmetric(horizontal: S.scale(context, 16)),
+      margin: EdgeInsets.symmetric(horizontal: (16).w),
       decoration: BoxDecoration(
         color: t.bgSurface2,
-        borderRadius: BorderRadius.circular(S.scale(context, 12)),
-        border: Border.all(color: t.textPrimary, width: S.scale(context, 2)),
+        borderRadius: BorderRadius.circular((12).w),
+        border: Border.all(color: t.textPrimary, width: (2).w),
       ),
       child: Row(
         children: [
@@ -172,16 +170,16 @@ class _TabButton extends ConsumerWidget {
     return Bounceable(
       onTap: onTap,
       child: Container(
-        padding: EdgeInsets.symmetric(vertical: S.scale(context, 10)),
+        padding: EdgeInsets.symmetric(vertical: (10).w),
         decoration: BoxDecoration(
           color: selected ? t.primary : Colors.transparent,
-          borderRadius: BorderRadius.circular(S.scale(context, 10)),
-          border: selected ? Border.all(color: t.textPrimary, width: S.scale(context, 2)) : null,
+          borderRadius: BorderRadius.circular((10).w),
+          border: selected ? Border.all(color: t.textPrimary, width: (2).w) : null,
           boxShadow: selected
               ? [
                   BoxShadow(
                     color: t.textPrimary,
-                    offset: Offset(S.scale(context, 2), S.scale(context, 2)),
+                    offset: Offset((2).w, (2).w),
                     blurRadius: 0,
                   ),
                 ]
@@ -193,7 +191,7 @@ class _TabButton extends ConsumerWidget {
           style: GoogleFonts.nunito(
             color: selected ? t.primaryContent : t.mutedText,
             fontWeight: FontWeight.w800,
-            fontSize: S.font(context, 14),
+            fontSize: (14).sp,
           ),
         ),
       ),
@@ -222,8 +220,8 @@ class _CirclePreview extends ConsumerWidget {
         mainAxisSize: MainAxisSize.min,
         children: [
           Container(
-            width: S.scale(context, 56),
-            height: S.scale(context, 56),
+            width: (56).w,
+            height: (56).w,
             decoration: BoxDecoration(
               shape: BoxShape.circle,
               gradient: LinearGradient(
@@ -234,17 +232,17 @@ class _CirclePreview extends ConsumerWidget {
               border: isActive
                   ? Border.all(
                       color: t.textPrimary,
-                      width: S.scale(context, 2.5),
+                      width: (2.5).w,
                     )
                   : null,
             ),
           ),
-          SizedBox(height: S.scale(context, 6)),
+          SizedBox(height: (6).w),
           Text(
             theme.name,
             style: GoogleFonts.nunito(
               color: t.mutedText,
-              fontSize: S.font(context, 11),
+              fontSize: (11).sp,
               fontWeight: FontWeight.w700,
             ),
             textAlign: TextAlign.center,

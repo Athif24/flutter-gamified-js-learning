@@ -4,8 +4,8 @@ import 'package:google_fonts/google_fonts.dart';
 
 import '../../../../shared/themes/theme_provider.dart';
 import '../../../../core/utils/number_formatter.dart';
-import '../../../../core/utils/responsive_utils.dart';
 import '../../data/models/profile_model.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class ProgressBlock extends StatelessWidget {
   final BloomTheme t;
@@ -24,13 +24,13 @@ class ProgressBlock extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       width: double.infinity,
-      padding: EdgeInsets.all(S.scale(context, 12)),
+      padding: EdgeInsets.all((12).w),
       decoration: BoxDecoration(
         color: t.bgSurface2.withValues(alpha: 0.4),
-        borderRadius: BorderRadius.circular(S.scale(context, 16)),
+        borderRadius: BorderRadius.circular((16).w),
         border: Border.all(
           color: t.textPrimary.withValues(alpha: 0.15),
-          width: S.scale(context, 2),
+          width: (2).w,
         ),
       ),
       child: Column(
@@ -42,9 +42,9 @@ class ProgressBlock extends StatelessWidget {
                 label,
                 style: GoogleFonts.nunito(
                   color: t.textSecondary.withValues(alpha: 0.6),
-                  fontSize: S.font(context, 12),
+                  fontSize: (12).sp,
                   fontWeight: FontWeight.w800,
-                  letterSpacing: S.scale(context, 0.5),
+                  letterSpacing: (0.5).w,
                 ),
               ),
               const Spacer(),
@@ -52,30 +52,30 @@ class ProgressBlock extends StatelessWidget {
                 value,
                 style: GoogleFonts.nunito(
                   color: t.textPrimary,
-                  fontSize: S.font(context, 14),
+                  fontSize: (14).sp,
                   fontWeight: FontWeight.w900,
                 ),
               ),
             ],
           ),
-          SizedBox(height: S.scale(context, 8)),
+          SizedBox(height: (8).w),
           Container(
-            height: S.scale(context, 8),
+            height: (8).w,
             decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(S.scale(context, 4)),
-              border: Border.all(color: t.textPrimary.withValues(alpha: 0.15), width: S.scale(context, 1)),
+              borderRadius: BorderRadius.circular((4).w),
+              border: Border.all(color: t.textPrimary.withValues(alpha: 0.15), width: (1).w),
             ),
             child: ClipRRect(
-              borderRadius: BorderRadius.circular(S.scale(context, 3)),
+              borderRadius: BorderRadius.circular((3).w),
               child: LinearProgressIndicator(
                 value: pct / 100.0,
                 backgroundColor: t.bgSurface3,
                 valueColor: AlwaysStoppedAnimation(t.primary),
-                minHeight: S.scale(context, 6),
+                minHeight: (6).w,
               ),
             ),
           ),
-          SizedBox(height: S.scale(context, 4)),
+          SizedBox(height: (4).w),
           FittedBox(
             fit: BoxFit.scaleDown,
             alignment: Alignment.centerLeft,
@@ -83,7 +83,7 @@ class ProgressBlock extends StatelessWidget {
               sub,
               style: GoogleFonts.nunito(
                 color: t.textHint,
-                fontSize: S.font(context, 11),
+                fontSize: (11).sp,
                 fontWeight: FontWeight.w500,
               ),
             ),
@@ -114,30 +114,30 @@ class MiniStat extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: EdgeInsets.all(S.scale(context, 10)),
+      padding: EdgeInsets.all((10).w),
       decoration: BoxDecoration(
         color: t.bgSurface2.withValues(alpha: 0.4),
-        borderRadius: BorderRadius.circular(S.scale(context, 12)),
+        borderRadius: BorderRadius.circular((12).w),
         border: Border.all(
           color: t.textPrimary.withValues(alpha: 0.15),
-          width: S.scale(context, 2),
+          width: (2).w,
         ),
       ),
       child: Row(
         children: [
           Container(
-            width: S.scale(context, 32),
-            height: S.scale(context, 32),
+            width: (32).w,
+            height: (32).w,
             decoration: BoxDecoration(
               color: bgColor,
-              borderRadius: BorderRadius.circular(S.scale(context, 8)),
-              border: Border.all(color: borderColor, width: S.scale(context, 1)),
+              borderRadius: BorderRadius.circular((8).w),
+              border: Border.all(color: borderColor, width: (1).w),
             ),
             child: Center(
-              child: ExcludeSemantics(child: Icon(icon, color: iconColor, size: S.scale(context, 16))),
+              child: ExcludeSemantics(child: Icon(icon, color: iconColor, size: (16).w)),
             ),
           ),
-          SizedBox(width: S.scale(context, 8)),
+          SizedBox(width: (8).w),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -151,9 +151,9 @@ class MiniStat extends StatelessWidget {
                     overflow: TextOverflow.ellipsis,
                     style: GoogleFonts.nunito(
                       color: t.textSecondary.withValues(alpha: 0.55),
-                      fontSize: S.font(context, 10),
+                      fontSize: (10).sp,
                       fontWeight: FontWeight.w700,
-                      letterSpacing: S.scale(context, 0.5),
+                      letterSpacing: (0.5).w,
                     ),
                   ),
                 ),
@@ -166,7 +166,7 @@ class MiniStat extends StatelessWidget {
                     overflow: TextOverflow.ellipsis,
                     style: GoogleFonts.nunito(
                       color: t.textPrimary,
-                      fontSize: S.font(context, 14),
+                      fontSize: (14).sp,
                       fontWeight: FontWeight.w900,
                     ),
                   ),
@@ -196,15 +196,15 @@ class ProfileLearningSummary extends StatelessWidget {
 
     return Container(
       width: double.infinity,
-      padding: EdgeInsets.all(S.scale(context, 20)),
+      padding: EdgeInsets.all((20).w),
       decoration: BoxDecoration(
         color: t.bgSurface,
-        borderRadius: BorderRadius.circular(S.scale(context, 24)),
-        border: Border.all(color: t.textPrimary, width: S.scale(context, 2)),
+        borderRadius: BorderRadius.circular((24).w),
+        border: Border.all(color: t.textPrimary, width: (2).w),
         boxShadow: [
           BoxShadow(
             color: t.textPrimary,
-            offset: Offset(S.scale(context, 3), S.scale(context, 3)),
+            offset: Offset((3).w, (3).w),
             blurRadius: 0,
           ),
         ],
@@ -214,8 +214,8 @@ class ProfileLearningSummary extends StatelessWidget {
         children: [
           Row(
             children: [
-              ExcludeSemantics(child: Icon(Icons.menu_book_rounded, color: t.primary, size: S.scale(context, 20))),
-              SizedBox(width: S.scale(context, 8)),
+              ExcludeSemantics(child: Icon(Icons.menu_book_rounded, color: t.primary, size: (20).w)),
+              SizedBox(width: (8).w),
               Expanded(
                 child: SingleChildScrollView(
                   scrollDirection: Axis.horizontal,
@@ -224,38 +224,38 @@ class ProfileLearningSummary extends StatelessWidget {
                     maxLines: 1,
                     style: GoogleFonts.nunito(
                       color: t.textPrimary,
-                      fontSize: S.font(context, 16),
+                      fontSize: (16).sp,
                       fontWeight: FontWeight.w800,
                     ),
                   ),
                 ),
               ),
-              SizedBox(width: S.scale(context, 8)),
+              SizedBox(width: (8).w),
               Container(
                 padding: EdgeInsets.symmetric(
-                  horizontal: S.scale(context, 10),
-                  vertical: S.scale(context, 4),
+                  horizontal: (10).w,
+                  vertical: (4).w,
                 ),
                 decoration: BoxDecoration(
                   color: t.primary.withValues(alpha: 0.1),
-                  borderRadius: BorderRadius.circular(S.scale(context, 50)),
+                  borderRadius: BorderRadius.circular((50).w),
                   border: Border.all(
                     color: t.textPrimary.withValues(alpha: 0.35),
-                    width: S.scale(context, 1),
+                    width: (1).w,
                   ),
                 ),
                 child: Text(
                   '${profile.lessonsCompleted} lesson selesai',
                   style: GoogleFonts.nunito(
                     color: t.primary,
-                    fontSize: S.font(context, 11),
+                    fontSize: (11).sp,
                     fontWeight: FontWeight.w800,
                   ),
                 ),
               ),
             ],
           ),
-          SizedBox(height: S.scale(context, 16)),
+          SizedBox(height: (16).w),
           ProgressBlock(
             t: t,
             label: 'Progres Course',
@@ -263,7 +263,7 @@ class ProfileLearningSummary extends StatelessWidget {
             pct: courseRate,
             sub: '$courseRate% course sudah dituntaskan',
           ),
-          SizedBox(height: S.scale(context, 12)),
+          SizedBox(height: (12).w),
           ProgressBlock(
             t: t,
             label: 'Pass Rate Quiz',
@@ -271,10 +271,10 @@ class ProfileLearningSummary extends StatelessWidget {
             pct: quizPassRate,
             sub: '$quizPassRate% quiz berhasil dilalui',
           ),
-          SizedBox(height: S.scale(context, 16)),
+          SizedBox(height: (16).w),
           LayoutBuilder(
             builder: (_, constraints) {
-              final spacing = S.scale(context, 12);
+              final spacing = (12).w;
               final childWidth = (constraints.maxWidth - spacing) / 2;
               return Wrap(
                 spacing: spacing,

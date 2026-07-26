@@ -4,8 +4,8 @@ import 'package:google_fonts/google_fonts.dart';
 
 import '../../../../shared/themes/theme_provider.dart';
 import '../../../../core/utils/number_formatter.dart';
-import '../../../../core/utils/responsive_utils.dart';
 import '../../data/models/profile_model.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class ProfileRecentActivity extends StatelessWidget {
   final BloomTheme t;
@@ -62,15 +62,15 @@ class ProfileRecentActivity extends StatelessWidget {
 
     return Container(
       width: double.infinity,
-      padding: EdgeInsets.all(S.scale(context, 20)),
+      padding: EdgeInsets.all((20).w),
       decoration: BoxDecoration(
         color: t.bgSurface,
-        borderRadius: BorderRadius.circular(S.scale(context, 24)),
-        border: Border.all(color: t.textPrimary, width: S.scale(context, 2)),
+        borderRadius: BorderRadius.circular((24).w),
+        border: Border.all(color: t.textPrimary, width: (2).w),
         boxShadow: [
           BoxShadow(
             color: t.textPrimary,
-            offset: Offset(S.scale(context, 3), S.scale(context, 3)),
+            offset: Offset((3).w, (3).w),
             blurRadius: 0,
           ),
         ],
@@ -84,30 +84,30 @@ class ProfileRecentActivity extends StatelessWidget {
                 child: Icon(
                   Icons.timeline_rounded,
                   color: t.warning,
-                  size: S.scale(context, 20),
+                  size: (20).w,
                 ),
               ),
-              SizedBox(width: S.scale(context, 8)),
+              SizedBox(width: (8).w),
               Text(
                 'Aktivitas Terbaru',
                 style: GoogleFonts.nunito(
                   color: t.textPrimary,
-                  fontSize: S.font(context, 16),
+                  fontSize: (16).sp,
                   fontWeight: FontWeight.w800,
                 ),
               ),
               const Spacer(),
               Container(
                 padding: EdgeInsets.symmetric(
-                  horizontal: S.scale(context, 10),
-                  vertical: S.scale(context, 4),
+                  horizontal: (10).w,
+                  vertical: (4).w,
                 ),
                 decoration: BoxDecoration(
                   color: t.warning.withValues(alpha: 0.1),
-                  borderRadius: BorderRadius.circular(S.scale(context, 50)),
+                  borderRadius: BorderRadius.circular((50).w),
                   border: Border.all(
                     color: t.textPrimary.withValues(alpha: 0.35),
-                    width: S.scale(context, 1),
+                    width: (1).w,
                   ),
                 ),
                 child: Row(
@@ -117,17 +117,17 @@ class ProfileRecentActivity extends StatelessWidget {
                       child: Icon(
                         Icons.bolt_rounded,
                         color: t.warning,
-                        size: S.scale(context, 14),
+                        size: (14).w,
                       ),
                     ),
-                    SizedBox(width: S.scale(context, 3)),
+                    SizedBox(width: (3).w),
                     FittedBox(
                       fit: BoxFit.scaleDown,
                       child: Text(
                         '+${formatNumber(totalXp)} XP',
                         style: GoogleFonts.nunito(
                           color: t.warning,
-                          fontSize: S.font(context, 11),
+                          fontSize: (11).sp,
                           fontWeight: FontWeight.w800,
                         ),
                       ),
@@ -137,17 +137,17 @@ class ProfileRecentActivity extends StatelessWidget {
               ),
             ],
           ),
-          SizedBox(height: S.scale(context, 16)),
+          SizedBox(height: (16).w),
           if (entries.isEmpty)
             _emptyActivity(t, context)
           else
             ConstrainedBox(
-              constraints: BoxConstraints(maxHeight: S.scale(context, 320)),
+              constraints: BoxConstraints(maxHeight: (320).w),
               child: ListView.separated(
                 shrinkWrap: true,
                 itemCount: entries.length,
                 separatorBuilder: (_, __) =>
-                    SizedBox(height: S.scale(context, 8)),
+                    SizedBox(height: (8).w),
                 itemBuilder: (ctx, i) => _buildEntry(t, entries[i], context),
               ),
             ),
@@ -181,35 +181,35 @@ class ProfileRecentActivity extends StatelessWidget {
       padding: EdgeInsets.zero,
       child: Container(
         padding: EdgeInsets.symmetric(
-          horizontal: S.scale(context, 12),
-          vertical: S.scale(context, 10),
+          horizontal: (12).w,
+          vertical: (10).w,
         ),
         decoration: BoxDecoration(
           color: t.bgSurface2.withValues(alpha: 0.4),
-          borderRadius: BorderRadius.circular(S.scale(context, 12)),
+          borderRadius: BorderRadius.circular((12).w),
           border: Border.all(
             color: t.textPrimary.withValues(alpha: 0.15),
-            width: S.scale(context, 2),
+            width: (2).w,
           ),
         ),
         child: Row(
           children: [
             Container(
-              width: S.scale(context, 36),
-              height: S.scale(context, 36),
+              width: (36).w,
+              height: (36).w,
               decoration: BoxDecoration(
                 color: bgColor,
-                borderRadius: BorderRadius.circular(S.scale(context, 12)),
+                borderRadius: BorderRadius.circular((12).w),
                 border: Border.all(
                   color: t.textPrimary.withValues(alpha: 0.35),
-                  width: S.scale(context, 1),
+                  width: (1).w,
                 ),
               ),
               child: ExcludeSemantics(
-                child: Icon(icon, color: iconColor, size: S.scale(context, 16)),
+                child: Icon(icon, color: iconColor, size: (16).w),
               ),
             ),
-            SizedBox(width: S.scale(context, 12)),
+            SizedBox(width: (12).w),
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -218,7 +218,7 @@ class ProfileRecentActivity extends StatelessWidget {
                     label,
                     style: GoogleFonts.nunito(
                       color: t.textPrimary,
-                      fontSize: S.font(context, 14),
+                      fontSize: (14).sp,
                       fontWeight: FontWeight.w800,
                     ),
                   ),
@@ -226,7 +226,7 @@ class ProfileRecentActivity extends StatelessWidget {
                     '${_dateLabel(e.createdAt)} • ${_timeStr(e.createdAt)}',
                     style: GoogleFonts.nunito(
                       color: t.textHint,
-                      fontSize: S.font(context, 11),
+                      fontSize: (11).sp,
                     ),
                   ),
                 ],
@@ -234,15 +234,15 @@ class ProfileRecentActivity extends StatelessWidget {
             ),
             Container(
               padding: EdgeInsets.symmetric(
-                horizontal: S.scale(context, 10),
-                vertical: S.scale(context, 4),
+                horizontal: (10).w,
+                vertical: (4).w,
               ),
               decoration: BoxDecoration(
                 color: t.warning.withValues(alpha: 0.1),
-                borderRadius: BorderRadius.circular(S.scale(context, 50)),
+                borderRadius: BorderRadius.circular((50).w),
                 border: Border.all(
                   color: t.textPrimary.withValues(alpha: 0.35),
-                  width: S.scale(context, 2),
+                  width: (2).w,
                 ),
               ),
               child: Row(
@@ -252,15 +252,15 @@ class ProfileRecentActivity extends StatelessWidget {
                     child: Icon(
                       Icons.bolt_rounded,
                       color: t.warning,
-                      size: S.scale(context, 14),
+                      size: (14).w,
                     ),
                   ),
-                  SizedBox(width: S.scale(context, 3)),
+                  SizedBox(width: (3).w),
                   Text(
                     '+${formatNumber(e.xpEarned)}',
                     style: GoogleFonts.nunito(
                       color: t.warning,
-                      fontSize: S.font(context, 14),
+                      fontSize: (14).sp,
                       fontWeight: FontWeight.w900,
                     ),
                   ),
@@ -276,15 +276,15 @@ class ProfileRecentActivity extends StatelessWidget {
   Widget _emptyActivity(BloomTheme t, BuildContext context) {
     return Container(
       width: double.infinity,
-      padding: EdgeInsets.symmetric(vertical: S.scale(context, 40)),
+      padding: EdgeInsets.symmetric(vertical: (40).w),
       decoration: BoxDecoration(
         color: t.bgSurface2,
-        borderRadius: BorderRadius.circular(S.scale(context, 16)),
-        border: Border.all(color: t.textPrimary, width: S.scale(context, 2)),
+        borderRadius: BorderRadius.circular((16).w),
+        border: Border.all(color: t.textPrimary, width: (2).w),
         boxShadow: [
           BoxShadow(
             color: t.textPrimary,
-            offset: Offset(S.scale(context, 3), S.scale(context, 3)),
+            offset: Offset((3).w, (3).w),
             blurRadius: 0,
           ),
         ],
@@ -294,25 +294,25 @@ class ProfileRecentActivity extends StatelessWidget {
           ExcludeSemantics(
             child: Icon(
               Icons.bolt_rounded,
-              size: S.scale(context, 40),
+              size: (40).w,
               color: t.mutedText,
             ),
           ),
-          SizedBox(height: S.scale(context, 8)),
+          SizedBox(height: (8).w),
           Text(
             'Belum ada aktivitas terbaru',
             style: GoogleFonts.nunito(
               color: t.mutedText,
-              fontSize: S.font(context, 13),
+              fontSize: (13).sp,
               fontWeight: FontWeight.w700,
             ),
           ),
-          SizedBox(height: S.scale(context, 4)),
+          SizedBox(height: (4).w),
           Text(
             'Selesaikan quiz atau lesson untuk mulai kumpulkan XP.',
             style: GoogleFonts.nunito(
               color: t.mutedText,
-              fontSize: S.font(context, 11),
+              fontSize: (11).sp,
             ),
           ),
         ],

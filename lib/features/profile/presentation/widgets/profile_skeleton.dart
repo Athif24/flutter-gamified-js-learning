@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
-import '../../../../core/utils/responsive_utils.dart';
 import '../../../../shared/themes/theme_provider.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class ProfileSkeleton extends StatelessWidget {
   final BloomTheme t;
@@ -12,23 +12,23 @@ class ProfileSkeleton extends StatelessWidget {
     final shimmerColor = t.bgSurface3;
     return SingleChildScrollView(
       padding: EdgeInsets.fromLTRB(
-        S.scale(context, 20),
-        S.scale(context, 20),
-        S.scale(context, 20),
-        S.scale(context, 40),
+        (20).w,
+        (20).w,
+        (20).w,
+        (40).w,
       ),
       child: Column(
         children: [
           _buildHeroSkeleton(context, shimmerColor),
-          SizedBox(height: S.scale(context, 16)),
+          SizedBox(height: (16).w),
           _buildStatsSkeleton(context, shimmerColor),
-          SizedBox(height: S.scale(context, 16)),
+          SizedBox(height: (16).w),
           _buildLearningSkeleton(context, shimmerColor),
-          SizedBox(height: S.scale(context, 16)),
+          SizedBox(height: (16).w),
           _buildRecentActivitySkeleton(context, shimmerColor),
-          SizedBox(height: S.scale(context, 16)),
+          SizedBox(height: (16).w),
           _buildNotificationSkeleton(context, shimmerColor),
-          SizedBox(height: S.scale(context, 16)),
+          SizedBox(height: (16).w),
           _buildAccountSkeleton(context, shimmerColor),
         ],
       ),
@@ -38,13 +38,13 @@ class ProfileSkeleton extends StatelessWidget {
   Widget _buildHeroSkeleton(BuildContext context, Color shimmerColor) {
     return Container(
           width: double.infinity,
-          height: S.scale(context, 180),
+          height: (180).w,
           decoration: BoxDecoration(
             color: t.bgSurface2,
-            borderRadius: BorderRadius.circular(S.scale(context, 24)),
+            borderRadius: BorderRadius.circular((24).w),
             border: Border.all(
               color: t.textPrimary.withValues(alpha: 0.15),
-              width: S.scale(context, 2),
+              width: (2).w,
             ),
           ),
         )
@@ -61,8 +61,8 @@ class ProfileSkeleton extends StatelessWidget {
           physics: const NeverScrollableScrollPhysics(),
           gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
             crossAxisCount: crossAxisCount,
-            crossAxisSpacing: S.scale(context, 12),
-            mainAxisSpacing: S.scale(context, 12),
+            crossAxisSpacing: (12).w,
+            mainAxisSpacing: (12).w,
             childAspectRatio: 1.1,
           ),
           itemCount: 4,
@@ -70,10 +70,10 @@ class ProfileSkeleton extends StatelessWidget {
               Container(
                     decoration: BoxDecoration(
                       color: t.bgSurface2,
-                      borderRadius: BorderRadius.circular(S.scale(context, 16)),
+                      borderRadius: BorderRadius.circular((16).w),
                       border: Border.all(
                         color: t.textPrimary.withValues(alpha: 0.15),
-                        width: S.scale(context, 2),
+                        width: (2).w,
                       ),
                     ),
                   )
@@ -95,34 +95,34 @@ class ProfileSkeleton extends StatelessWidget {
               Expanded(
                 child:
                     Container(
-                          height: S.scale(context, 200),
+                          height: (200).w,
                           decoration: BoxDecoration(
                             color: t.bgSurface2,
                             borderRadius: BorderRadius.circular(
-                              S.scale(context, 24),
+                              (24).w,
                             ),
                             border: Border.all(
                               color: t.textPrimary.withValues(alpha: 0.15),
-                              width: S.scale(context, 2),
+                              width: (2).w,
                             ),
                           ),
                         )
                         .animate(onPlay: (c) => c.repeat())
                         .shimmer(duration: 1200.ms, color: shimmerColor),
               ),
-              SizedBox(width: S.scale(context, 16)),
+              SizedBox(width: (16).w),
               Expanded(
                 child:
                     Container(
-                          height: S.scale(context, 200),
+                          height: (200).w,
                           decoration: BoxDecoration(
                             color: t.bgSurface2,
                             borderRadius: BorderRadius.circular(
-                              S.scale(context, 24),
+                              (24).w,
                             ),
                             border: Border.all(
                               color: t.textPrimary.withValues(alpha: 0.15),
-                              width: S.scale(context, 2),
+                              width: (2).w,
                             ),
                           ),
                         )
@@ -134,13 +134,13 @@ class ProfileSkeleton extends StatelessWidget {
         }
         return Container(
               width: double.infinity,
-              height: S.scale(context, 200),
+              height: (200).w,
               decoration: BoxDecoration(
                 color: t.bgSurface2,
-                borderRadius: BorderRadius.circular(S.scale(context, 24)),
+                borderRadius: BorderRadius.circular((24).w),
                 border: Border.all(
                   color: t.textPrimary.withValues(alpha: 0.15),
-                  width: S.scale(context, 2),
+                  width: (2).w,
                 ),
               ),
             )
@@ -164,34 +164,34 @@ class ProfileSkeleton extends StatelessWidget {
               Expanded(
                 child:
                     Container(
-                          height: S.scale(context, 180),
+                          height: (180).w,
                           decoration: BoxDecoration(
                             color: t.bgSurface2,
                             borderRadius: BorderRadius.circular(
-                              S.scale(context, 24),
+                              (24).w,
                             ),
                             border: Border.all(
                               color: t.textPrimary.withValues(alpha: 0.15),
-                              width: S.scale(context, 2),
+                              width: (2).w,
                             ),
                           ),
                         )
                         .animate(onPlay: (c) => c.repeat())
                         .shimmer(duration: 1200.ms, color: shimmerColor),
               ),
-              SizedBox(width: S.scale(context, 16)),
+              SizedBox(width: (16).w),
               Expanded(
                 child:
                     Container(
-                          height: S.scale(context, 180),
+                          height: (180).w,
                           decoration: BoxDecoration(
                             color: t.bgSurface2,
                             borderRadius: BorderRadius.circular(
-                              S.scale(context, 24),
+                              (24).w,
                             ),
                             border: Border.all(
                               color: t.textPrimary.withValues(alpha: 0.15),
-                              width: S.scale(context, 2),
+                              width: (2).w,
                             ),
                           ),
                         )
@@ -203,13 +203,13 @@ class ProfileSkeleton extends StatelessWidget {
         }
         return Container(
               width: double.infinity,
-              height: S.scale(context, 180),
+              height: (180).w,
               decoration: BoxDecoration(
                 color: t.bgSurface2,
-                borderRadius: BorderRadius.circular(S.scale(context, 24)),
+                borderRadius: BorderRadius.circular((24).w),
                 border: Border.all(
                   color: t.textPrimary.withValues(alpha: 0.15),
-                  width: S.scale(context, 2),
+                  width: (2).w,
                 ),
               ),
             )
@@ -222,13 +222,13 @@ class ProfileSkeleton extends StatelessWidget {
   Widget _buildNotificationSkeleton(BuildContext context, Color shimmerColor) {
     return Container(
           width: double.infinity,
-          height: S.scale(context, 80),
+          height: (80).w,
           decoration: BoxDecoration(
             color: t.bgSurface2,
-            borderRadius: BorderRadius.circular(S.scale(context, 24)),
+            borderRadius: BorderRadius.circular((24).w),
             border: Border.all(
               color: t.textPrimary.withValues(alpha: 0.15),
-              width: S.scale(context, 2),
+              width: (2).w,
             ),
           ),
         )
@@ -239,13 +239,13 @@ class ProfileSkeleton extends StatelessWidget {
   Widget _buildAccountSkeleton(BuildContext context, Color shimmerColor) {
     return Container(
           width: double.infinity,
-          height: S.scale(context, 120),
+          height: (120).w,
           decoration: BoxDecoration(
             color: t.bgSurface2,
-            borderRadius: BorderRadius.circular(S.scale(context, 24)),
+            borderRadius: BorderRadius.circular((24).w),
             border: Border.all(
               color: t.textPrimary.withValues(alpha: 0.15),
-              width: S.scale(context, 2),
+              width: (2).w,
             ),
           ),
         )

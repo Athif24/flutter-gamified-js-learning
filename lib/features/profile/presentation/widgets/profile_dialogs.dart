@@ -6,10 +6,7 @@ import 'package:flutter_bounceable/flutter_bounceable.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:wechat_assets_picker/wechat_assets_picker.dart';
-
-import '../../../../core/utils/responsive_utils.dart';
-import '../../../../core/services/cloudinary_service.dart';
+import 'package:wechat_assets_picker/wechat_assets_picker.dart';import '../../../../core/services/cloudinary_service.dart';
 import '../../../../shared/themes/theme_provider.dart';
 import '../../../../shared/providers/gamification_providers.dart';
 
@@ -20,6 +17,7 @@ import '../../../auth/presentation/providers/auth_provider.dart';
 import '../providers/profile_provider.dart';
 import '../../data/models/profile_model.dart';
 import 'crop_screen.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 Future<void> showEditProfile(
   BuildContext context,
@@ -42,19 +40,19 @@ Future<void> showEditProfile(
         backgroundColor: Colors.transparent,
         elevation: 0,
         contentPadding: EdgeInsets.zero,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(S.scale(context, 20))),
-        insetPadding: EdgeInsets.symmetric(horizontal: S.scale(context, 20), vertical: S.scale(context, 40)),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular((20).w)),
+        insetPadding: EdgeInsets.symmetric(horizontal: (20).w, vertical: (40).w),
         content: Container(
           width: double.maxFinite,
-          padding: EdgeInsets.all(S.scale(context, 20)),
+          padding: EdgeInsets.all((20).w),
           decoration: BoxDecoration(
             color: t.bgSurface,
-            borderRadius: BorderRadius.circular(S.scale(context, 24)),
+            borderRadius: BorderRadius.circular((24).w),
             border: Border.all(color: t.textPrimary),
             boxShadow: [
               BoxShadow(
                 color: t.textPrimary,
-                offset: Offset(S.scale(context, 3), S.scale(context, 3)),
+                offset: Offset((3).w, (3).w),
                 blurRadius: 0,
               ),
             ],
@@ -72,21 +70,21 @@ Future<void> showEditProfile(
                       style: GoogleFonts.nunito(
                         color: t.textPrimary,
                         fontWeight: FontWeight.w800,
-                        fontSize: S.font(context, 18),
+                        fontSize: (18).sp,
                       ),
                     ),
                   ),
-                  SizedBox(height: S.scale(context, 4)),
+                  SizedBox(height: (4).w),
                   Center(
                     child: Text(
                       'Update foto, nama, dan email kamu di sini.',
                       style: GoogleFonts.nunito(
                         color: t.textSecondary,
-                        fontSize: S.font(context, 12),
+                        fontSize: (12).sp,
                       ),
                     ),
                   ),
-                  SizedBox(height: S.scale(context, 16)),
+                  SizedBox(height: (16).w),
 
                   Center(
                     child: Column(
@@ -99,11 +97,11 @@ Future<void> showEditProfile(
                                 shape: BoxShape.circle,
                                 border: Border.all(
                                   color: t.textPrimary,
-                                  width: S.scale(context, 3),
+                                  width: (3).w,
                                 ),
                               ),
                               child: CircleAvatar(
-                                radius: S.scale(context, 48),
+                                radius: (48).w,
                                 backgroundColor: t.bgSurface2,
                                 backgroundImage: avatarFile != null
                                     ? FileImage(avatarFile!)
@@ -115,7 +113,7 @@ Future<void> showEditProfile(
                                         initials,
                                         style: GoogleFonts.nunito(
                                           color: t.primary,
-                                          fontSize: S.font(context, 36),
+                                          fontSize: (36).sp,
                                           fontWeight: FontWeight.w900,
                                         ),
                                       )
@@ -124,8 +122,8 @@ Future<void> showEditProfile(
                             ),
                             if (avatarFile != null || avatarUrl != null)
                               Positioned(
-                                right: S.scale(context, -4),
-                                top: S.scale(context, -4),
+                                right: (-4).w,
+                                top: (-4).w,
                                 child: Semantics(
                                   button: true,
                                   label: 'Hapus avatar',
@@ -137,21 +135,21 @@ Future<void> showEditProfile(
                                       });
                                     },
                                     child: Container(
-                                      width: S.scale(context, 28),
-                                      height: S.scale(context, 28),
+                                      width: (28).w,
+                                      height: (28).w,
                                       decoration: BoxDecoration(
                                         color: t.error,
                                         shape: BoxShape.circle,
                                         border: Border.all(
                                           color: t.textPrimary,
-                                          width: S.scale(context, 2),
+                                          width: (2).w,
                                         ),
                                       ),
                                       child: Center(
                                         child: Icon(
                                           Icons.close_rounded,
                                           color: t.bgPrimary,
-                                          size: S.scale(context, 16),
+                                          size: (16).w,
                                         ),
                                       ),
                                     ),
@@ -160,7 +158,7 @@ Future<void> showEditProfile(
                               ),
                           ],
                         ),
-                        SizedBox(height: S.scale(context, 12)),
+                        SizedBox(height: (12).w),
                         Semantics(
                           button: true,
                           label: 'Upload foto profil',
@@ -206,20 +204,20 @@ Future<void> showEditProfile(
                           },
                           child: Container(
                             padding: EdgeInsets.symmetric(
-                              horizontal: S.scale(context, 12),
-                              vertical: S.scale(context, 6),
+                              horizontal: (12).w,
+                              vertical: (6).w,
                             ),
                             decoration: BoxDecoration(
                               color: t.bgSurface3,
-                              borderRadius: BorderRadius.circular(S.scale(context, 10)),
+                              borderRadius: BorderRadius.circular((10).w),
                               border: Border.all(
                                 color: t.textPrimary,
-                                width: S.scale(context, 2),
+                                width: (2).w,
                               ),
                               boxShadow: [
                                 BoxShadow(
                                   color: t.textPrimary,
-                                  offset: Offset(S.scale(context, 2), S.scale(context, 2)),
+                                  offset: Offset((2).w, (2).w),
                                   blurRadius: 0,
                                 ),
                               ],
@@ -229,10 +227,10 @@ Future<void> showEditProfile(
                               children: [
                                 Icon(
                                   Icons.upload_rounded,
-                                  size: S.scale(context, 14),
+                                  size: (14).w,
                                   color: t.textPrimary,
                                 ),
-                                SizedBox(width: S.scale(context, 6)),
+                                SizedBox(width: (6).w),
                                 Text(
                                   avatarFile != null || avatarUrl != null
                                       ? 'Ganti Foto Ah'
@@ -240,7 +238,7 @@ Future<void> showEditProfile(
                                   style: GoogleFonts.nunito(
                                     color: t.textPrimary,
                                     fontWeight: FontWeight.w800,
-                                    fontSize: S.font(context, 13),
+                                    fontSize: (13).sp,
                                   ),
                                 ),
                               ],
@@ -248,18 +246,18 @@ Future<void> showEditProfile(
                           ),
                         ),
                           ),
-                        SizedBox(height: S.scale(context, 4)),
+                        SizedBox(height: (4).w),
                         Text(
                           'Format JPG/PNG/GIF, max 5MB ya!',
                           style: GoogleFonts.nunito(
                             color: t.textHint,
-                            fontSize: S.font(context, 11),
+                            fontSize: (11).sp,
                           ),
                         ),
                       ],
                     ),
                   ),
-                  SizedBox(height: S.scale(context, 16)),
+                  SizedBox(height: (16).w),
 
                   Align(
                     alignment: Alignment.centerLeft,
@@ -267,18 +265,18 @@ Future<void> showEditProfile(
                       'Nama',
                       style: GoogleFonts.nunito(
                         color: t.textSecondary,
-                        fontSize: S.font(context, 12),
+                        fontSize: (12).sp,
                         fontWeight: FontWeight.w700,
-                        letterSpacing: S.scale(context, 0.5),
+                        letterSpacing: (0.5).w,
                       ),
                     ),
                   ),
-                  SizedBox(height: S.scale(context, 6)),
+                  SizedBox(height: (6).w),
                   TextFormField(
                     controller: nameController,
                     style: GoogleFonts.nunito(
                       color: t.textPrimary,
-                      fontSize: S.font(context, 14),
+                      fontSize: (14).sp,
                     ),
                     decoration: InputDecoration(
                       isDense: true,
@@ -286,41 +284,41 @@ Future<void> showEditProfile(
                       filled: true,
                       fillColor: t.bgSurface2,
                       border: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(S.scale(context, 12)),
-                        borderSide: BorderSide(color: t.textPrimary, width: S.scale(context, 2)),
+                        borderRadius: BorderRadius.circular((12).w),
+                        borderSide: BorderSide(color: t.textPrimary, width: (2).w),
                       ),
                       enabledBorder: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(S.scale(context, 12)),
-                        borderSide: BorderSide(color: t.textPrimary, width: S.scale(context, 2)),
+                        borderRadius: BorderRadius.circular((12).w),
+                        borderSide: BorderSide(color: t.textPrimary, width: (2).w),
                       ),
                       contentPadding: EdgeInsets.symmetric(
-                        horizontal: S.scale(context, 14),
-                        vertical: S.scale(context, 10),
+                        horizontal: (14).w,
+                        vertical: (10).w,
                       ),
                     ),
                     validator: (v) => v == null || v.trim().isEmpty
                         ? 'Nama wajib diisi'
                         : null,
                   ),
-                  SizedBox(height: S.scale(context, 16)),
+                  SizedBox(height: (16).w),
                   Align(
                     alignment: Alignment.centerLeft,
                     child: Text(
                       'Email',
                       style: GoogleFonts.nunito(
                         color: t.textSecondary,
-                        fontSize: S.font(context, 12),
+                        fontSize: (12).sp,
                         fontWeight: FontWeight.w700,
-                        letterSpacing: S.scale(context, 0.5),
+                        letterSpacing: (0.5).w,
                       ),
                     ),
                   ),
-                  SizedBox(height: S.scale(context, 6)),
+                  SizedBox(height: (6).w),
                   TextFormField(
                     controller: emailController,
                     style: GoogleFonts.nunito(
                       color: t.textPrimary,
-                      fontSize: S.font(context, 14),
+                      fontSize: (14).sp,
                     ),
                     decoration: InputDecoration(
                       isDense: true,
@@ -328,16 +326,16 @@ Future<void> showEditProfile(
                       filled: true,
                       fillColor: t.bgSurface2,
                       border: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(S.scale(context, 12)),
-                        borderSide: BorderSide(color: t.textPrimary, width: S.scale(context, 2)),
+                        borderRadius: BorderRadius.circular((12).w),
+                        borderSide: BorderSide(color: t.textPrimary, width: (2).w),
                       ),
                       enabledBorder: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(S.scale(context, 12)),
-                        borderSide: BorderSide(color: t.textPrimary, width: S.scale(context, 2)),
+                        borderRadius: BorderRadius.circular((12).w),
+                        borderSide: BorderSide(color: t.textPrimary, width: (2).w),
                       ),
                       contentPadding: EdgeInsets.symmetric(
-                        horizontal: S.scale(context, 14),
-                        vertical: S.scale(context, 10),
+                        horizontal: (14).w,
+                        vertical: (10).w,
                       ),
                     ),
                     validator: (v) {
@@ -348,7 +346,7 @@ Future<void> showEditProfile(
                       return null;
                     },
                   ),
-                  SizedBox(height: S.scale(context, 16)),
+                  SizedBox(height: (16).w),
                   Row(
                     mainAxisAlignment: MainAxisAlignment.end,
                     children: [
@@ -361,7 +359,7 @@ Future<void> showEditProfile(
                           onTap: () => Navigator.of(ctx).pop(),
                         ),
                       ),
-                      SizedBox(width: S.scale(context, 12)),
+                      SizedBox(width: (12).w),
                       Expanded(
                         child: Game3DButton(
                           label: 'Simpan',
@@ -417,7 +415,7 @@ Future<void> showEditProfile(
                                           behavior: SnackBarBehavior.floating,
                                           shape: RoundedRectangleBorder(
                                             borderRadius: BorderRadius.circular(
-                                              S.scale(context, 12),
+                                              (12).w,
                                             ),
                                           ),
                                         ),
@@ -443,7 +441,7 @@ Future<void> showEditProfile(
                                           behavior: SnackBarBehavior.floating,
                                           shape: RoundedRectangleBorder(
                                             borderRadius: BorderRadius.circular(
-                                              S.scale(context, 12),
+                                              (12).w,
                                             ),
                                           ),
                                         ),
@@ -495,23 +493,23 @@ Future<void> showChangePassword(
             elevation: 0,
             contentPadding: EdgeInsets.zero,
             shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(S.scale(context, 20)),
+              borderRadius: BorderRadius.circular((20).w),
             ),
             insetPadding: EdgeInsets.symmetric(
-              horizontal: S.scale(context, 20),
-              vertical: S.scale(context, 40),
+              horizontal: (20).w,
+              vertical: (40).w,
             ),
             content: Container(
               width: double.maxFinite,
-              padding: EdgeInsets.all(S.scale(context, 20)),
+              padding: EdgeInsets.all((20).w),
               decoration: BoxDecoration(
                 color: t.bgSurface,
-                border: Border.all(color: t.textPrimary, width: S.scale(context, 2)),
-                borderRadius: BorderRadius.circular(S.scale(context, 20)),
+                border: Border.all(color: t.textPrimary, width: (2).w),
+                borderRadius: BorderRadius.circular((20).w),
                 boxShadow: [
                   BoxShadow(
                     color: t.textPrimary,
-                    offset: Offset(S.scale(context, 3), S.scale(context, 3)),
+                    offset: Offset((3).w, (3).w),
                     blurRadius: 0,
                   ),
                 ],
@@ -528,18 +526,18 @@ Future<void> showChangePassword(
                           ExcludeSemantics(
                             child: Icon(
                               Icons.lock_rounded,
-                              size: S.scale(context, 20),
+                              size: (20).w,
                               color: t.textPrimary,
                             ),
                           ),
-                          SizedBox(width: S.scale(context, 8)),
+                          SizedBox(width: (8).w),
                           Expanded(
                             child: Text(
                               'Ubah Password',
                               style: GoogleFonts.nunito(
                                 color: t.textPrimary,
                                 fontWeight: FontWeight.w800,
-                                fontSize: S.font(context, 18),
+                                fontSize: (18).sp,
                               ),
                             ),
                           ),
@@ -551,19 +549,19 @@ Future<void> showChangePassword(
                                 Navigator.of(ctx).pop();
                               },
                               child: Container(
-                                width: S.scale(context, 28),
-                                height: S.scale(context, 28),
+                                width: (28).w,
+                                height: (28).w,
                                 decoration: BoxDecoration(
                                   color: Colors.transparent,
                                   shape: BoxShape.circle,
                                   border: Border.all(
                                     color: t.textPrimary.withValues(alpha: 0.3),
-                                    width: S.scale(context, 2),
+                                    width: (2).w,
                                   ),
                                 ),
                                 child: Icon(
                                   Icons.close_rounded,
-                                  size: S.scale(context, 16),
+                                  size: (16).w,
                                   color: t.textSecondary,
                                 ),
                               ),
@@ -571,21 +569,21 @@ Future<void> showChangePassword(
                           ),
                         ],
                       ),
-                      SizedBox(height: S.scale(context, 4)),
+                      SizedBox(height: (4).w),
                       Text(
                         'Pakai password yang kuat dan jangan bagikan ke siapa pun.',
                         style: GoogleFonts.nunito(
                           color: t.textSecondary,
-                          fontSize: S.font(context, 12),
+                          fontSize: (12).sp,
                         ),
                       ),
-                      SizedBox(height: S.scale(context, 16)),
+                      SizedBox(height: (16).w),
                       TextFormField(
                         controller: currentPwController,
                         obscureText: !showPassword,
                         style: GoogleFonts.nunito(
                           color: t.textPrimary,
-                          fontSize: S.font(context, 14),
+                          fontSize: (14).sp,
                         ),
                         decoration: InputDecoration(
                           labelText: 'Password Sekarang',
@@ -595,17 +593,17 @@ Future<void> showChangePassword(
                           filled: true,
                           fillColor: t.bgSurface2,
                           border: OutlineInputBorder(
-                            borderRadius: BorderRadius.circular(S.scale(context, 12)),
+                            borderRadius: BorderRadius.circular((12).w),
                             borderSide: BorderSide(
                               color: t.textPrimary,
-                              width: S.scale(context, 2),
+                              width: (2).w,
                             ),
                           ),
                           enabledBorder: OutlineInputBorder(
-                            borderRadius: BorderRadius.circular(S.scale(context, 12)),
+                            borderRadius: BorderRadius.circular((12).w),
                             borderSide: BorderSide(
                               color: t.textPrimary,
-                              width: S.scale(context, 2),
+                              width: (2).w,
                             ),
                           ),
                         ),
@@ -613,13 +611,13 @@ Future<void> showChangePassword(
                             ? 'Masukkan password lama'
                             : null,
                       ),
-                      SizedBox(height: S.scale(context, 12)),
+                      SizedBox(height: (12).w),
                       TextFormField(
                         controller: newPwController,
                         obscureText: !showPassword,
                         style: GoogleFonts.nunito(
                           color: t.textPrimary,
-                          fontSize: S.font(context, 14),
+                          fontSize: (14).sp,
                         ),
                         decoration: InputDecoration(
                           labelText: 'Password Baru',
@@ -629,17 +627,17 @@ Future<void> showChangePassword(
                           filled: true,
                           fillColor: t.bgSurface2,
                           border: OutlineInputBorder(
-                            borderRadius: BorderRadius.circular(S.scale(context, 12)),
+                            borderRadius: BorderRadius.circular((12).w),
                             borderSide: BorderSide(
                               color: t.textPrimary,
-                              width: S.scale(context, 2),
+                              width: (2).w,
                             ),
                           ),
                           enabledBorder: OutlineInputBorder(
-                            borderRadius: BorderRadius.circular(S.scale(context, 12)),
+                            borderRadius: BorderRadius.circular((12).w),
                             borderSide: BorderSide(
                               color: t.textPrimary,
-                              width: S.scale(context, 2),
+                              width: (2).w,
                             ),
                           ),
                         ),
@@ -651,13 +649,13 @@ Future<void> showChangePassword(
                           return null;
                         },
                       ),
-                      SizedBox(height: S.scale(context, 12)),
+                      SizedBox(height: (12).w),
                       TextFormField(
                         controller: confirmPwController,
                         obscureText: !showPassword,
                         style: GoogleFonts.nunito(
                           color: t.textPrimary,
-                          fontSize: S.font(context, 14),
+                          fontSize: (14).sp,
                         ),
                         decoration: InputDecoration(
                           labelText: 'Konfirmasi Password Baru',
@@ -667,17 +665,17 @@ Future<void> showChangePassword(
                           filled: true,
                           fillColor: t.bgSurface2,
                           border: OutlineInputBorder(
-                            borderRadius: BorderRadius.circular(S.scale(context, 12)),
+                            borderRadius: BorderRadius.circular((12).w),
                             borderSide: BorderSide(
                               color: t.textPrimary,
-                              width: S.scale(context, 2),
+                              width: (2).w,
                             ),
                           ),
                           enabledBorder: OutlineInputBorder(
-                            borderRadius: BorderRadius.circular(S.scale(context, 12)),
+                            borderRadius: BorderRadius.circular((12).w),
                             borderSide: BorderSide(
                               color: t.textPrimary,
-                              width: S.scale(context, 2),
+                              width: (2).w,
                             ),
                           ),
                         ),
@@ -688,13 +686,13 @@ Future<void> showChangePassword(
                           return null;
                         },
                       ),
-                      SizedBox(height: S.scale(context, 12)),
+                      SizedBox(height: (12).w),
                       CheckboxListTile(
                         title: Text(
                           'Tampilkan Password',
                           style: GoogleFonts.nunito(
                             color: t.textPrimary,
-                            fontSize: S.font(context, 13),
+                            fontSize: (13).sp,
                             fontWeight: FontWeight.w600,
                           ),
                         ),
@@ -705,14 +703,14 @@ Future<void> showChangePassword(
                         contentPadding: EdgeInsets.zero,
                         dense: true,
                         checkboxShape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(S.scale(context, 4)),
+                          borderRadius: BorderRadius.circular((4).w),
                         ),
-                        side: BorderSide(color: t.textPrimary, width: S.scale(context, 2)),
+                        side: BorderSide(color: t.textPrimary, width: (2).w),
                         activeColor: t.primary,
                         checkColor: t.primaryContent,
                         visualDensity: VisualDensity.compact,
                       ),
-                      SizedBox(height: S.scale(context, 8)),
+                      SizedBox(height: (8).w),
                       Row(
                         mainAxisAlignment: MainAxisAlignment.end,
                         children: [
@@ -725,7 +723,7 @@ Future<void> showChangePassword(
                               onTap: () => Navigator.of(ctx).pop(),
                             ),
                           ),
-                          SizedBox(width: S.scale(context, 12)),
+                          SizedBox(width: (12).w),
                           Expanded(
                             child: Game3DButton(
                               label: 'Simpan',
@@ -764,7 +762,7 @@ Future<void> showChangePassword(
                                                     SnackBarBehavior.floating,
                                                 shape: RoundedRectangleBorder(
                                                   borderRadius:
-                                                      BorderRadius.circular(S.scale(context, 12)),
+                                                      BorderRadius.circular((12).w),
                                                 ),
                                               ),
                                             );
@@ -790,7 +788,7 @@ Future<void> showChangePassword(
                                                   SnackBarBehavior.floating,
                                               shape: RoundedRectangleBorder(
                                                 borderRadius:
-                                                    BorderRadius.circular(S.scale(context, 12)),
+                                                    BorderRadius.circular((12).w),
                                               ),
                                             ),
                                           );
@@ -813,7 +811,7 @@ Future<void> showChangePassword(
                                                   SnackBarBehavior.floating,
                                               shape: RoundedRectangleBorder(
                                                 borderRadius:
-                                                    BorderRadius.circular(S.scale(context, 12)),
+                                                    BorderRadius.circular((12).w),
                                               ),
                                             ),
                                           );
@@ -857,19 +855,19 @@ Future<void> showLogoutConfirm(
         backgroundColor: Colors.transparent,
         elevation: 0,
         contentPadding: EdgeInsets.zero,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(S.scale(context, 20))),
-        insetPadding: EdgeInsets.symmetric(horizontal: S.scale(context, 20), vertical: S.scale(context, 40)),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular((20).w)),
+        insetPadding: EdgeInsets.symmetric(horizontal: (20).w, vertical: (40).w),
         content: Container(
           width: double.maxFinite,
-          padding: EdgeInsets.all(S.scale(context, 20)),
+          padding: EdgeInsets.all((20).w),
           decoration: BoxDecoration(
             color: t.bgSurface,
-            border: Border.all(color: t.textPrimary, width: S.scale(context, 2)),
-            borderRadius: BorderRadius.circular(S.scale(context, 20)),
+            border: Border.all(color: t.textPrimary, width: (2).w),
+            borderRadius: BorderRadius.circular((20).w),
             boxShadow: [
               BoxShadow(
                 color: t.textPrimary,
-                offset: Offset(S.scale(context, 3), S.scale(context, 3)),
+                offset: Offset((3).w, (3).w),
                 blurRadius: 0,
               ),
             ],
@@ -877,24 +875,24 @@ Future<void> showLogoutConfirm(
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              SizedBox(height: S.scale(context, 8)),
-              ExcludeSemantics(child: Icon(Icons.logout_rounded, size: S.scale(context, 48), color: t.error)),
-              SizedBox(height: S.scale(context, 16)),
+              SizedBox(height: (8).w),
+              ExcludeSemantics(child: Icon(Icons.logout_rounded, size: (48).w, color: t.error)),
+              SizedBox(height: (16).w),
               Text(
                 'Keluar',
                 style: GoogleFonts.nunito(
                   color: t.textPrimary,
                   fontWeight: FontWeight.w800,
-                  fontSize: S.font(context, 18),
+                  fontSize: (18).sp,
                 ),
               ),
-              SizedBox(height: S.scale(context, 8)),
+              SizedBox(height: (8).w),
               Text(
                 'Apakah kamu yakin ingin keluar?',
-                style: GoogleFonts.nunito(color: t.textSecondary, fontSize: S.font(context, 14)),
+                style: GoogleFonts.nunito(color: t.textSecondary, fontSize: (14).sp),
                 textAlign: TextAlign.center,
               ),
-              SizedBox(height: S.scale(context, 24)),
+              SizedBox(height: (24).w),
               Row(
                 mainAxisAlignment: MainAxisAlignment.end,
                 children: [
@@ -907,7 +905,7 @@ Future<void> showLogoutConfirm(
                       onTap: () => Navigator.of(ctx).pop(),
                     ),
                   ),
-                  SizedBox(width: S.scale(context, 12)),
+                  SizedBox(width: (12).w),
                   Expanded(
                     child: Game3DButton(
                       label: 'Keluar',
@@ -944,7 +942,7 @@ Future<void> showLogoutConfirm(
                                     backgroundColor: t.success,
                                     behavior: SnackBarBehavior.floating,
                                     shape: RoundedRectangleBorder(
-                                      borderRadius: BorderRadius.circular(S.scale(context, 12)),
+                                      borderRadius: BorderRadius.circular((12).w),
                                     ),
                                   ),
                                 );

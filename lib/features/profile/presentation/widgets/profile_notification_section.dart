@@ -6,9 +6,9 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../../../core/network/api_client.dart';
 import '../../../../core/services/fcm_service.dart';
-import '../../../../core/utils/responsive_utils.dart';
 import '../../../../shared/themes/theme_provider.dart';
 import '../../../../shared/services/sound_service.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class ProfileNotificationSection extends ConsumerStatefulWidget {
   final BloomTheme t;
@@ -63,15 +63,15 @@ class ProfileNotificationSectionState
 
     return Container(
       width: double.infinity,
-      padding: EdgeInsets.all(S.scale(context, 20)),
+      padding: EdgeInsets.all((20).w),
       decoration: BoxDecoration(
         color: t.bgSurface,
-        borderRadius: BorderRadius.circular(S.scale(context, 24)),
-        border: Border.all(color: t.textPrimary, width: S.scale(context, 2)),
+        borderRadius: BorderRadius.circular((24).w),
+        border: Border.all(color: t.textPrimary, width: (2).w),
         boxShadow: [
           BoxShadow(
             color: t.textPrimary,
-            offset: Offset(S.scale(context, 3), S.scale(context, 3)),
+            offset: Offset((3).w, (3).w),
             blurRadius: 0,
           ),
         ],
@@ -81,50 +81,50 @@ class ProfileNotificationSectionState
         children: [
           Row(
             children: [
-              ExcludeSemantics(child: Icon(Icons.notifications_rounded, color: t.accent, size: S.scale(context, 20))),
-              SizedBox(width: S.scale(context, 8)),
+              ExcludeSemantics(child: Icon(Icons.notifications_rounded, color: t.accent, size: (20).w)),
+              SizedBox(width: (8).w),
               Text(
                 'Notifikasi',
                 style: GoogleFonts.nunito(
                   color: t.textPrimary,
-                  fontSize: S.font(context, 16),
+                  fontSize: (16).sp,
                   fontWeight: FontWeight.w800,
                 ),
               ),
             ],
           ),
-          SizedBox(height: S.scale(context, 16)),
+          SizedBox(height: (16).w),
           Container(
             width: double.infinity,
-            padding: EdgeInsets.all(S.scale(context, 12)),
+            padding: EdgeInsets.all((12).w),
             decoration: BoxDecoration(
               color: t.bgSurface2.withValues(alpha: 0.4),
-              borderRadius: BorderRadius.circular(S.scale(context, 16)),
+              borderRadius: BorderRadius.circular((16).w),
               border: Border.all(
                 color: t.textPrimary.withValues(alpha: 0.15),
-                width: S.scale(context, 2),
+                width: (2).w,
               ),
             ),
             child: Row(
               children: [
                 Container(
-                  width: S.scale(context, 40),
-                  height: S.scale(context, 40),
+                  width: (40).w,
+                  height: (40).w,
                   decoration: BoxDecoration(
                     color: t.primary.withValues(alpha: 0.1),
-                    borderRadius: BorderRadius.circular(S.scale(context, 12)),
+                    borderRadius: BorderRadius.circular((12).w),
                     border: Border.all(
                       color: t.textPrimary.withValues(alpha: 0.35),
-                      width: S.scale(context, 1),
+                      width: (1).w,
                     ),
                   ),
                   child: ExcludeSemantics(child: Icon(
                     Icons.notifications_outlined,
                     color: t.primary,
-                    size: S.scale(context, 20),
+                    size: (20).w,
                   )),
                 ),
-                SizedBox(width: S.scale(context, 12)),
+                SizedBox(width: (12).w),
                 Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -133,7 +133,7 @@ class ProfileNotificationSectionState
                         'Notifikasi',
                         style: GoogleFonts.nunito(
                           color: t.textPrimary,
-                          fontSize: S.font(context, 14),
+                          fontSize: (14).sp,
                           fontWeight: FontWeight.w700,
                         ),
                       ),
@@ -141,7 +141,7 @@ class ProfileNotificationSectionState
                         'Terima notifikasi belajar',
                         style: GoogleFonts.nunito(
                           color: t.textHint,
-                          fontSize: S.font(context, 12),
+                          fontSize: (12).sp,
                         ),
                       ),
                     ],
@@ -158,16 +158,16 @@ class ProfileNotificationSectionState
               ],
             ),
           ),
-          SizedBox(height: S.scale(context, 12)),
+          SizedBox(height: (12).w),
           Container(
             width: double.infinity,
-            padding: EdgeInsets.all(S.scale(context, 12)),
+            padding: EdgeInsets.all((12).w),
             decoration: BoxDecoration(
               color: t.bgSurface2.withValues(alpha: 0.4),
-              borderRadius: BorderRadius.circular(S.scale(context, 16)),
+              borderRadius: BorderRadius.circular((16).w),
               border: Border.all(
                 color: t.textPrimary.withValues(alpha: 0.15),
-                width: S.scale(context, 2),
+                width: (2).w,
               ),
             ),
             child: Column(
@@ -175,14 +175,14 @@ class ProfileNotificationSectionState
                 Row(
                   children: [
                     Container(
-                      width: S.scale(context, 40),
-                      height: S.scale(context, 40),
+                      width: (40).w,
+                      height: (40).w,
                       decoration: BoxDecoration(
                         color: t.primary.withValues(alpha: 0.1),
-                        borderRadius: BorderRadius.circular(S.scale(context, 12)),
+                        borderRadius: BorderRadius.circular((12).w),
                         border: Border.all(
                           color: t.textPrimary.withValues(alpha: 0.35),
-                          width: S.scale(context, 1),
+                          width: (1).w,
                         ),
                       ),
                       child: ExcludeSemantics(child: Icon(
@@ -190,10 +190,10 @@ class ProfileNotificationSectionState
                             ? Icons.volume_off_rounded
                             : Icons.volume_up_rounded,
                         color: t.primary,
-                        size: S.scale(context, 20),
+                        size: (20).w,
                       )),
                     ),
-                    SizedBox(width: S.scale(context, 12)),
+                    SizedBox(width: (12).w),
                     Expanded(
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
@@ -202,7 +202,7 @@ class ProfileNotificationSectionState
                             'Suara Efek',
                             style: GoogleFonts.nunito(
                               color: t.textPrimary,
-                              fontSize: S.font(context, 14),
+                              fontSize: (14).sp,
                               fontWeight: FontWeight.w700,
                             ),
                           ),
@@ -210,7 +210,7 @@ class ProfileNotificationSectionState
                             'Feedback suara aplikasi',
                             style: GoogleFonts.nunito(
                               color: t.textHint,
-                              fontSize: S.font(context, 12),
+                              fontSize: (12).sp,
                             ),
                           ),
                         ],
@@ -233,11 +233,11 @@ class ProfileNotificationSectionState
                   ],
                 ),
                 if (!sound.isMuted) ...[
-                  SizedBox(height: S.scale(context, 8)),
+                  SizedBox(height: (8).w),
                   Row(
                     children: [
                       ExcludeSemantics(child: Icon(Icons.volume_down_rounded,
-                          color: t.mutedText, size: S.scale(context, 16))),
+                          color: t.mutedText, size: (16).w)),
                       Expanded(
                         child: Slider(
                           value: sound.volume,
@@ -251,7 +251,7 @@ class ProfileNotificationSectionState
                         ),
                       ),
                       ExcludeSemantics(child: Icon(Icons.volume_up_rounded,
-                          color: t.mutedText, size: S.scale(context, 16))),
+                          color: t.mutedText, size: (16).w)),
                     ],
                   ),
                 ],
