@@ -2,8 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../../../../../../shared/themes/theme_provider.dart';
-import '../../../../../../core/utils/responsive_utils.dart';
-
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 class PositionStep extends ConsumerWidget {
   const PositionStep({super.key});
 
@@ -12,32 +11,32 @@ class PositionStep extends ConsumerWidget {
     final t = ref.watch(currentThemeProvider);
 
     return Padding(
-      padding: EdgeInsets.symmetric(horizontal: S.scale(context, 24)),
+      padding: EdgeInsets.symmetric(horizontal: (24).w),
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
           const Spacer(flex: 2),
-          ExcludeSemantics(child: Icon(Icons.celebration_rounded, size: S.scale(context, 64), color: t.primary)),
-          SizedBox(height: S.scale(context, 16)),
+          ExcludeSemantics(child: Icon(Icons.celebration_rounded, size: (64).w, color: t.primary)),
+          SizedBox(height: (16).w),
           Text(
             'Siap Memulai!',
             style: GoogleFonts.nunito(
-              fontSize: S.font(context, 24),
+              fontSize: (24).sp,
               fontWeight: FontWeight.w900,
               color: t.textPrimary,
             ),
           ),
-          SizedBox(height: S.scale(context, 8)),
+          SizedBox(height: (8).w),
           Text(
             'Ini posisi awal kamu. Yuk kejar yang terbaik!',
             textAlign: TextAlign.center,
             style: GoogleFonts.nunito(
-              fontSize: S.font(context, 13),
+              fontSize: (13).sp,
               color: t.mutedText,
               fontWeight: FontWeight.w500,
             ),
           ),
-          SizedBox(height: S.scale(context, 28)),
+          SizedBox(height: (28).w),
           Row(
             children: [
               Expanded(
@@ -48,7 +47,7 @@ class PositionStep extends ConsumerWidget {
                   value: '0',
                 ),
               ),
-              SizedBox(width: S.scale(context, 12)),
+              SizedBox(width: (12).w),
               Expanded(
                 child: _StatCard(
                   t: t,
@@ -57,7 +56,7 @@ class PositionStep extends ConsumerWidget {
                   value: '1',
                 ),
               ),
-              SizedBox(width: S.scale(context, 12)),
+              SizedBox(width: (12).w),
               Expanded(
                 child: _StatCard(
                   t: t,
@@ -68,12 +67,12 @@ class PositionStep extends ConsumerWidget {
               ),
             ],
           ),
-          SizedBox(height: S.scale(context, 28)),
+          SizedBox(height: (28).w),
           Container(
-            padding: EdgeInsets.all(S.scale(context, 18)),
+            padding: EdgeInsets.all((18).w),
             decoration: BoxDecoration(
               color: t.bgSurface2,
-              borderRadius: BorderRadius.circular(S.scale(context, 16)),
+              borderRadius: BorderRadius.circular((16).w),
               border: Border.all(color: t.border),
             ),
             child: Row(
@@ -82,15 +81,15 @@ class PositionStep extends ConsumerWidget {
                   child: Icon(
                     Icons.format_quote_rounded,
                     color: t.primary,
-                    size: S.scale(context, 28),
+                    size: (28).w,
                   ),
                 ),
-                SizedBox(width: S.scale(context, 12)),
+                SizedBox(width: (12).w),
                 Expanded(
                   child: Text(
                     'Perjalanan sejauh ribuan kilometer dimulai dari satu langkah.',
                     style: GoogleFonts.nunito(
-                      fontSize: S.font(context, 12),
+                      fontSize: (12).sp,
                       color: t.textPrimary,
                       fontWeight: FontWeight.w600,
                       fontStyle: FontStyle.italic,
@@ -122,29 +121,29 @@ class _StatCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: EdgeInsets.symmetric(vertical: S.scale(context, 16), horizontal: S.scale(context, 4)),
+      padding: EdgeInsets.symmetric(vertical: (16).w, horizontal: (4).w),
       decoration: BoxDecoration(
         color: t.bgSurface2,
-        borderRadius: BorderRadius.circular(S.scale(context, 14)),
+        borderRadius: BorderRadius.circular((14).w),
         border: Border.all(color: t.border),
       ),
       child: Column(
         children: [
-          ExcludeSemantics(child: Icon(icon, color: t.primary, size: S.scale(context, 24))),
-          SizedBox(height: S.scale(context, 6)),
+          ExcludeSemantics(child: Icon(icon, color: t.primary, size: (24).w)),
+          SizedBox(height: (6).w),
           Text(
             value,
             style: GoogleFonts.nunito(
-              fontSize: S.font(context, 18),
+              fontSize: (18).sp,
               fontWeight: FontWeight.w900,
               color: t.textPrimary,
             ),
           ),
-          SizedBox(height: S.scale(context, 2)),
+          SizedBox(height: (2).w),
           Text(
             label,
             style: GoogleFonts.nunito(
-              fontSize: S.font(context, 10),
+              fontSize: (10).sp,
               color: t.mutedText,
               fontWeight: FontWeight.w600,
             ),

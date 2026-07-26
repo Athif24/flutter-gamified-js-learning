@@ -3,9 +3,7 @@ import 'package:flutter_bounceable/flutter_bounceable.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../../../../../../shared/themes/theme_provider.dart';
-
-import '../../../../../../core/utils/responsive_utils.dart';
-
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 class ThemeStep extends ConsumerStatefulWidget {
   const ThemeStep({super.key});
   @override
@@ -23,30 +21,30 @@ class _ThemeStepState extends ConsumerState<ThemeStep> {
     final themes = allThemes.where((x) => x.isLight == _showLight).toList();
 
     return Padding(
-      padding: EdgeInsets.symmetric(horizontal: S.scale(context, 24)).copyWith(bottom: S.scale(context, 16)),
+      padding: EdgeInsets.symmetric(horizontal: (24).w).copyWith(bottom: (16).w),
       child: Column(
         children: [
-          SizedBox(height: S.scale(context, 64)),
-          ExcludeSemantics(child: Icon(Icons.palette_rounded, size: S.scale(context, 48), color: t.primary)),
-          SizedBox(height: S.scale(context, 12)),
+          SizedBox(height: (64).w),
+          ExcludeSemantics(child: Icon(Icons.palette_rounded, size: (48).w, color: t.primary)),
+          SizedBox(height: (12).w),
           Text(
             'Pilih Tema Favorit',
             style: GoogleFonts.nunito(
-              fontSize: S.font(context, 22),
+              fontSize: (22).sp,
               fontWeight: FontWeight.w900,
               color: t.textPrimary,
             ),
           ),
-          SizedBox(height: S.scale(context, 6)),
+          SizedBox(height: (6).w),
           Text(
             '${allThemes.length} tema tersedia',
             style: GoogleFonts.nunito(
-              fontSize: S.font(context, 12),
+              fontSize: (12).sp,
               color: t.mutedText,
               fontWeight: FontWeight.w500,
             ),
           ),
-          SizedBox(height: S.scale(context, 16)),
+          SizedBox(height: (16).w),
           _TabBar(
             t: t,
             isLight: _showLight,
@@ -54,15 +52,15 @@ class _ThemeStepState extends ConsumerState<ThemeStep> {
               setState(() => _showLight = v);
             },
           ),
-          SizedBox(height: S.scale(context, 16)),
+          SizedBox(height: (16).w),
           Expanded(
             child: GridView.builder(
               physics: const BouncingScrollPhysics(),
               gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                crossAxisCount: S.isTablet(context) ? 5 : 4,
-                mainAxisSpacing: S.scale(context, 12),
-                crossAxisSpacing: S.scale(context, 12),
-                childAspectRatio: S.isTablet(context) ? 0.9 : 0.85,
+                crossAxisCount: MediaQuery.of(context).size.shortestSide >= 600 ? 5 : 4,
+                mainAxisSpacing: (12).w,
+                crossAxisSpacing: (12).w,
+                childAspectRatio: MediaQuery.of(context).size.shortestSide >= 600 ? 0.9 : 0.85,
               ),
               itemCount: themes.length,
               itemBuilder: (_, i) {
@@ -100,8 +98,8 @@ class _TabBar extends StatelessWidget {
     return Container(
       decoration: BoxDecoration(
         color: t.bgSurface2,
-        borderRadius: BorderRadius.circular(S.scale(context, 12)),
-        border: Border.all(color: t.textPrimary, width: S.scale(context, 2)),
+        borderRadius: BorderRadius.circular((12).w),
+        border: Border.all(color: t.textPrimary, width: (2).w),
       ),
       child: Row(
         children: [
@@ -144,16 +142,16 @@ class _TabButton extends StatelessWidget {
     return Bounceable(
       onTap: onTap,
       child: Container(
-        padding: EdgeInsets.symmetric(vertical: S.scale(context, 10)),
+        padding: EdgeInsets.symmetric(vertical: (10).w),
         decoration: BoxDecoration(
           color: selected ? t.primary : Colors.transparent,
-          borderRadius: BorderRadius.circular(S.scale(context, 10)),
-          border: selected ? Border.all(color: t.textPrimary, width: S.scale(context, 2)) : null,
+          borderRadius: BorderRadius.circular((10).w),
+          border: selected ? Border.all(color: t.textPrimary, width: (2).w) : null,
           boxShadow: selected
               ? [
                   BoxShadow(
                     color: t.textPrimary,
-                    offset: Offset(S.scale(context, 2), S.scale(context, 2)),
+                    offset: Offset((2).w, (2).w),
                     blurRadius: 0,
                   ),
                 ]
@@ -165,7 +163,7 @@ class _TabButton extends StatelessWidget {
           style: GoogleFonts.nunito(
             color: selected ? t.primaryContent : t.mutedText,
             fontWeight: FontWeight.w800,
-            fontSize: S.font(context, 14),
+            fontSize: (14).sp,
           ),
         ),
       ),
@@ -193,8 +191,8 @@ class _CircleThemePreview extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         children: [
           Container(
-            width: S.scale(context, 56),
-            height: S.scale(context, 56),
+            width: (56).w,
+            height: (56).w,
             decoration: BoxDecoration(
               shape: BoxShape.circle,
               gradient: LinearGradient(
@@ -205,17 +203,17 @@ class _CircleThemePreview extends StatelessWidget {
               border: selected
                   ? Border.all(
                       color: t.textPrimary.withValues(alpha: 0.7),
-                      width: S.scale(context, 2),
+                      width: (2).w,
                     )
                   : null,
             ),
           ),
-          SizedBox(height: S.scale(context, 6)),
+          SizedBox(height: (6).w),
           Text(
             theme.name,
             style: GoogleFonts.nunito(
               color: t.mutedText,
-              fontSize: S.font(context, 11),
+              fontSize: (11).sp,
               fontWeight: FontWeight.w700,
             ),
             textAlign: TextAlign.center,

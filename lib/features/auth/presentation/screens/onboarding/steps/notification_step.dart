@@ -3,8 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../../../../../../shared/themes/theme_provider.dart';
-import '../../../../../../core/utils/responsive_utils.dart';
-
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 class NotificationStep extends ConsumerStatefulWidget {
   const NotificationStep({super.key});
   @override
@@ -44,7 +43,7 @@ class _NotificationStepState extends ConsumerState<NotificationStep> {
     final t = ref.watch(currentThemeProvider);
 
     return Padding(
-      padding: EdgeInsets.symmetric(horizontal: S.scale(context, 24)),
+      padding: EdgeInsets.symmetric(horizontal: (24).w),
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
@@ -54,39 +53,39 @@ class _NotificationStepState extends ConsumerState<NotificationStep> {
               _granted
                   ? Icons.notifications_active_rounded
                   : Icons.notifications_off_rounded,
-              size: S.scale(context, 56),
+              size: (56).w,
               color: _granted ? t.primary : t.mutedText,
             ),
           ),
-          SizedBox(height: S.scale(context, 16)),
+          SizedBox(height: (16).w),
           Text(
             'Notifikasi',
             style: GoogleFonts.nunito(
-              fontSize: S.font(context, 22),
+              fontSize: (22).sp,
               fontWeight: FontWeight.w900,
               color: t.textPrimary,
             ),
           ),
-          SizedBox(height: S.scale(context, 8)),
+          SizedBox(height: (8).w),
           Text(
             'Dapatkan pengingat dan info terbaru dari Bloom',
             textAlign: TextAlign.center,
             style: GoogleFonts.nunito(
-              fontSize: S.font(context, 13),
+              fontSize: (13).sp,
               color: t.mutedText,
               fontWeight: FontWeight.w500,
             ),
           ),
-          SizedBox(height: S.scale(context, 24)),
+          SizedBox(height: (24).w),
           if (_checked)
             Container(
               width: double.infinity,
-              padding: EdgeInsets.all(S.scale(context, 14)),
+              padding: EdgeInsets.all((14).w),
               decoration: BoxDecoration(
                 color: _granted
                     ? t.success.withValues(alpha: 0.1)
                     : t.bgSurface2,
-                borderRadius: BorderRadius.circular(S.scale(context, 14)),
+                borderRadius: BorderRadius.circular((14).w),
                 border: Border.all(
                   color: _granted ? t.success.withValues(alpha: 0.3) : t.border,
                 ),
@@ -99,10 +98,10 @@ class _NotificationStepState extends ConsumerState<NotificationStep> {
                           ? Icons.check_circle_rounded
                           : Icons.error_outline_rounded,
                       color: _granted ? t.success : t.mutedText,
-                      size: S.scale(context, 24),
+                      size: (24).w,
                     ),
                   ),
-                  SizedBox(width: S.scale(context, 12)),
+                  SizedBox(width: (12).w),
                   Expanded(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
@@ -113,17 +112,17 @@ class _NotificationStepState extends ConsumerState<NotificationStep> {
                               : 'Notifikasi Tidak Aktif',
                           style: GoogleFonts.nunito(
                             fontWeight: FontWeight.w700,
-                            fontSize: S.font(context, 13),
+                            fontSize: (13).sp,
                             color: t.textPrimary,
                           ),
                         ),
-                        SizedBox(height: S.scale(context, 2)),
+                        SizedBox(height: (2).w),
                         Text(
                           _granted
                               ? 'Kamu akan menerima pengingat streak dan info dari Bloom'
                               : 'Aktifkan lewat Pengaturan > Aplikasi > Bloom',
                           style: GoogleFonts.nunito(
-                            fontSize: S.font(context, 11),
+                            fontSize: (11).sp,
                             color: t.mutedText,
                             fontWeight: FontWeight.w500,
                           ),
@@ -134,7 +133,7 @@ class _NotificationStepState extends ConsumerState<NotificationStep> {
                 ],
               ),
             ),
-          SizedBox(height: S.scale(context, 16)),
+          SizedBox(height: (16).w),
           _NotifCard(
             t: t,
             icon: Icons.local_fire_department_rounded,
@@ -142,7 +141,7 @@ class _NotificationStepState extends ConsumerState<NotificationStep> {
             title: 'Pengingat Streak',
             desc: 'Dapatkan notifikasi setiap hari buat jaga streak belajarmu',
           ),
-          SizedBox(height: S.scale(context, 12)),
+          SizedBox(height: (12).w),
           _NotifCard(
             t: t,
             icon: Icons.campaign_rounded,
@@ -174,24 +173,24 @@ class _NotifCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: EdgeInsets.all(S.scale(context, 14)),
+      padding: EdgeInsets.all((14).w),
       decoration: BoxDecoration(
         color: t.bgSurface2,
-        borderRadius: BorderRadius.circular(S.scale(context, 14)),
+        borderRadius: BorderRadius.circular((14).w),
         border: Border.all(color: t.border),
       ),
       child: Row(
         children: [
           Container(
-            width: S.scale(context, 42),
-            height: S.scale(context, 42),
+            width: (42).w,
+            height: (42).w,
             decoration: BoxDecoration(
               color: iconColor.withValues(alpha: 0.15),
-              borderRadius: BorderRadius.circular(S.scale(context, 12)),
+              borderRadius: BorderRadius.circular((12).w),
             ),
-            child: ExcludeSemantics(child: Icon(icon, color: iconColor, size: S.scale(context, 22))),
+            child: ExcludeSemantics(child: Icon(icon, color: iconColor, size: (22).w)),
           ),
-          SizedBox(width: S.scale(context, 14)),
+          SizedBox(width: (14).w),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -200,15 +199,15 @@ class _NotifCard extends StatelessWidget {
                   title,
                   style: GoogleFonts.nunito(
                     fontWeight: FontWeight.w700,
-                    fontSize: S.font(context, 13),
+                    fontSize: (13).sp,
                     color: t.textPrimary,
                   ),
                 ),
-                SizedBox(height: S.scale(context, 2)),
+                SizedBox(height: (2).w),
                 Text(
                   desc,
                   style: GoogleFonts.nunito(
-                    fontSize: S.font(context, 11),
+                    fontSize: (11).sp,
                     color: t.mutedText,
                     fontWeight: FontWeight.w500,
                   ),

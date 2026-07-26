@@ -5,8 +5,6 @@ import 'package:go_router/go_router.dart';
 import '../../../../../core/services/cloudinary_service.dart';
 import '../../../../../shared/themes/theme_provider.dart';
 import '../../../../../shared/widgets/game_3d_button.dart';
-import '../../../../../core/utils/responsive_utils.dart';
-
 import '../../providers/auth_provider.dart';
 import 'steps/welcome_step.dart';
 import 'steps/profile_step.dart';
@@ -14,6 +12,7 @@ import 'steps/theme_step.dart';
 import 'steps/sound_step.dart';
 import 'steps/notification_step.dart';
 import 'steps/position_step.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class OnboardingScreen extends ConsumerStatefulWidget {
   const OnboardingScreen({super.key});
@@ -90,7 +89,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
   Widget build(BuildContext context) {
     final t = ref.watch(currentThemeProvider);
     final progress = (_current + 1) / _steps.length;
-    double rs(double px) => S.scale(context, px);
+    double rs(double px) => px.w;
 
     return Scaffold(
       backgroundColor: t.bgPrimary,
@@ -143,7 +142,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                   ),
                   SizedBox(height: rs(16)),
                   ClipRRect(
-                    borderRadius: BorderRadius.circular(S.scale(context, 6)),
+                    borderRadius: BorderRadius.circular((6).w),
                     child: LinearProgressIndicator(
                       value: progress,
                       minHeight: rs(6),

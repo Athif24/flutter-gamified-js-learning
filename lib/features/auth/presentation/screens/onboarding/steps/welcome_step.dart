@@ -2,8 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../../../../../../shared/themes/theme_provider.dart';
-import '../../../../../../core/utils/responsive_utils.dart';
-
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 class WelcomeStep extends ConsumerWidget {
   const WelcomeStep({super.key});
 
@@ -17,38 +16,38 @@ class WelcomeStep extends ConsumerWidget {
         child: ConstrainedBox(
           constraints: BoxConstraints(minHeight: constraints.maxHeight),
           child: Padding(
-            padding: EdgeInsets.symmetric(horizontal: S.scale(context, 24)),
+            padding: EdgeInsets.symmetric(horizontal: (24).w),
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 ExcludeSemantics(
                   child: Icon(
                     Icons.auto_awesome_rounded,
-                    size: S.scale(context, 56),
+                    size: (56).w,
                     color: t.primary,
                   ),
                 ),
-                SizedBox(height: S.scale(context, 12)),
+                SizedBox(height: (12).w),
                 Text(
                   'Selamat Datang, Developer Baru!',
                   textAlign: TextAlign.center,
                   style: GoogleFonts.nunito(
-                    fontSize: S.font(context, 22),
+                    fontSize: (22).sp,
                     fontWeight: FontWeight.w900,
                     color: t.textPrimary,
                   ),
                 ),
-                SizedBox(height: S.scale(context, 6)),
+                SizedBox(height: (6).w),
                 Text(
                   'Siap-siap jadi master JavaScript bareng Bloom',
                   textAlign: TextAlign.center,
                   style: GoogleFonts.nunito(
-                    fontSize: S.font(context, 16),
+                    fontSize: (16).sp,
                     color: t.mutedText,
                     fontWeight: FontWeight.w500,
                   ),
                 ),
-                SizedBox(height: S.scale(context, 20)),
+                SizedBox(height: (20).w),
                 ..._benefits.map(
                   (b) => _BenefitCard(
                     t: t,
@@ -111,19 +110,19 @@ class _BenefitCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: EdgeInsets.only(bottom: S.scale(context, 12)),
+      padding: EdgeInsets.only(bottom: (12).w),
       child: Row(
         children: [
           Container(
-            width: S.scale(context, 44),
-            height: S.scale(context, 44),
+            width: (44).w,
+            height: (44).w,
             decoration: BoxDecoration(
               color: t.bgSurface2,
-              borderRadius: BorderRadius.circular(S.scale(context, 12)),
+              borderRadius: BorderRadius.circular((12).w),
             ),
-            child: ExcludeSemantics(child: Icon(icon, color: t.primary, size: S.scale(context, 22))),
+            child: ExcludeSemantics(child: Icon(icon, color: t.primary, size: (22).w)),
           ),
-          SizedBox(width: S.scale(context, 14)),
+          SizedBox(width: (14).w),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -132,15 +131,15 @@ class _BenefitCard extends StatelessWidget {
                   title,
                   style: GoogleFonts.nunito(
                     fontWeight: FontWeight.w700,
-                    fontSize: S.font(context, 14),
+                    fontSize: (14).sp,
                     color: t.textPrimary,
                   ),
                 ),
-                SizedBox(height: S.scale(context, 2)),
+                SizedBox(height: (2).w),
                 Text(
                   desc,
                   style: GoogleFonts.nunito(
-                    fontSize: S.font(context, 12),
+                    fontSize: (12).sp,
                     color: t.mutedText,
                     fontWeight: FontWeight.w500,
                   ),

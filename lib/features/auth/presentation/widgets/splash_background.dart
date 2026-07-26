@@ -1,10 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:google_fonts/google_fonts.dart';
-
-import '../../../../core/utils/responsive_utils.dart';
 import '../../../../shared/themes/theme_provider.dart';
 import 'splash_painter.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class SplashBackground extends ConsumerWidget {
   const SplashBackground({super.key});
@@ -57,7 +56,7 @@ class SplashBackground extends ConsumerWidget {
                   child: Text(
                     p.$1,
                     style: GoogleFonts.jetBrainsMono(
-                      fontSize: S.font(context, 11),
+                      fontSize: (11).sp,
                       color: const Color(0xFFEF9F27),
                     ),
                   ),
@@ -76,7 +75,7 @@ class SplashBackground extends ConsumerWidget {
                     'BLOOM',
                     textAlign: TextAlign.center,
                     style: GoogleFonts.jetBrainsMono(
-                      fontSize: S.font(context, 48),
+                      fontSize: (48).sp,
                       fontWeight: FontWeight.w800,
                       color: const Color(0xFFEF9F27),
                     ),
@@ -85,7 +84,7 @@ class SplashBackground extends ConsumerWidget {
                   Center(
                     child: Container(
                       width: w * 0.204,
-                      height: S.scale(context, 3),
+                      height: (3).w,
                       color: const Color(0xFFEF9F27),
                     ),
                   ),
@@ -94,7 +93,7 @@ class SplashBackground extends ConsumerWidget {
                     'LEVEL UP YOUR THINKING',
                     textAlign: TextAlign.center,
                     style: GoogleFonts.jetBrainsMono(
-                      fontSize: S.font(context, 15),
+                      fontSize: (15).sp,
                       color: isDark
                           ? const Color.fromARGB(230, 220, 220, 220)
                           : const Color.fromARGB(230, 60, 60, 60),
@@ -104,7 +103,7 @@ class SplashBackground extends ConsumerWidget {
                   Center(
                     child: _ProgressBar(
                       barWidth: w * 0.296,
-                      barHeight: S.scale(context, 4),
+                      barHeight: (4).w,
                       isDark: isDark,
                     ),
                   ),
@@ -160,7 +159,7 @@ class _ProgressBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final dotRadius = S.scale(context, 6);
+    final dotRadius = (6).w;
 
     return SizedBox(
       width: barWidth,

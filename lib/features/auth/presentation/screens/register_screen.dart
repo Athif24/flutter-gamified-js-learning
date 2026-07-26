@@ -6,9 +6,7 @@ import 'package:google_fonts/google_fonts.dart';
 import '../../../../shared/themes/theme_provider.dart';
 import '../../../../shared/widgets/game_3d_button.dart';
 import '../providers/auth_provider.dart';
-
-import '../../../../core/utils/responsive_utils.dart';
-
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 class RegisterScreen extends ConsumerStatefulWidget {
   const RegisterScreen({super.key});
   @override
@@ -51,23 +49,23 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
   InputDecoration _inputDecoration(String hint, IconData icon, BloomTheme t) {
     return InputDecoration(
       hintText: hint,
-      hintStyle: GoogleFonts.nunito(color: t.mutedText, fontSize: S.font(context, 13)),
-      prefixIcon: ExcludeSemantics(child: Icon(icon, color: t.textPrimary, size: S.scale(context, 20))),
+      hintStyle: GoogleFonts.nunito(color: t.mutedText, fontSize: (13).sp),
+      prefixIcon: ExcludeSemantics(child: Icon(icon, color: t.textPrimary, size: (20).w)),
       filled: true,
       fillColor: t.bgSurface2,
       border: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(S.scale(context, 10)),
-        borderSide: BorderSide(color: t.textPrimary, width: S.scale(context, 2)),
+        borderRadius: BorderRadius.circular((10).w),
+        borderSide: BorderSide(color: t.textPrimary, width: (2).w),
       ),
       enabledBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(S.scale(context, 10)),
-        borderSide: BorderSide(color: t.border, width: S.scale(context, 2)),
+        borderRadius: BorderRadius.circular((10).w),
+        borderSide: BorderSide(color: t.border, width: (2).w),
       ),
       focusedBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(S.scale(context, 10)),
-        borderSide: BorderSide(color: t.primary, width: S.scale(context, 2)),
+        borderRadius: BorderRadius.circular((10).w),
+        borderSide: BorderSide(color: t.primary, width: (2).w),
       ),
-      contentPadding: EdgeInsets.symmetric(horizontal: S.scale(context, 16), vertical: S.scale(context, 14)),
+      contentPadding: EdgeInsets.symmetric(horizontal: (16).w, vertical: (14).w),
     );
   }
 
@@ -88,7 +86,7 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
             SliverFillRemaining(
               hasScrollBody: false,
                 child: Padding(
-                  padding: EdgeInsets.symmetric(horizontal: S.scale(context, 24)),
+                  padding: EdgeInsets.symmetric(horizontal: (24).w),
                 child: Column(
                   children: [
                     const Spacer(flex: 2),
@@ -100,12 +98,12 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                                 children: [
                                   Container(
                                     padding: EdgeInsets.symmetric(
-                                      horizontal: S.scale(context, 12),
-                                      vertical: S.scale(context, 3),
+                                      horizontal: (12).w,
+                                      vertical: (3).w,
                                     ),
                                     decoration: BoxDecoration(
                                       color: t.primary.withValues(alpha: 0.15),
-                                      borderRadius: BorderRadius.circular(S.scale(context, 20)),
+                                      borderRadius: BorderRadius.circular((20).w),
                                       border: Border.all(
                                         color: t.primary.withValues(
                                           alpha: 0.35,
@@ -115,33 +113,33 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                                     child: Text(
                                       'Welcome to Bloom',
                                       style: GoogleFonts.nunito(
-                                          fontSize: S.font(context, 12),
+                                          fontSize: (12).sp,
                                         fontWeight: FontWeight.w600,
                                         color: t.textPrimary,
-                                        letterSpacing: S.scale(context, 0.5),
+                                        letterSpacing: (0.5).w,
                                       ),
                                     ),
                                   ),
-                                  SizedBox(height: S.scale(context, 8)),
+                                  SizedBox(height: (8).w),
                                   Row(
                                     mainAxisSize: MainAxisSize.min,
                                     children: [
                                       Container(
-                                        width: S.scale(context, 44),
-                                        height: S.scale(context, 44),
+                                        width: (44).w,
+                                        height: (44).w,
                                         decoration: BoxDecoration(
                                           color: t.primary,
                                           borderRadius: BorderRadius.circular(
-                                            S.scale(context, 12),
+                                            (12).w,
                                           ),
                                           border: Border.all(
                                             color: t.textPrimary,
-                                            width: S.scale(context, 2),
+                                            width: (2).w,
                                           ),
                                           boxShadow: [
                                             BoxShadow(
                                               color: t.textPrimary,
-                                              offset: Offset(S.scale(context, 2), S.scale(context, 2)),
+                                              offset: Offset((2).w, (2).w),
                                               blurRadius: 0,
                                             ),
                                           ],
@@ -150,16 +148,16 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                                           colorFilter: ColorFilter.mode(t.primaryContent, BlendMode.srcIn),
                                           child: Image.asset(
                                             'assets/logo/logo_app.png',
-                                            width: S.scale(context, 22),
-                                            height: S.scale(context, 22),
+                                            width: (22).w,
+                                            height: (22).w,
                                           ),
                                         ),
                                       ),
-                                      SizedBox(width: S.scale(context, 10)),
+                                      SizedBox(width: (10).w),
                                       Text(
                                         'Bloom',
                                         style: GoogleFonts.nunito(
-                                          fontSize: S.font(context, 28),
+                                          fontSize: (28).sp,
                                           fontWeight: FontWeight.w900,
                                           color: t.textPrimary,
                                         ),
@@ -173,19 +171,19 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                               .scale(begin: const Offset(.8, .8)),
                     ),
 
-                    SizedBox(height: S.scale(context, 32)),
+                    SizedBox(height: (32).w),
 
                     // Form card — Neo Brutalism
                     Container(
-                      padding: EdgeInsets.all(S.scale(context, 22)),
+                      padding: EdgeInsets.all((22).w),
                       decoration: BoxDecoration(
                         color: t.bgSurface,
-                        borderRadius: BorderRadius.circular(S.scale(context, 10)),
-                        border: Border.all(color: t.textPrimary, width: S.scale(context, 2)),
+                        borderRadius: BorderRadius.circular((10).w),
+                        border: Border.all(color: t.textPrimary, width: (2).w),
                         boxShadow: [
                           BoxShadow(
                             color: t.textPrimary,
-                            offset: Offset(S.scale(context, 3), S.scale(context, 3)),
+                            offset: Offset((3).w, (3).w),
                             blurRadius: 0,
                           ),
                         ],
@@ -205,7 +203,7 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                                   ? 'Min. 3 karakter'
                                   : null,
                             ),
-                            SizedBox(height: S.scale(context, 14)),
+                            SizedBox(height: (14).w),
                             _buildField(
                               'Email',
                               _emailCtrl,
@@ -217,7 +215,7 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                                   ? 'Email tidak valid'
                                   : null,
                             ),
-                            SizedBox(height: S.scale(context, 14)),
+                            SizedBox(height: (14).w),
                             _buildPasswordField(
                               'Password',
                               _passCtrl,
@@ -228,7 +226,7 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                                   ? 'Min. 6 karakter'
                                   : null,
                             ),
-                            SizedBox(height: S.scale(context, 14)),
+                            SizedBox(height: (14).w),
                             _buildPasswordField(
                               'Konfirmasi Password',
                               _confCtrl,
@@ -242,14 +240,14 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                             ),
 
                             if (auth.error != null) ...[
-                              SizedBox(height: S.scale(context, 12)),
+                              SizedBox(height: (12).w),
                               Container(
                                 width: double.infinity,
-                                padding: EdgeInsets.all(S.scale(context, 12)),
+                                padding: EdgeInsets.all((12).w),
                                 decoration: BoxDecoration(
                                   color: t.error.withValues(alpha: 0.1),
-                                  borderRadius: BorderRadius.circular(S.scale(context, 10)),
-                                  border: Border.all(color: t.error, width: S.scale(context, 2)),
+                                  borderRadius: BorderRadius.circular((10).w),
+                                  border: Border.all(color: t.error, width: (2).w),
                                 ),
                                 child: FittedBox(
                                   fit: BoxFit.scaleDown,
@@ -257,7 +255,7 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                                     auth.error!,
                                     style: GoogleFonts.nunito(
                                       color: t.error,
-                                      fontSize: S.font(context, 12),
+                                      fontSize: (12).sp,
                                       fontWeight: FontWeight.w600,
                                     ),
                                   ),
@@ -265,7 +263,7 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                               ).animate().fadeIn().shakeX(),
                             ],
 
-                            SizedBox(height: S.scale(context, 20)),
+                            SizedBox(height: (20).w),
 
                             SizedBox(
                               width: double.infinity,
@@ -274,7 +272,7 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                                 color: t.primary,
                                 shadowColor: t.textPrimary,
                                 textColor: t.primaryContent,
-                                horizontalPadding: S.scale(context, 16),
+                                horizontalPadding: (16).w,
                                 isLoading: auth.isLoading,
                                 onTap: auth.isLoading ? null : _submit,
                                 child: auth.isLoading
@@ -287,15 +285,15 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                                             'Daftar & Mulai Belajar',
                                             style: GoogleFonts.nunito(
                                               fontWeight: FontWeight.w800,
-                                              fontSize: S.font(context, 14),
+                                              fontSize: (14).sp,
                                               color: t.primaryContent,
                                             ),
                                           ),
-                                          SizedBox(width: S.scale(context, 8)),
+                                          SizedBox(width: (8).w),
                                           Icon(
                                             Icons.rocket_launch_rounded,
                                             color: t.primaryContent,
-                                            size: S.scale(context, 16),
+                                            size: (16).w,
                                           ),
                                         ],
                                       ),
@@ -305,7 +303,7 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                         ),
                       ),
                     ).animate().fadeIn(delay: 160.ms).slideY(begin: 0.1),
-                    SizedBox(height: S.scale(context, 12)),
+                    SizedBox(height: (12).w),
 
                     Row(
                       mainAxisAlignment: MainAxisAlignment.center,
@@ -314,7 +312,7 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                           'Sudah punya akun? ',
                           style: GoogleFonts.nunito(
                             color: t.mutedText,
-                          fontSize: S.font(context, 14),
+                          fontSize: (14).sp,
                         ),
                       ),
                       GestureDetector(
@@ -325,7 +323,7 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                           'Masuk',
                           style: GoogleFonts.nunito(
                             color: t.primary,
-                            fontSize: S.font(context, 14),
+                            fontSize: (14).sp,
                               fontWeight: FontWeight.w800,
                               decoration: TextDecoration.underline,
                               decorationColor: t.primary,
@@ -360,12 +358,12 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
           Text(
             label,
             style: GoogleFonts.nunito(
-              fontSize: S.font(context, 13),
+              fontSize: (13).sp,
               fontWeight: FontWeight.w700,
               color: t.textPrimary,
             ),
           ),
-          SizedBox(height: S.scale(context, 8)),
+          SizedBox(height: (8).w),
           TextFormField(
             controller: ctrl,
             keyboardType: keyboardType,
@@ -391,12 +389,12 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
           Text(
             label,
             style: GoogleFonts.nunito(
-              fontSize: S.font(context, 13),
+              fontSize: (13).sp,
               fontWeight: FontWeight.w700,
               color: t.textPrimary,
             ),
           ),
-          SizedBox(height: S.scale(context, 8)),
+          SizedBox(height: (8).w),
           TextFormField(
             controller: ctrl,
             obscureText: obscure,
@@ -408,7 +406,7 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                     ? Icons.visibility_off_outlined
                     : Icons.visibility_outlined,
                 color: t.mutedText,
-                size: S.scale(context, 20),
+                size: (20).w,
               ),
               onPressed: () {
                 toggle();

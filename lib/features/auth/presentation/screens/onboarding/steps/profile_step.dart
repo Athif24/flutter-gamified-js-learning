@@ -5,8 +5,8 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:wechat_assets_picker/wechat_assets_picker.dart';
 
 import '../../../../../../shared/themes/theme_provider.dart';
-import '../../../../../../core/utils/responsive_utils.dart';
 import '../../../../../../features/profile/presentation/widgets/crop_screen.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class ProfileStep extends ConsumerWidget {
   final File? avatarFile;
@@ -18,32 +18,32 @@ class ProfileStep extends ConsumerWidget {
     final t = ref.watch(currentThemeProvider);
 
     return Padding(
-      padding: EdgeInsets.symmetric(horizontal: S.scale(context, 24)),
+      padding: EdgeInsets.symmetric(horizontal: (24).w),
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
           const Spacer(flex: 2),
-          ExcludeSemantics(child: Icon(Icons.face_rounded, size: S.scale(context, 56), color: t.primary)),
-          SizedBox(height: S.scale(context, 16)),
+          ExcludeSemantics(child: Icon(Icons.face_rounded, size: (56).w, color: t.primary)),
+          SizedBox(height: (16).w),
           Text(
             'Pilih Foto Profil',
             style: GoogleFonts.nunito(
-              fontSize: S.font(context, 22),
+              fontSize: (22).sp,
               fontWeight: FontWeight.w900,
               color: t.textPrimary,
             ),
           ),
-          SizedBox(height: S.scale(context, 8)),
+          SizedBox(height: (8).w),
           Text(
             'Tambahkan foto agar teman-temanmu bisa mengenalimu',
             textAlign: TextAlign.center,
             style: GoogleFonts.nunito(
-              fontSize: S.font(context, 13),
+              fontSize: (13).sp,
               color: t.mutedText,
               fontWeight: FontWeight.w500,
             ),
           ),
-          SizedBox(height: S.scale(context, 24)),
+          SizedBox(height: (24).w),
           GestureDetector(
             onTap: () {
               _pickAvatar(context, ref, t);
@@ -54,16 +54,16 @@ class ProfileStep extends ConsumerWidget {
               child: Stack(
                 children: [
                   Container(
-                    width: S.scale(context, 110),
-                    height: S.scale(context, 110),
+                    width: (110).w,
+                    height: (110).w,
                     decoration: BoxDecoration(
                       shape: BoxShape.circle,
                       color: t.bgSurface2,
-                      border: Border.all(color: t.textPrimary, width: S.scale(context, 3)),
+                      border: Border.all(color: t.textPrimary, width: (3).w),
                       boxShadow: [
                         BoxShadow(
                           color: t.textPrimary,
-                          offset: Offset(S.scale(context, 3), S.scale(context, 3)),
+                          offset: Offset((3).w, (3).w),
                           blurRadius: 0,
                         ),
                       ],
@@ -73,35 +73,35 @@ class ProfileStep extends ConsumerWidget {
                             child: Image.file(
                               avatarFile!,
                               fit: BoxFit.cover,
-                              width: S.scale(context, 110),
-                              height: S.scale(context, 110),
+                              width: (110).w,
+                              height: (110).w,
                             ),
                           )
-                        : Icon(Icons.person_rounded, size: S.scale(context, 48), color: t.mutedText),
+                        : Icon(Icons.person_rounded, size: (48).w, color: t.mutedText),
                   ),
                   Positioned(
                     bottom: 0,
                     right: 0,
                     child: Container(
-                      width: S.scale(context, 36),
-                      height: S.scale(context, 36),
+                      width: (36).w,
+                      height: (36).w,
                       decoration: BoxDecoration(
                         color: t.primary,
                         shape: BoxShape.circle,
-                        border: Border.all(color: t.textPrimary, width: S.scale(context, 2)),
+                        border: Border.all(color: t.textPrimary, width: (2).w),
                       ),
-                      child: Icon(Icons.camera_alt_rounded, size: S.scale(context, 18), color: t.primaryContent),
+                      child: Icon(Icons.camera_alt_rounded, size: (18).w, color: t.primaryContent),
                     ),
                   ),
                 ],
               ),
             ),
           ),
-          SizedBox(height: S.scale(context, 8)),
+          SizedBox(height: (8).w),
           Text(
             avatarFile != null ? 'Tap untuk ganti foto' : 'Tap untuk upload foto',
             style: GoogleFonts.nunito(
-              fontSize: S.font(context, 12),
+              fontSize: (12).sp,
               color: t.mutedText,
               fontWeight: FontWeight.w500,
             ),

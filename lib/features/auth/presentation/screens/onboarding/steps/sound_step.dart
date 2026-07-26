@@ -3,8 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../../../../../../shared/services/sound_service.dart';
 import '../../../../../../shared/themes/theme_provider.dart';
-import '../../../../../../core/utils/responsive_utils.dart';
-
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 class SoundStep extends ConsumerStatefulWidget {
   const SoundStep({super.key});
   @override
@@ -18,7 +17,7 @@ class _SoundStepState extends ConsumerState<SoundStep> {
     final sound = ref.watch(soundProvider);
 
     return Padding(
-      padding: EdgeInsets.symmetric(horizontal: S.scale(context, 24)),
+      padding: EdgeInsets.symmetric(horizontal: (24).w),
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
@@ -26,35 +25,35 @@ class _SoundStepState extends ConsumerState<SoundStep> {
           ExcludeSemantics(
             child: Icon(
               sound.isMuted ? Icons.volume_off_rounded : Icons.volume_up_rounded,
-              size: S.scale(context, 56),
+              size: (56).w,
               color: sound.isMuted ? t.mutedText : t.primary,
             ),
           ),
-          SizedBox(height: S.scale(context, 16)),
+          SizedBox(height: (16).w),
           Text(
             'Atur Suara',
             style: GoogleFonts.nunito(
-              fontSize: S.font(context, 22),
+              fontSize: (22).sp,
               fontWeight: FontWeight.w900,
               color: t.textPrimary,
             ),
           ),
-          SizedBox(height: S.scale(context, 8)),
+          SizedBox(height: (8).w),
           Text(
             'Dengar feedback suara saat jawab quiz',
             textAlign: TextAlign.center,
             style: GoogleFonts.nunito(
-              fontSize: S.font(context, 13),
+              fontSize: (13).sp,
               color: t.mutedText,
               fontWeight: FontWeight.w500,
             ),
           ),
-          SizedBox(height: S.scale(context, 32)),
+          SizedBox(height: (32).w),
           Container(
-            padding: EdgeInsets.all(S.scale(context, 20)),
+            padding: EdgeInsets.all((20).w),
             decoration: BoxDecoration(
               color: t.bgSurface2,
-              borderRadius: BorderRadius.circular(S.scale(context, 16)),
+              borderRadius: BorderRadius.circular((16).w),
               border: Border.all(color: t.border),
             ),
             child: Column(
@@ -65,15 +64,15 @@ class _SoundStepState extends ConsumerState<SoundStep> {
                       child: Icon(
                         Icons.notifications_active_rounded,
                         color: t.primary,
-                        size: S.scale(context, 20),
+                        size: (20).w,
                       ),
                     ),
-                    SizedBox(width: S.scale(context, 12)),
+                    SizedBox(width: (12).w),
                     Text(
                       'Suara Efek',
                       style: GoogleFonts.nunito(
                         fontWeight: FontWeight.w700,
-                        fontSize: S.font(context, 14),
+                        fontSize: (14).sp,
                         color: t.textPrimary,
                       ),
                     ),
@@ -86,10 +85,10 @@ class _SoundStepState extends ConsumerState<SoundStep> {
                         s.setMuted(!s.isMuted);
                       },
                       child: Container(
-                        width: S.scale(context, 48),
-                        height: S.scale(context, 26),
+                        width: (48).w,
+                        height: (26).w,
                         decoration: BoxDecoration(
-                          borderRadius: BorderRadius.circular(S.scale(context, 13)),
+                          borderRadius: BorderRadius.circular((13).w),
                           color: sound.isMuted ? t.border : t.primary,
                         ),
                         child: AnimatedAlign(
@@ -98,9 +97,9 @@ class _SoundStepState extends ConsumerState<SoundStep> {
                               ? Alignment.centerLeft
                               : Alignment.centerRight,
                           child: Container(
-                            width: S.scale(context, 22),
-                            height: S.scale(context, 22),
-                            margin: EdgeInsets.all(S.scale(context, 2)),
+                            width: (22).w,
+                            height: (22).w,
+                            margin: EdgeInsets.all((2).w),
                             decoration: BoxDecoration(
                               shape: BoxShape.circle,
                               color: t.bgPrimary,
@@ -111,14 +110,14 @@ class _SoundStepState extends ConsumerState<SoundStep> {
                     ),
                   ],
                 ),
-                SizedBox(height: S.scale(context, 16)),
+                SizedBox(height: (16).w),
                 Row(
                   children: [
                     ExcludeSemantics(
                       child: Icon(
                         Icons.volume_down_rounded,
                         color: t.mutedText,
-                        size: S.scale(context, 18),
+                        size: (18).w,
                       ),
                     ),
                     Expanded(
@@ -139,7 +138,7 @@ class _SoundStepState extends ConsumerState<SoundStep> {
                       child: Icon(
                         Icons.volume_up_rounded,
                         color: t.mutedText,
-                        size: S.scale(context, 18),
+                        size: (18).w,
                       ),
                     ),
                   ],
@@ -147,7 +146,7 @@ class _SoundStepState extends ConsumerState<SoundStep> {
               ],
             ),
           ),
-          SizedBox(height: S.scale(context, 20)),
+          SizedBox(height: (20).w),
           Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
@@ -157,7 +156,7 @@ class _SoundStepState extends ConsumerState<SoundStep> {
                 color: t.success,
                 onTap: () => ref.read(soundProvider).playCorrect(),
               ),
-              SizedBox(width: S.scale(context, 16)),
+              SizedBox(width: (16).w),
               _PreviewButton(
                 t: t,
                 label: 'Reward',
@@ -166,11 +165,11 @@ class _SoundStepState extends ConsumerState<SoundStep> {
               ),
             ],
           ),
-          SizedBox(height: S.scale(context, 8)),
+          SizedBox(height: (8).w),
           Text(
             'Tap tombol di atas untuk preview suara',
             style: GoogleFonts.nunito(
-              fontSize: S.font(context, 11),
+              fontSize: (11).sp,
               color: t.mutedText,
               fontWeight: FontWeight.w500,
             ),
@@ -199,15 +198,15 @@ class _PreviewButton extends StatelessWidget {
     return GestureDetector(
       onTap: onTap,
       child: Container(
-        padding: EdgeInsets.symmetric(horizontal: S.scale(context, 20), vertical: S.scale(context, 10)),
+        padding: EdgeInsets.symmetric(horizontal: (20).w, vertical: (10).w),
         decoration: BoxDecoration(
           color: color,
-          borderRadius: BorderRadius.circular(S.scale(context, 10)),
-          border: Border.all(color: t.textPrimary, width: S.scale(context, 2)),
+          borderRadius: BorderRadius.circular((10).w),
+          border: Border.all(color: t.textPrimary, width: (2).w),
           boxShadow: [
             BoxShadow(
               color: t.textPrimary,
-              offset: Offset(S.scale(context, 2), S.scale(context, 2)),
+              offset: Offset((2).w, (2).w),
               blurRadius: 0,
             ),
           ],
@@ -215,13 +214,13 @@ class _PreviewButton extends StatelessWidget {
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(Icons.play_arrow_rounded, color: t.bgPrimary, size: S.scale(context, 18)),
-            SizedBox(width: S.scale(context, 6)),
+            Icon(Icons.play_arrow_rounded, color: t.bgPrimary, size: (18).w),
+            SizedBox(width: (6).w),
             Text(
               label,
               style: GoogleFonts.nunito(
                 fontWeight: FontWeight.w800,
-                fontSize: S.font(context, 12),
+                fontSize: (12).sp,
                 color: t.bgPrimary,
               ),
             ),

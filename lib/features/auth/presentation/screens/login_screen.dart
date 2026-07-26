@@ -9,9 +9,7 @@ import '../../../../shared/widgets/game_3d_button.dart';
 import '../../../../shared/widgets/main_screen.dart';
 import '../../../courses/presentation/providers/course_provider.dart';
 import '../providers/auth_provider.dart';
-
-import '../../../../core/utils/responsive_utils.dart';
-
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 class LoginScreen extends ConsumerStatefulWidget {
   const LoginScreen({super.key});
   @override
@@ -85,23 +83,23 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
   InputDecoration _inputDecoration(String hint, IconData icon, BloomTheme t) {
     return InputDecoration(
       hintText: hint,
-      hintStyle: GoogleFonts.nunito(color: t.mutedText, fontSize: S.font(context, 13)),
-      prefixIcon: ExcludeSemantics(child: Icon(icon, color: t.textPrimary, size: S.scale(context, 20))),
+      hintStyle: GoogleFonts.nunito(color: t.mutedText, fontSize: (13).sp),
+      prefixIcon: ExcludeSemantics(child: Icon(icon, color: t.textPrimary, size: (20).w)),
       filled: true,
       fillColor: t.bgSurface2,
       border: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(S.scale(context, 10)),
-        borderSide: BorderSide(color: t.textPrimary, width: S.scale(context, 2)),
+        borderRadius: BorderRadius.circular((10).w),
+        borderSide: BorderSide(color: t.textPrimary, width: (2).w),
       ),
       enabledBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(S.scale(context, 10)),
-        borderSide: BorderSide(color: t.border, width: S.scale(context, 2)),
+        borderRadius: BorderRadius.circular((10).w),
+        borderSide: BorderSide(color: t.border, width: (2).w),
       ),
       focusedBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(S.scale(context, 10)),
-        borderSide: BorderSide(color: t.primary, width: S.scale(context, 2)),
+        borderRadius: BorderRadius.circular((10).w),
+        borderSide: BorderSide(color: t.primary, width: (2).w),
       ),
-      contentPadding: EdgeInsets.symmetric(horizontal: S.scale(context, 16), vertical: S.scale(context, 14)),
+      contentPadding: EdgeInsets.symmetric(horizontal: (16).w, vertical: (14).w),
     );
   }
 
@@ -119,7 +117,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
             SliverFillRemaining(
               hasScrollBody: false,
               child: Padding(
-                padding: EdgeInsets.symmetric(horizontal: S.scale(context, 24)),
+                padding: EdgeInsets.symmetric(horizontal: (24).w),
                 child: Column(
                   children: [
                     const Spacer(flex: 2),
@@ -127,19 +125,19 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                     Column(
                           children: [
                             Container(
-                              width: S.scale(context, 72),
-                              height: S.scale(context, 72),
+                              width: (72).w,
+                              height: (72).w,
                               decoration: BoxDecoration(
                                 color: t.primary,
                                 shape: BoxShape.circle,
                                   border: Border.all(
                                     color: t.textPrimary,
-                                    width: S.scale(context, 2),
+                                    width: (2).w,
                                   ),
                                   boxShadow: [
                                     BoxShadow(
                                       color: t.textPrimary,
-                                      offset: Offset(S.scale(context, 3), S.scale(context, 3)),
+                                      offset: Offset((3).w, (3).w),
                                       blurRadius: 0,
                                     ),
                                   ],
@@ -148,16 +146,16 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                                   colorFilter: ColorFilter.mode(t.primaryContent, BlendMode.srcIn),
                                   child: Image.asset(
                                     'assets/logo/logo_app.png',
-                                    width: S.scale(context, 36),
-                                    height: S.scale(context, 36),
+                                    width: (36).w,
+                                    height: (36).w,
                                   ),
                                 ),
                               ),
-                            SizedBox(height: S.scale(context, 10)),
+                            SizedBox(height: (10).w),
                               Text(
                                 'Bloom',
                                 style: GoogleFonts.nunito(
-                                  fontSize: S.font(context, 28),
+                                  fontSize: (28).sp,
                                 fontWeight: FontWeight.w900,
                                 color: t.textPrimary,
                               ),
@@ -165,7 +163,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                             Text(
                               'JavaScript Learning',
                               style: GoogleFonts.nunito(
-                                fontSize: S.font(context, 13),
+                                fontSize: (13).sp,
                                 color: t.mutedText,
                                 fontWeight: FontWeight.w500,
                               ),
@@ -176,41 +174,41 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                         .fadeIn(duration: 500.ms)
                         .scale(begin: const Offset(.8, .8)),
 
-                    SizedBox(height: S.scale(context, 20)),
+                    SizedBox(height: (20).w),
 
                     Text(
                       'Selamat Datang!',
                       style: GoogleFonts.nunito(
-                        fontSize: S.font(context, 22),
+                        fontSize: (22).sp,
                         fontWeight: FontWeight.w800,
                         color: t.textPrimary,
                       ),
                     ).animate().fadeIn(delay: 150.ms),
 
-                    SizedBox(height: S.scale(context, 6)),
+                    SizedBox(height: (6).w),
                     Text(
                       'Masuk dan lanjutkan belajar JavaScript-mu',
                       textAlign: TextAlign.center,
                       style: GoogleFonts.nunito(
-                        fontSize: S.font(context, 13),
+                        fontSize: (13).sp,
                         color: t.mutedText,
                       ),
                     ).animate().fadeIn(delay: 200.ms),
 
-                    SizedBox(height: S.scale(context, 24)),
+                    SizedBox(height: (24).w),
 
                     // Form card — Neo Brutalism
                     Container(
                       key: _formCardKey,
-                      padding: EdgeInsets.all(S.scale(context, 22)),
+                      padding: EdgeInsets.all((22).w),
                       decoration: BoxDecoration(
                         color: t.bgSurface,
-                        borderRadius: BorderRadius.circular(S.scale(context, 10)),
-                        border: Border.all(color: t.textPrimary, width: S.scale(context, 2)),
+                        borderRadius: BorderRadius.circular((10).w),
+                        border: Border.all(color: t.textPrimary, width: (2).w),
                         boxShadow: [
                           BoxShadow(
                             color: t.textPrimary,
-                            offset: Offset(S.scale(context, 3), S.scale(context, 3)),
+                            offset: Offset((3).w, (3).w),
                             blurRadius: 0,
                           ),
                         ],
@@ -221,7 +219,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             _Label('Email', t),
-                            SizedBox(height: S.scale(context, 8)),
+                            SizedBox(height: (8).w),
                             TextFormField(
                               controller: _emailCtrl,
                               keyboardType: TextInputType.emailAddress,
@@ -236,9 +234,9 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                                   : null,
                             ).animate().fadeIn(delay: 300.ms),
 
-                            SizedBox(height: S.scale(context, 14)),
+                            SizedBox(height: (14).w),
                             _Label('Password', t),
-                            SizedBox(height: S.scale(context, 8)),
+                            SizedBox(height: (8).w),
                             TextFormField(
                               controller: _passCtrl,
                               obscureText: _obscure,
@@ -255,7 +253,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                                             ? Icons.visibility_off_outlined
                                             : Icons.visibility_outlined,
                                         color: t.mutedText,
-                                        size: S.scale(context, 20),
+                                        size: (20).w,
                                       ),
                                       onPressed: () {
                                         setState(() => _obscure = !_obscure);
@@ -267,7 +265,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                                   : null,
                             ).animate().fadeIn(delay: 350.ms),
 
-                            SizedBox(height: S.scale(context, 20)),
+                            SizedBox(height: (20).w),
 
                             SizedBox(
                               width: double.infinity,
@@ -276,7 +274,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                                 color: t.primary,
                                 shadowColor: t.textPrimary,
                                 textColor: t.primaryContent,
-                                horizontalPadding: S.scale(context, 16),
+                                horizontalPadding: (16).w,
                                 isLoading: auth.isLoading,
                                 onTap: auth.isLoading ? null : _submit,
                               ),
@@ -285,7 +283,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                         ),
                       ),
                     ).animate().fadeIn(delay: 260.ms).slideY(begin: 0.1),
-                    SizedBox(height: S.scale(context, 12)),
+                    SizedBox(height: (12).w),
 
                     Row(
                       mainAxisAlignment: MainAxisAlignment.center,
@@ -294,7 +292,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                           'Belum punya akun? ',
                           style: GoogleFonts.nunito(
                             color: t.mutedText,
-                            fontSize: S.font(context, 14),
+                            fontSize: (14).sp,
                           ),
                         ),
                         GestureDetector(
@@ -305,7 +303,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                             'Daftar Sekarang',
                             style: GoogleFonts.nunito(
                               color: t.primary,
-                              fontSize: S.font(context, 14),
+                              fontSize: (14).sp,
                               fontWeight: FontWeight.w800,
                               decoration: TextDecoration.underline,
                               decorationColor: t.primary,
@@ -333,7 +331,7 @@ class _Label extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Text(text, style: GoogleFonts.nunito(
-      fontSize: S.font(context, 13),
+      fontSize: (13).sp,
       fontWeight: FontWeight.w700,
       color: t.textPrimary,
     ));
