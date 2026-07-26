@@ -3,8 +3,8 @@ import 'package:google_fonts/google_fonts.dart';
 import '../themes/bloom_theme.dart';
 import '../../core/constants/app_strings.dart';
 import '../../core/utils/error_helper.dart';
-import '../../core/utils/responsive_utils.dart';
 import 'game_3d_button.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 IconData iconForError(Object e) {
   return switch (categorizeError(e)) {
@@ -41,33 +41,33 @@ class ErrorBody extends StatelessWidget {
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          ExcludeSemantics(child: Icon(icon, size: S.scale(context, 56), color: t.mutedText)),
-          SizedBox(height: S.scale(context, 12)),
+          ExcludeSemantics(child: Icon(icon, size: (56).w, color: t.mutedText)),
+          SizedBox(height: (12).w),
           Text(
             displayTitle,
             style: GoogleFonts.nunito(
               color: t.textPrimary,
               fontWeight: FontWeight.w700,
-              fontSize: S.font(context, 16),
+              fontSize: (16).sp,
             ),
             textAlign: TextAlign.center,
           ),
           if (message != null && message!.isNotEmpty) ...[
-            SizedBox(height: S.scale(context, 8)),
+            SizedBox(height: (8).w),
             Padding(
-              padding: EdgeInsets.symmetric(horizontal: S.scale(context, 32)),
+              padding: EdgeInsets.symmetric(horizontal: (32).w),
               child: Text(
                 message!,
                 style: GoogleFonts.nunito(
                   color: t.mutedText,
-                  fontSize: S.font(context, 12),
+                  fontSize: (12).sp,
                 ),
                 textAlign: TextAlign.center,
               ),
             ),
           ],
           if (onRetry != null) ...[
-            SizedBox(height: S.scale(context, 22)),
+            SizedBox(height: (22).w),
             Semantics(
               button: true,
               label: AppStrings.retry,
@@ -76,7 +76,7 @@ class ErrorBody extends StatelessWidget {
                 color: t.primary,
                 shadowColor: t.textPrimary,
                 textColor: t.primaryContent,
-                horizontalPadding: S.scale(context, 16),
+                horizontalPadding: (16).w,
                 onTap: onRetry,
               ),
             ),

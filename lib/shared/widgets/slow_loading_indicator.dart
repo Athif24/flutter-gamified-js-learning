@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import '../../core/utils/responsive_utils.dart';
 import '../themes/theme_provider.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class SlowLoadingIndicator extends StatelessWidget {
   final bool visible;
@@ -20,7 +20,7 @@ class SlowLoadingIndicator extends StatelessWidget {
       child: IgnorePointer(
         ignoring: !visible,
         child: LinearProgressIndicator(
-          minHeight: S.scale(context, 4),
+          minHeight: (4).w,
           backgroundColor: t.bgSurface2,
           valueColor: AlwaysStoppedAnimation<Color>(t.accent),
         ),

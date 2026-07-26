@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
-import '../../core/utils/responsive_utils.dart';
 import '../themes/theme_provider.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class InfoRow extends StatelessWidget {
   final String label;
@@ -25,7 +25,7 @@ class InfoRow extends StatelessWidget {
           style: GoogleFonts.nunito(
             color: t.mutedText,
             fontWeight: FontWeight.w600,
-            fontSize: S.font(context, 13),
+            fontSize: (13).sp,
           ),
         ),
         value,

@@ -2,8 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../themes/theme_provider.dart';
-import '../../core/utils/responsive_utils.dart';
 import '../services/sound_service.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class VolumeButton extends ConsumerWidget {
   final BloomTheme t;
@@ -21,17 +21,17 @@ class VolumeButton extends ConsumerWidget {
           _showVolumePopover(context, t);
         },
         child: Container(
-          width: S.scale(context, 34),
-          height: S.scale(context, 34),
+          width: (34).w,
+          height: (34).w,
           decoration: BoxDecoration(
             color: t.bgSurface2,
             shape: BoxShape.circle,
-            border: Border.all(color: t.textPrimary, width: S.scale(context, 2)),
+            border: Border.all(color: t.textPrimary, width: (2).w),
           ),
           child: Icon(
             muted ? Icons.volume_off_rounded : Icons.volume_up_rounded,
             color: muted ? t.mutedText : t.primary,
-            size: S.scale(context, 15),
+            size: (15).w,
           ),
         ),
       ),
@@ -43,7 +43,7 @@ void _showVolumePopover(BuildContext context, BloomTheme t) {
   showModalBottomSheet(
     context: context,
     shape: RoundedRectangleBorder(
-      borderRadius: BorderRadius.vertical(top: Radius.circular(S.scale(context, 20))),
+      borderRadius: BorderRadius.vertical(top: Radius.circular((20).w)),
     ),
     builder: (ctx) {
       return Consumer(
@@ -51,32 +51,32 @@ void _showVolumePopover(BuildContext context, BloomTheme t) {
           final s = ref.watch(soundProvider);
           return Padding(
             padding: EdgeInsets.fromLTRB(
-              S.scale(context, 24),
-              S.scale(context, 8),
-              S.scale(context, 24),
-              S.scale(context, 32),
+              (24).w,
+              (8).w,
+              (24).w,
+              (32).w,
             ),
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
                 Container(
-                  width: S.scale(context, 40),
-                  height: S.scale(context, 4),
+                  width: (40).w,
+                  height: (4).w,
                   decoration: BoxDecoration(
                     color: t.border,
-                    borderRadius: BorderRadius.circular(S.scale(context, 2)),
+                    borderRadius: BorderRadius.circular((2).w),
                   ),
                 ),
-                SizedBox(height: S.scale(context, 20)),
+                SizedBox(height: (20).w),
                 Row(
                   children: [
-                    ExcludeSemantics(child: Icon(Icons.volume_up_rounded, color: t.primary, size: S.scale(context, 20))),
-                    SizedBox(width: S.scale(context, 12)),
+                    ExcludeSemantics(child: Icon(Icons.volume_up_rounded, color: t.primary, size: (20).w)),
+                    SizedBox(width: (12).w),
                     Text(
                       'Volume Suara',
                       style: GoogleFonts.nunito(
                         fontWeight: FontWeight.w700,
-                        fontSize: S.font(context, 14),
+                        fontSize: (14).sp,
                         color: t.textPrimary,
                       ),
                     ),
@@ -90,10 +90,10 @@ void _showVolumePopover(BuildContext context, BloomTheme t) {
                         }
                       },
                       child: Container(
-                        width: S.scale(context, 48),
-                        height: S.scale(context, 26),
+                        width: (48).w,
+                        height: (26).w,
                         decoration: BoxDecoration(
-                          borderRadius: BorderRadius.circular(S.scale(context, 13)),
+                          borderRadius: BorderRadius.circular((13).w),
                           color: s.isMuted ? t.border : t.primary,
                         ),
                         child: AnimatedAlign(
@@ -102,9 +102,9 @@ void _showVolumePopover(BuildContext context, BloomTheme t) {
                               ? Alignment.centerLeft
                               : Alignment.centerRight,
                           child: Container(
-                            width: S.scale(context, 22),
-                            height: S.scale(context, 22),
-                            margin: EdgeInsets.all(S.scale(context, 2)),
+                            width: (22).w,
+                            height: (22).w,
+                            margin: EdgeInsets.all((2).w),
                             decoration: BoxDecoration(
                               shape: BoxShape.circle,
                               color: t.bgPrimary,
@@ -115,10 +115,10 @@ void _showVolumePopover(BuildContext context, BloomTheme t) {
                     ),
                   ],
                 ),
-                SizedBox(height: S.scale(context, 12)),
+                SizedBox(height: (12).w),
                 Row(
                   children: [
-                    ExcludeSemantics(child: Icon(Icons.volume_down_rounded, color: t.mutedText, size: S.scale(context, 18))),
+                    ExcludeSemantics(child: Icon(Icons.volume_down_rounded, color: t.mutedText, size: (18).w)),
                     Expanded(
                       child: Slider(
                         value: s.volume,
@@ -135,7 +135,7 @@ void _showVolumePopover(BuildContext context, BloomTheme t) {
                         },
                       ),
                     ),
-                    ExcludeSemantics(child: Icon(Icons.volume_up_rounded, color: t.mutedText, size: S.scale(context, 18))),
+                    ExcludeSemantics(child: Icon(Icons.volume_up_rounded, color: t.mutedText, size: (18).w)),
                   ],
                 ),
               ],

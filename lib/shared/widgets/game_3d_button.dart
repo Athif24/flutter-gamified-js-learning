@@ -1,8 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:google_fonts/google_fonts.dart';
-import '../../../core/utils/responsive_utils.dart';
-
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 class Game3DButton extends ConsumerStatefulWidget {
   final String? label;
   final Widget? child;
@@ -42,10 +41,10 @@ class _Game3DButtonState extends ConsumerState<Game3DButton> {
     final isDisabled = widget.onTap == null && !widget.isLoading;
     final hPad = widget.horizontalPadding > 0
         ? widget.horizontalPadding
-        : S.scale(context, 16);
+        : (16).w;
     final vPad = widget.verticalPadding > 0
         ? widget.verticalPadding
-        : S.scale(context, 8);
+        : (8).w;
     final faceColor = isDisabled ? const Color(0xFFE5E5E5) : widget.color;
     final shadow = isDisabled ? const Color(0xFFC0C0C0) : widget.shadowColor;
     final txtColor = isDisabled ? const Color(0xFF666666) : widget.textColor;
@@ -72,7 +71,7 @@ class _Game3DButtonState extends ConsumerState<Game3DButton> {
         },
         child: AnimatedContainer(
         duration: const Duration(milliseconds: 80),
-        transform: Matrix4.translationValues(0, _pressed ? S.scale(context, 2.0) : 0.0, 0),
+        transform: Matrix4.translationValues(0, _pressed ? (2.0).w : 0.0, 0),
         alignment: Alignment.center,
         padding: EdgeInsets.symmetric(
           horizontal: hPad,
@@ -80,17 +79,17 @@ class _Game3DButtonState extends ConsumerState<Game3DButton> {
         ),
         decoration: BoxDecoration(
           color: faceColor,
-          borderRadius: BorderRadius.circular(S.scale(context, 10)),
+          borderRadius: BorderRadius.circular((10).w),
           border: Border.all(
             color: _pressed ? Colors.transparent : shadow,
-            width: S.scale(context, 2),
+            width: (2).w,
           ),
           boxShadow: _pressed
               ? null
               : [
                   BoxShadow(
                     color: shadow,
-                    offset: Offset(S.scale(context, 3), S.scale(context, 3)),
+                    offset: Offset((3).w, (3).w),
                     blurRadius: 0,
                   ),
                 ],
@@ -100,14 +99,14 @@ class _Game3DButtonState extends ConsumerState<Game3DButton> {
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   SizedBox(
-                    width: S.scale(context, 20),
-                    height: S.scale(context, 20),
+                    width: (20).w,
+                    height: (20).w,
                     child: CircularProgressIndicator(
-                      strokeWidth: S.scale(context, 2.5),
+                      strokeWidth: (2.5).w,
                       color: txtColor,
                     ),
                   ),
-                  SizedBox(width: S.scale(context, 10)),
+                  SizedBox(width: (10).w),
                   Flexible(
                     child: FittedBox(
                       fit: BoxFit.scaleDown,
@@ -115,9 +114,9 @@ class _Game3DButtonState extends ConsumerState<Game3DButton> {
                         widget.label ?? '',
                         style: GoogleFonts.nunito(
                           fontWeight: FontWeight.w800,
-                          fontSize: S.font(context, 14),
+                          fontSize: (14).sp,
                           color: txtColor,
-                          letterSpacing: S.scale(context, 0.5),
+                          letterSpacing: (0.5).w,
                         ),
                       ),
                     ),
@@ -135,9 +134,9 @@ class _Game3DButtonState extends ConsumerState<Game3DButton> {
                       widget.label!,
                       style: GoogleFonts.nunito(
                         fontWeight: FontWeight.w800,
-                        fontSize: S.font(context, 14),
+                        fontSize: (14).sp,
                         color: txtColor,
-                        letterSpacing: S.scale(context, 0.5),
+                        letterSpacing: (0.5).w,
                       ),
                     ),
                   )),

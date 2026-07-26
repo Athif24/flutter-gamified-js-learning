@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import '../../core/utils/responsive_utils.dart';
 import '../themes/theme_provider.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class LoadingCircle extends StatelessWidget {
   final BloomTheme t;
@@ -11,11 +11,11 @@ class LoadingCircle extends StatelessWidget {
   Widget build(BuildContext context) {
     return Center(
       child: SizedBox(
-        width: S.scale(context, 40),
-        height: S.scale(context, 40),
+        width: (40).w,
+        height: (40).w,
         child: CircularProgressIndicator(
           color: t.accent,
-          strokeWidth: S.scale(context, 3),
+          strokeWidth: (3).w,
         ),
       ),
     );
